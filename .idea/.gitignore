@@ -1,7 +1,16 @@
-# Ignore everything in .idea
-*
-
-# But keep this .gitignore and the copyright profile
-!/.gitignore
-!/copyright/
-!/copyright/**
+# Default ignored files
+/shelf/
+/workspace.xml
+# Markdown personal settings
+/markdown.xml
+# Editor-based HTTP Client requests
+/httpRequests/
+/AndroidProjectSystem.xml
+/gradle.xml
+/misc.xml
+/vcs.xml
+/compiler.xml
+/kotlinc.xml
+/debug-profiles.local.json
+/discord.xml
+/jsonCatalog.xml

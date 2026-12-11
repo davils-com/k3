@@ -1,0 +1,348 @@
+{
+    "schemaVersion": 1,
+    "standards": [
+        {
+            "id": "github:aws/aws-sdk-java-v2",
+            "reviewedOn": "2026-12-11",
+            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "snapshot": {
+                "title": "aws/aws-sdk-java-v2",
+                "revision": "2.60.4",
+                "published": "2026-12-10",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {}
+            }
+        },
+        {
+            "id": "github:awslabs/aws-c-auth",
+            "reviewedOn": "2026-12-11",
+            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "snapshot": {
+                "title": "awslabs/aws-c-auth",
+                "revision": "v1.2.0",
+                "published": "2026-12-10",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {}
+            }
+        },
+        {
+            "id": "github:awslabs/aws-checksums",
+            "reviewedOn": "2026-12-11",
+            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "snapshot": {
+                "title": "awslabs/aws-checksums",
+                "revision": "v1.0.1",
+                "published": "2026-09-30",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {}
+            }
+        },
+        {
+            "id": "rfc:1321",
+            "reviewedOn": "2026-12-11",
+            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "snapshot": {
+                "title": "The MD5 Message-Digest Algorithm",
+                "status": "INFORMATIONAL",
+                "published": "April 1992",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [
+                    "RFC6151"
+                ],
+                "errata": {
+                    "550": "VERIFIED",
+                    "551": "VERIFIED",
+                    "552": "VERIFIED",
+                    "553": "VERIFIED",
+                    "585": "VERIFIED",
+                    "6193": "HELD",
+                    "7814": "REJECTED"
+                }
+            }
+        },
+        {
+            "id": "rfc:2104",
+            "reviewedOn": "2026-12-11",
+            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "snapshot": {
+                "title": "HMAC: Keyed-Hashing for Message Authentication",
+                "status": "INFORMATIONAL",
+                "published": "February 1997",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [
+                    "RFC6151"
+                ],
+                "errata": {
+                    "2794": "HELD",
+                    "3694": "HELD",
+                    "4459": "REJECTED",
+                    "4809": "HELD",
+                    "501": "VERIFIED",
+                    "8185": "REJECTED",
+                    "8296": "REJECTED"
+                }
+            }
+        },
+        {
+            "id": "rfc:3720",
+            "reviewedOn": "2026-12-11",
+            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "snapshot": {
+                "title": "Internet Small Computer Systems Interface (iSCSI)",
+                "status": "PROPOSED STANDARD",
+                "published": "April 2004",
+                "withdrawn": true,
+                "replacedBy": [
+                    "RFC7143"
+                ],
+                "updatedBy": [
+                    "RFC3980",
+                    "RFC4850",
+                    "RFC5048",
+                    "RFC7146"
+                ],
+                "errata": {
+                    "241": "VERIFIED",
+                    "4332": "REJECTED",
+                    "7622": "REPORTED"
+                }
+            }
+        },
+        {
+            "id": "rfc:3986",
+            "reviewedOn": "2026-12-11",
+            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "snapshot": {
+                "title": "Uniform Resource Identifier (URI): Generic Syntax",
+                "status": "INTERNET STANDARD",
+                "published": "January 2005",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [
+                    "RFC7320",
+                    "RFC8820"
+                ],
+                "errata": {
+                    "1783": "REJECTED",
+                    "2033": "HELD",
+                    "2525": "VERIFIED",
+                    "2624": "HELD",
+                    "2717": "REJECTED",
+                    "2933": "HELD",
+                    "3330": "REJECTED",
+                    "4293": "REJECTED",
+                    "4393": "REJECTED",
+                    "4394": "REJECTED",
+                    "4547": "HELD",
+                    "4789": "HELD",
+                    "4942": "HELD",
+                    "5428": "HELD",
+                    "7019": "REJECTED",
+                    "7590": "VERIFIED",
+                    "8442": "REJECTED",
+                    "9147": "REPORTED"
+                }
+            }
+        },
+        {
+            "id": "rfc:4648",
+            "reviewedOn": "2026-12-11",
+            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "snapshot": {
+                "title": "The Base16, Base32, and Base64 Data Encodings",
+                "status": "PROPOSED STANDARD",
+                "published": "October 2006",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {
+                    "2837": "VERIFIED",
+                    "4889": "REPORTED",
+                    "5855": "VERIFIED",
+                    "7514": "VERIFIED",
+                    "8669": "REPORTED",
+                    "9030": "VERIFIED"
+                }
+            }
+        },
+        {
+            "id": "rfc:6234",
+            "reviewedOn": "2026-12-11",
+            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "snapshot": {
+                "title": "US Secure Hash Algorithms (SHA and SHA-based HMAC and HKDF)",
+                "status": "INFORMATIONAL",
+                "published": "May 2011",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {
+                    "5179": "VERIFIED",
+                    "5238": "HELD",
+                    "5240": "REPORTED",
+                    "6523": "REPORTED"
+                }
+            }
+        },
+        {
+            "id": "rfc:7231",
+            "reviewedOn": "2026-12-11",
+            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "snapshot": {
+                "title": "Hypertext Transfer Protocol (HTTP/1.1): Semantics and Content",
+                "status": "PROPOSED STANDARD",
+                "published": "June 2014",
+                "withdrawn": true,
+                "replacedBy": [
+                    "RFC9110"
+                ],
+                "updatedBy": [],
+                "errata": {
+                    "4031": "REJECTED",
+                    "4072": "HELD",
+                    "4180": "REJECTED",
+                    "4224": "REJECTED",
+                    "4225": "VERIFIED",
+                    "4232": "REJECTED",
+                    "4351": "REJECTED",
+                    "4436": "HELD",
+                    "4452": "HELD",
+                    "4689": "HELD",
+                    "4734": "REJECTED",
+                    "5300": "REJECTED",
+                    "5448": "REJECTED",
+                    "5541": "HELD",
+                    "5806": "HELD",
+                    "6019": "REJECTED",
+                    "6149": "REJECTED",
+                    "6354": "REJECTED",
+                    "6814": "REJECTED"
+                }
+            }
+        },
+        {
+            "id": "rfc:8259",
+            "reviewedOn": "2026-12-11",
+            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "snapshot": {
+                "title": "The JavaScript Object Notation (JSON) Data Interchange Format",
+                "status": "INTERNET STANDARD",
+                "published": "December 2017",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {
+                    "5210": "VERIFIED",
+                    "5218": "REJECTED",
+                    "5318": "VERIFIED",
+                    "5853": "REJECTED",
+                    "6208": "REJECTED",
+                    "7307": "REJECTED",
+                    "7383": "VERIFIED",
+                    "7600": "VERIFIED",
+                    "7603": "VERIFIED",
+                    "7617": "REJECTED",
+                    "7650": "HELD",
+                    "7673": "REJECTED",
+                    "8438": "HELD",
+                    "8622": "REJECTED",
+                    "8874": "REJECTED",
+                    "9095": "HELD"
+                }
+            }
+        },
+        {
+            "id": "rfc:9110",
+            "reviewedOn": "2026-12-11",
+            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "snapshot": {
+                "title": "HTTP Semantics",
+                "status": "INTERNET STANDARD",
+                "published": "June 2022",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {
+                    "7105": "VERIFIED",
+                    "7107": "REJECTED",
+                    "7109": "VERIFIED",
+                    "7138": "VERIFIED",
+                    "7306": "VERIFIED",
+                    "7419": "VERIFIED",
+                    "7530": "REJECTED",
+                    "7599": "REJECTED",
+                    "7870": "REJECTED",
+                    "8138": "REJECTED",
+                    "8268": "VERIFIED",
+                    "8459": "REJECTED",
+                    "9162": "REJECTED",
+                    "9164": "REJECTED"
+                }
+            }
+        },
+        {
+            "id": "rfc:9112",
+            "reviewedOn": "2026-12-11",
+            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "snapshot": {
+                "title": "HTTP/1.1",
+                "status": "INTERNET STANDARD",
+                "published": "June 2022",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [
+                    "RFC9931"
+                ],
+                "errata": {
+                    "7214": "REJECTED",
+                    "7633": "REJECTED",
+                    "7744": "VERIFIED",
+                    "8284": "VERIFIED",
+                    "9284": "REJECTED"
+                }
+            }
+        },
+        {
+            "id": "rfc:9846",
+            "reviewedOn": "2026-12-11",
+            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "snapshot": {
+                "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+                "status": "PROPOSED STANDARD",
+                "published": "July 2026",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {
+                    "9040": "VERIFIED",
+                    "9042": "REPORTED",
+                    "9043": "REPORTED",
+                    "9157": "REPORTED",
+                    "9161": "REPORTED",
+                    "9404": "REPORTED"
+                }
+            }
+        },
+        {
+            "id": "unicode:ucd",
+            "reviewedOn": "2026-12-11",
+            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "snapshot": {
+                "title": "Unicode Character Database",
+                "revision": "18.0.0",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {}
+            }
+        }
+    ]
+}

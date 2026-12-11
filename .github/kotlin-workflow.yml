@@ -1,0 +1,106 @@
+#
+# Copyright 2026 Davils
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+# What the pipeline of K3 does. Every key overrides a default of
+# actions/plan/defaults.yml in davils-com/kotlin-workflow; a key that is not there stops the run.
+version: 1
+gradle:
+  args: ["--stacktrace"]
+
+check:
+  tasks: [check]
+  reproducible:
+    clean-tasks:
+      - ":k3-core:clean"
+      - ":k3-auth:clean"
+      - ":k3-client:clean"
+      - ":k3-transfer:clean"
+    tasks:
+      - ":k3-core:jar"
+      - ":k3-auth:jar"
+      - ":k3-client:jar"
+      - ":k3-transfer:jar"
+    artifacts:
+      - "k3-core/build/libs/*.jar"
+      - "k3-auth/build/libs/*.jar"
+      - "k3-client/build/libs/*.jar"
+      - "k3-transfer/build/libs/*.jar"
+
+policy:
+  push-develop:
+    stages: [check, snapshot]
+    overrides:
+      check:
+        reproducible: { enabled: true }
+  push-main:
+    overrides:
+      check:
+        reproducible: { enabled: true }
+
+security:
+  gradle:
+    tasks: ["kreateAssurance"]
+  dependency-submission:
+    enabled: false
+
+publish:
+  build-tasks: [assemble]
+  tasks:
+    - ":k3-core:publishAllPublicationsToDavilsRepository"
+    - ":k3-auth:publishAllPublicationsToDavilsRepository"
+    - ":k3-client:publishAllPublicationsToDavilsRepository"
+    - ":k3-transfer:publishAllPublicationsToDavilsRepository"
+    - ":k3-bom:publishAllPublicationsToDavilsRepository"
+
+snapshot:
+  # K3's own build makes every build without a release tag a snapshot.
+  kreate-snapshot: false
+
+release:
+  publications:
+    discovery: explicit
+    list:
+      - path: com/davils/k3-core
+        artifact: k3-core
+        task: ":k3-core:publishMavenPublicationToDavilsRepository"
+      - path: com/davils/k3-auth
+        artifact: k3-auth
+        task: ":k3-auth:publishMavenPublicationToDavilsRepository"
+      - path: com/davils/k3-client
+        artifact: k3-client
+        task: ":k3-client:publishMavenPublicationToDavilsRepository"
+      - path: com/davils/k3-transfer
+        artifact: k3-transfer
+        task: ":k3-transfer:publishMavenPublicationToDavilsRepository"
+      - path: com/davils/k3-bom
+        artifact: k3-bom
+        task: ":k3-bom:publishMavenPublicationToDavilsRepository"
+  attest:
+    subjects:
+      - "k3-core/build/libs/*.jar"
+      - "k3-auth/build/libs/*.jar"
+      - "k3-client/build/libs/*.jar"
+      - "k3-transfer/build/libs/*.jar"
+  github-release:
+    enabled: false
+
+# How a pull request of Dependabot repairs itself, see CONTRIBUTING.md, "Changing a Dependency".
+dependencies:
+  lock:
+    invocations:
+      - ["kreateResolveAndLockAll", "--write-locks", "--no-configuration-cache"]
+  verification:
+    tasks: [check]
