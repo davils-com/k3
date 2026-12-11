@@ -1,0 +1,3323 @@
+public final class com/davils/k3/core/Limits {
+	public static final field FIRST_PART_NUMBER I
+	public static final field INSTANCE Lcom/davils/k3/core/Limits;
+	public static final field LAST_PART_NUMBER I
+	public static final field MAX_BUCKET_NAME_LENGTH I
+	public static final field MAX_IDENTIFIER_LENGTH I
+	public static final field MAX_METADATA_BYTES I
+	public static final field MAX_OBJECT_KEY_BYTES I
+}
+
+public final class com/davils/k3/core/checksum/Checksum {
+	public static final field Companion Lcom/davils/k3/core/checksum/Checksum$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlgorithm ()Lcom/davils/k3/core/checksum/ChecksumAlgorithm;
+	public final fun getParts ()Ljava/lang/Integer;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isFullObject ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/checksum/Checksum$Companion {
+	public final fun of (Lcom/davils/k3/core/checksum/ChecksumAlgorithm;Lkotlinx/io/bytestring/ByteString;)Lcom/davils/k3/core/checksum/Checksum;
+	public final fun parseOrNull (Lcom/davils/k3/core/checksum/ChecksumAlgorithm;Ljava/lang/String;)Lcom/davils/k3/core/checksum/Checksum;
+}
+
+public final class com/davils/k3/core/checksum/ChecksumAlgorithm : java/lang/Enum {
+	public static final field Companion Lcom/davils/k3/core/checksum/ChecksumAlgorithm$Companion;
+	public static final field Crc32 Lcom/davils/k3/core/checksum/ChecksumAlgorithm;
+	public static final field Crc32c Lcom/davils/k3/core/checksum/ChecksumAlgorithm;
+	public static final field Crc64Nvme Lcom/davils/k3/core/checksum/ChecksumAlgorithm;
+	public static final field HEADER_PREFIX Ljava/lang/String;
+	public static final field Sha1 Lcom/davils/k3/core/checksum/ChecksumAlgorithm;
+	public static final field Sha256 Lcom/davils/k3/core/checksum/ChecksumAlgorithm;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getHeader ()Ljava/lang/String;
+	public final fun getLength ()I
+	public final fun getWireName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/k3/core/checksum/ChecksumAlgorithm;
+	public static fun values ()[Lcom/davils/k3/core/checksum/ChecksumAlgorithm;
+}
+
+public final class com/davils/k3/core/checksum/ChecksumAlgorithm$Companion {
+	public final fun ofWireNameOrNull (Ljava/lang/String;)Lcom/davils/k3/core/checksum/ChecksumAlgorithm;
+}
+
+public final class com/davils/k3/core/checksum/ChecksumType : java/lang/Enum {
+	public static final field Companion Lcom/davils/k3/core/checksum/ChecksumType$Companion;
+	public static final field Composite Lcom/davils/k3/core/checksum/ChecksumType;
+	public static final field FullObject Lcom/davils/k3/core/checksum/ChecksumType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWireName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/k3/core/checksum/ChecksumType;
+	public static fun values ()[Lcom/davils/k3/core/checksum/ChecksumType;
+}
+
+public final class com/davils/k3/core/checksum/ChecksumType$Companion {
+	public final fun ofWireNameOrNull (Ljava/lang/String;)Lcom/davils/k3/core/checksum/ChecksumType;
+}
+
+public final class com/davils/k3/core/checksum/Checksummer {
+	public static final field Companion Lcom/davils/k3/core/checksum/Checksummer$Companion;
+	public synthetic fun <init> (Lcom/davils/k3/core/checksum/ChecksumAlgorithm;Lcom/davils/k3/core/checksum/internal/ChecksumFunction;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun finish ()Lcom/davils/k3/core/checksum/Checksum;
+	public final fun getAlgorithm ()Lcom/davils/k3/core/checksum/ChecksumAlgorithm;
+	public fun toString ()Ljava/lang/String;
+	public final fun update (Lkotlinx/io/bytestring/ByteString;)Lcom/davils/k3/core/checksum/Checksummer;
+	public final fun update ([BII)Lcom/davils/k3/core/checksum/Checksummer;
+	public static synthetic fun update$default (Lcom/davils/k3/core/checksum/Checksummer;[BIIILjava/lang/Object;)Lcom/davils/k3/core/checksum/Checksummer;
+}
+
+public final class com/davils/k3/core/checksum/Checksummer$Companion {
+	public final fun of (Lcom/davils/k3/core/checksum/ChecksumAlgorithm;)Lcom/davils/k3/core/checksum/Checksummer;
+}
+
+public final class com/davils/k3/core/checksum/ChecksumsKt {
+	public static final fun checksum (Lcom/davils/k3/core/checksum/ChecksumAlgorithm;Lkotlinx/io/bytestring/ByteString;)Lcom/davils/k3/core/checksum/Checksum;
+	public static final fun compositeChecksum (Lcom/davils/k3/core/checksum/ChecksumAlgorithm;Ljava/util/List;)Lcom/davils/k3/core/checksum/Checksum;
+}
+
+public final class com/davils/k3/core/checksum/ContentMd5 {
+	public static final field HEADER Ljava/lang/String;
+	public static final field INSTANCE Lcom/davils/k3/core/checksum/ContentMd5;
+	public final fun of (Lkotlinx/io/bytestring/ByteString;)Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/accelerate/AccelerateConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/accelerate/AccelerateConfiguration$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStatus-oryxsiE ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/accelerate/AccelerateConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/access/AccessControlPolicy {
+	public static final field Companion Lcom/davils/k3/core/contract/access/AccessControlPolicy$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/k3/core/contract/common/Owner;Ljava/util/List;)V
+	public synthetic fun <init> (Lcom/davils/k3/core/contract/common/Owner;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGrants ()Ljava/util/List;
+	public final fun getOwner ()Lcom/davils/k3/core/contract/common/Owner;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/access/AccessControlPolicy$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/access/OwnershipControls {
+	public static final field Companion Lcom/davils/k3/core/contract/access/OwnershipControls$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRules ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/access/OwnershipControls$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/access/OwnershipRule {
+	public static final field Companion Lcom/davils/k3/core/contract/access/OwnershipRule$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getObjectOwnership-dCUbBw4 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/access/OwnershipRule$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/access/PolicyStatus {
+	public static final field Companion Lcom/davils/k3/core/contract/access/PolicyStatus$Companion;
+	public fun <init> (Z)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public final fun isPublic ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/access/PolicyStatus$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/access/PublicAccessBlock {
+	public static final field Companion Lcom/davils/k3/core/contract/access/PublicAccessBlock$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArePublicAclsBlocked ()Ljava/lang/Boolean;
+	public final fun getArePublicAclsIgnored ()Ljava/lang/Boolean;
+	public final fun getArePublicBucketsRestricted ()Ljava/lang/Boolean;
+	public fun hashCode ()I
+	public final fun isPublicPolicyBlocked ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/access/PublicAccessBlock$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/analytics/AnalyticsBucketDestination {
+	public static final field Companion Lcom/davils/k3/core/contract/analytics/AnalyticsBucketDestination$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBucket ()Ljava/lang/String;
+	public final fun getBucketAccountId ()Ljava/lang/String;
+	public final fun getFormat ()Ljava/lang/String;
+	public final fun getPrefix ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/analytics/AnalyticsBucketDestination$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/analytics/AnalyticsConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/analytics/AnalyticsConfiguration$Companion;
+	public fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/common/RuleFilter;Lcom/davils/k3/core/contract/analytics/StorageClassAnalysis;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/common/RuleFilter;Lcom/davils/k3/core/contract/analytics/StorageClassAnalysis;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFilter ()Lcom/davils/k3/core/contract/common/RuleFilter;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getStorageClassAnalysis ()Lcom/davils/k3/core/contract/analytics/StorageClassAnalysis;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/analytics/AnalyticsConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/analytics/AnalyticsDestination {
+	public static final field Companion Lcom/davils/k3/core/contract/analytics/AnalyticsDestination$Companion;
+	public fun <init> (Lcom/davils/k3/core/contract/analytics/AnalyticsBucketDestination;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBucketDestination ()Lcom/davils/k3/core/contract/analytics/AnalyticsBucketDestination;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/analytics/AnalyticsDestination$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/analytics/AnalyticsExport {
+	public static final field Companion Lcom/davils/k3/core/contract/analytics/AnalyticsExport$Companion;
+	public fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/analytics/AnalyticsDestination;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDestination ()Lcom/davils/k3/core/contract/analytics/AnalyticsDestination;
+	public final fun getOutputSchemaVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/analytics/AnalyticsExport$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/analytics/AnalyticsListing {
+	public static final field Companion Lcom/davils/k3/core/contract/analytics/AnalyticsListing$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConfigurations ()Ljava/util/List;
+	public final fun getContinuationToken ()Ljava/lang/String;
+	public final fun getNextContinuationToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isTruncated ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/analytics/AnalyticsListing$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/analytics/StorageClassAnalysis {
+	public static final field Companion Lcom/davils/k3/core/contract/analytics/StorageClassAnalysis$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/k3/core/contract/analytics/AnalyticsExport;)V
+	public synthetic fun <init> (Lcom/davils/k3/core/contract/analytics/AnalyticsExport;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDataExport ()Lcom/davils/k3/core/contract/analytics/AnalyticsExport;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/analytics/StorageClassAnalysis$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/attributes/ObjectAttributes {
+	public static final field Companion Lcom/davils/k3/core/contract/attributes/ObjectAttributes$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/common/ChecksumValues;Lcom/davils/k3/core/contract/attributes/ObjectParts;Ljava/lang/String;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/common/ChecksumValues;Lcom/davils/k3/core/contract/attributes/ObjectParts;Ljava/lang/String;Ljava/lang/Long;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksum ()Lcom/davils/k3/core/contract/common/ChecksumValues;
+	public final fun getETag-YoOgW_E ()Ljava/lang/String;
+	public final fun getObjectParts ()Lcom/davils/k3/core/contract/attributes/ObjectParts;
+	public final fun getObjectSize ()Ljava/lang/Long;
+	public final fun getStorageClass-djd7r50 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/attributes/ObjectAttributes$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/attributes/ObjectPart {
+	public static final field Companion Lcom/davils/k3/core/contract/attributes/ObjectPart$Companion;
+	public fun <init> (ILjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (ILjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksumCrc32 ()Ljava/lang/String;
+	public final fun getChecksumCrc32c ()Ljava/lang/String;
+	public final fun getChecksumCrc64Nvme ()Ljava/lang/String;
+	public final fun getChecksumSha1 ()Ljava/lang/String;
+	public final fun getChecksumSha256 ()Ljava/lang/String;
+	public final fun getPartNumber ()I
+	public final fun getSize ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/attributes/ObjectPart$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/attributes/ObjectParts {
+	public static final field Companion Lcom/davils/k3/core/contract/attributes/ObjectParts$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxParts ()Ljava/lang/Integer;
+	public final fun getNextPartNumberMarker ()Ljava/lang/Integer;
+	public final fun getPartNumberMarker ()Ljava/lang/Integer;
+	public final fun getParts ()Ljava/util/List;
+	public final fun getTotalPartsCount ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public final fun isTruncated ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/attributes/ObjectParts$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/bucket/BucketInfo {
+	public static final field Companion Lcom/davils/k3/core/contract/bucket/BucketInfo$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDataRedundancy ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/bucket/BucketInfo$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/bucket/BucketListing {
+	public static final field Companion Lcom/davils/k3/core/contract/bucket/BucketListing$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/k3/core/contract/common/Owner;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Lcom/davils/k3/core/contract/common/Owner;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBuckets ()Ljava/util/List;
+	public final fun getContinuationToken ()Ljava/lang/String;
+	public final fun getOwner ()Lcom/davils/k3/core/contract/common/Owner;
+	public final fun getPrefix ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/bucket/BucketListing$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/bucket/BucketLocationInfo {
+	public static final field Companion Lcom/davils/k3/core/contract/bucket/BucketLocationInfo$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/bucket/BucketLocationInfo$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/bucket/BucketSummary {
+	public static final field Companion Lcom/davils/k3/core/contract/bucket/BucketSummary$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBucketRegion ()Ljava/lang/String;
+	public final fun getCreationDate ()Lkotlin/time/Instant;
+	public final fun getName-e0xg8HQ ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/bucket/BucketSummary$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/bucket/CreateBucketConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/bucket/CreateBucketConfiguration$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/bucket/BucketLocationInfo;Lcom/davils/k3/core/contract/bucket/BucketInfo;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/bucket/BucketLocationInfo;Lcom/davils/k3/core/contract/bucket/BucketInfo;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBucket ()Lcom/davils/k3/core/contract/bucket/BucketInfo;
+	public final fun getLocation ()Lcom/davils/k3/core/contract/bucket/BucketLocationInfo;
+	public final fun getLocationConstraint ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/bucket/CreateBucketConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/bucket/DirectoryBucketListing {
+	public static final field Companion Lcom/davils/k3/core/contract/bucket/DirectoryBucketListing$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBuckets ()Ljava/util/List;
+	public final fun getContinuationToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/bucket/DirectoryBucketListing$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/bucket/LocationConstraint {
+	public static final field Companion Lcom/davils/k3/core/contract/bucket/LocationConstraint$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/bucket/LocationConstraint$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/common/ChecksumValues {
+	public static final field Companion Lcom/davils/k3/core/contract/common/ChecksumValues$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksumCrc32 ()Ljava/lang/String;
+	public final fun getChecksumCrc32c ()Ljava/lang/String;
+	public final fun getChecksumCrc64Nvme ()Ljava/lang/String;
+	public final fun getChecksumSha1 ()Ljava/lang/String;
+	public final fun getChecksumSha256 ()Ljava/lang/String;
+	public final fun getChecksumType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/common/ChecksumValues$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/common/Grant {
+	public static final field Companion Lcom/davils/k3/core/contract/common/Grant$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Lcom/davils/k3/core/contract/common/Grantee;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lcom/davils/k3/core/contract/common/Grantee;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGrantee ()Lcom/davils/k3/core/contract/common/Grantee;
+	public final fun getPermission-njorOMc ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/common/Grant$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface com/davils/k3/core/contract/common/Grantee {
+	public static final field Companion Lcom/davils/k3/core/contract/common/Grantee$Companion;
+}
+
+public final class com/davils/k3/core/contract/common/Grantee$CanonicalUser : com/davils/k3/core/contract/common/Grantee {
+	public static final field Companion Lcom/davils/k3/core/contract/common/Grantee$CanonicalUser$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/common/Grantee$CanonicalUser$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/common/Grantee$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/common/Grantee$Email : com/davils/k3/core/contract/common/Grantee {
+	public static final field Companion Lcom/davils/k3/core/contract/common/Grantee$Email$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEmailAddress ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/common/Grantee$Email$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/common/Grantee$Group : com/davils/k3/core/contract/common/Grantee {
+	public static final field ALL_USERS Ljava/lang/String;
+	public static final field AUTHENTICATED_USERS Ljava/lang/String;
+	public static final field Companion Lcom/davils/k3/core/contract/common/Grantee$Group$Companion;
+	public static final field LOG_DELIVERY Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUri ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/common/Grantee$Group$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/common/Initiator {
+	public static final field Companion Lcom/davils/k3/core/contract/common/Initiator$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/common/Initiator$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/common/Owner {
+	public static final field Companion Lcom/davils/k3/core/contract/common/Owner$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/common/Owner$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/common/RuleFilter {
+	public static final field Companion Lcom/davils/k3/core/contract/common/RuleFilter$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/common/Tag;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lcom/davils/k3/core/contract/common/RuleFilterAnd;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/common/Tag;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lcom/davils/k3/core/contract/common/RuleFilterAnd;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccessPointArn ()Ljava/lang/String;
+	public final fun getAnd ()Lcom/davils/k3/core/contract/common/RuleFilterAnd;
+	public final fun getObjectSizeGreaterThan ()Ljava/lang/Long;
+	public final fun getObjectSizeLessThan ()Ljava/lang/Long;
+	public final fun getPrefix ()Ljava/lang/String;
+	public final fun getTag ()Lcom/davils/k3/core/contract/common/Tag;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/common/RuleFilter$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/common/RuleFilterAnd {
+	public static final field Companion Lcom/davils/k3/core/contract/common/RuleFilterAnd$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccessPointArn ()Ljava/lang/String;
+	public final fun getObjectSizeGreaterThan ()Ljava/lang/Long;
+	public final fun getObjectSizeLessThan ()Ljava/lang/Long;
+	public final fun getPrefix ()Ljava/lang/String;
+	public final fun getTags ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/common/RuleFilterAnd$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/common/Status {
+	public static final field Companion Lcom/davils/k3/core/contract/common/Status$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStatus-dJy96-s ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/common/Status$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/common/Tag {
+	public static final field Companion Lcom/davils/k3/core/contract/common/Tag$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/common/Tag$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/cors/CorsConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/cors/CorsConfiguration$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRules ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/cors/CorsConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/cors/CorsRule {
+	public static final field Companion Lcom/davils/k3/core/contract/cors/CorsRule$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowedHeaders ()Ljava/util/List;
+	public final fun getAllowedMethods ()Ljava/util/List;
+	public final fun getAllowedOrigins ()Ljava/util/List;
+	public final fun getExposeHeaders ()Ljava/util/List;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getMaxAgeSeconds ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/cors/CorsRule$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/delete/DeleteErrorEntry {
+	public static final field Companion Lcom/davils/k3/core/contract/delete/DeleteErrorEntry$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getKey-2lbFTWg ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getVersionId-zGz_WcQ ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/delete/DeleteErrorEntry$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/delete/DeleteRequest {
+	public static final field Companion Lcom/davils/k3/core/contract/delete/DeleteRequest$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getObjects ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isQuiet ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/delete/DeleteRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/delete/DeleteResult {
+	public static final field Companion Lcom/davils/k3/core/contract/delete/DeleteResult$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeleted ()Ljava/util/List;
+	public final fun getErrors ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/delete/DeleteResult$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/delete/DeletedEntry {
+	public static final field Companion Lcom/davils/k3/core/contract/delete/DeletedEntry$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeleteMarkerVersionId-zGz_WcQ ()Ljava/lang/String;
+	public final fun getKey-2lbFTWg ()Ljava/lang/String;
+	public final fun getVersionId-zGz_WcQ ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isDeleteMarker ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/delete/DeletedEntry$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/delete/ObjectIdentifier {
+	public static final field Companion Lcom/davils/k3/core/contract/delete/ObjectIdentifier$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/Long;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getETag-YoOgW_E ()Ljava/lang/String;
+	public final fun getKey-Uww1WoE ()Ljava/lang/String;
+	public final fun getLastModifiedTime ()Lkotlin/time/Instant;
+	public final fun getSize ()Ljava/lang/Long;
+	public final fun getVersionId-zGz_WcQ ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/delete/ObjectIdentifier$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/encryption/EncryptionConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/encryption/EncryptionConfiguration$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRules ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/encryption/EncryptionConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/encryption/EncryptionDefault {
+	public static final field Companion Lcom/davils/k3/core/contract/encryption/EncryptionDefault$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKmsMasterKeyId ()Ljava/lang/String;
+	public final fun getSseAlgorithm-w_sVf8E ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/encryption/EncryptionDefault$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/encryption/EncryptionRule {
+	public static final field Companion Lcom/davils/k3/core/contract/encryption/EncryptionRule$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/k3/core/contract/encryption/EncryptionDefault;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Lcom/davils/k3/core/contract/encryption/EncryptionDefault;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApplyServerSideEncryptionByDefault ()Lcom/davils/k3/core/contract/encryption/EncryptionDefault;
+	public fun hashCode ()I
+	public final fun isBucketKeyEnabled ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/encryption/EncryptionRule$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/error/ErrorBody {
+	public static final field Companion Lcom/davils/k3/core/contract/error/ErrorBody$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBucket ()Ljava/lang/String;
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getEndpoint ()Ljava/lang/String;
+	public final fun getHostId ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getRegion ()Ljava/lang/String;
+	public final fun getRequestId ()Ljava/lang/String;
+	public final fun getResource ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/error/ErrorBody$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/inventory/InventoryBucketDestination {
+	public static final field Companion Lcom/davils/k3/core/contract/inventory/InventoryBucketDestination$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccountId ()Ljava/lang/String;
+	public final fun getBucket ()Ljava/lang/String;
+	public final fun getFormat-FdLigD4 ()Ljava/lang/String;
+	public final fun getPrefix ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/inventory/InventoryBucketDestination$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/inventory/InventoryConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/inventory/InventoryConfiguration$Companion;
+	public fun <init> (Ljava/lang/String;ZLcom/davils/k3/core/contract/inventory/InventoryDestination;Lcom/davils/k3/core/contract/inventory/InventoryFilter;Ljava/lang/String;Ljava/util/List;Lcom/davils/k3/core/contract/inventory/InventorySchedule;)V
+	public synthetic fun <init> (Ljava/lang/String;ZLcom/davils/k3/core/contract/inventory/InventoryDestination;Lcom/davils/k3/core/contract/inventory/InventoryFilter;Ljava/lang/String;Ljava/util/List;Lcom/davils/k3/core/contract/inventory/InventorySchedule;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDestination ()Lcom/davils/k3/core/contract/inventory/InventoryDestination;
+	public final fun getFilter ()Lcom/davils/k3/core/contract/inventory/InventoryFilter;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getIncludedObjectVersions ()Ljava/lang/String;
+	public final fun getOptionalFields ()Ljava/util/List;
+	public final fun getSchedule ()Lcom/davils/k3/core/contract/inventory/InventorySchedule;
+	public fun hashCode ()I
+	public final fun isEnabled ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/inventory/InventoryConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/inventory/InventoryDestination {
+	public static final field Companion Lcom/davils/k3/core/contract/inventory/InventoryDestination$Companion;
+	public fun <init> (Lcom/davils/k3/core/contract/inventory/InventoryBucketDestination;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBucketDestination ()Lcom/davils/k3/core/contract/inventory/InventoryBucketDestination;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/inventory/InventoryDestination$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/inventory/InventoryFilter {
+	public static final field Companion Lcom/davils/k3/core/contract/inventory/InventoryFilter$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPrefix ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/inventory/InventoryFilter$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/inventory/InventoryListing {
+	public static final field Companion Lcom/davils/k3/core/contract/inventory/InventoryListing$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConfigurations ()Ljava/util/List;
+	public final fun getContinuationToken ()Ljava/lang/String;
+	public final fun getNextContinuationToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isTruncated ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/inventory/InventoryListing$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/inventory/InventorySchedule {
+	public static final field Companion Lcom/davils/k3/core/contract/inventory/InventorySchedule$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFrequency-Pyow8Vs ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/inventory/InventorySchedule$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/lifecycle/AbortIncompleteMultipartUpload {
+	public static final field Companion Lcom/davils/k3/core/contract/lifecycle/AbortIncompleteMultipartUpload$Companion;
+	public fun <init> (I)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDaysAfterInitiation ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/lifecycle/AbortIncompleteMultipartUpload$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/lifecycle/Expiration {
+	public static final field Companion Lcom/davils/k3/core/contract/lifecycle/Expiration$Companion;
+	public fun <init> ()V
+	public fun <init> (Lkotlin/time/Instant;Ljava/lang/Integer;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Lkotlin/time/Instant;Ljava/lang/Integer;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDate ()Lkotlin/time/Instant;
+	public final fun getDays ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public final fun isExpiredObjectDeleteMarkerRemoved ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/lifecycle/Expiration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/lifecycle/LifecycleConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/lifecycle/LifecycleConfiguration$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRules ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/lifecycle/LifecycleConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/lifecycle/LifecycleRule {
+	public static final field Companion Lcom/davils/k3/core/contract/lifecycle/LifecycleRule$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/core/contract/common/RuleFilter;Ljava/lang/String;Lcom/davils/k3/core/contract/lifecycle/Expiration;Ljava/util/List;Ljava/util/List;Lcom/davils/k3/core/contract/lifecycle/NoncurrentVersionExpiration;Lcom/davils/k3/core/contract/lifecycle/AbortIncompleteMultipartUpload;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/core/contract/common/RuleFilter;Ljava/lang/String;Lcom/davils/k3/core/contract/lifecycle/Expiration;Ljava/util/List;Ljava/util/List;Lcom/davils/k3/core/contract/lifecycle/NoncurrentVersionExpiration;Lcom/davils/k3/core/contract/lifecycle/AbortIncompleteMultipartUpload;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAbortIncompleteMultipartUpload ()Lcom/davils/k3/core/contract/lifecycle/AbortIncompleteMultipartUpload;
+	public final fun getExpiration ()Lcom/davils/k3/core/contract/lifecycle/Expiration;
+	public final fun getFilter ()Lcom/davils/k3/core/contract/common/RuleFilter;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getNoncurrentVersionExpiration ()Lcom/davils/k3/core/contract/lifecycle/NoncurrentVersionExpiration;
+	public final fun getNoncurrentVersionTransitions ()Ljava/util/List;
+	public final fun getPrefix ()Ljava/lang/String;
+	public final fun getStatus-dJy96-s ()Ljava/lang/String;
+	public final fun getTransitions ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/lifecycle/LifecycleRule$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/lifecycle/NoncurrentVersionExpiration {
+	public static final field Companion Lcom/davils/k3/core/contract/lifecycle/NoncurrentVersionExpiration$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Integer;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/Integer;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNewerNoncurrentVersions ()Ljava/lang/Integer;
+	public final fun getNoncurrentDays ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/lifecycle/NoncurrentVersionExpiration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/lifecycle/NoncurrentVersionTransition {
+	public static final field Companion Lcom/davils/k3/core/contract/lifecycle/NoncurrentVersionTransition$Companion;
+	public synthetic fun <init> (Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNewerNoncurrentVersions ()Ljava/lang/Integer;
+	public final fun getNoncurrentDays ()Ljava/lang/Integer;
+	public final fun getStorageClass-JtQZVrw ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/lifecycle/NoncurrentVersionTransition$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/lifecycle/Transition {
+	public static final field Companion Lcom/davils/k3/core/contract/lifecycle/Transition$Companion;
+	public synthetic fun <init> (Lkotlin/time/Instant;Ljava/lang/Integer;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lkotlin/time/Instant;Ljava/lang/Integer;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDate ()Lkotlin/time/Instant;
+	public final fun getDays ()Ljava/lang/Integer;
+	public final fun getStorageClass-JtQZVrw ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/lifecycle/Transition$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/listing/CommonPrefix {
+	public static final field Companion Lcom/davils/k3/core/contract/listing/CommonPrefix$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPrefix ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/listing/CommonPrefix$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/listing/DeleteMarkerEntry {
+	public static final field Companion Lcom/davils/k3/core/contract/listing/DeleteMarkerEntry$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZLkotlin/time/Instant;Lcom/davils/k3/core/contract/common/Owner;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZLkotlin/time/Instant;Lcom/davils/k3/core/contract/common/Owner;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey-Uww1WoE ()Ljava/lang/String;
+	public final fun getLastModified ()Lkotlin/time/Instant;
+	public final fun getOwner ()Lcom/davils/k3/core/contract/common/Owner;
+	public final fun getVersionId-Aptd7EI ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isLatest ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/listing/DeleteMarkerEntry$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/listing/ObjectListing {
+	public static final field Companion Lcom/davils/k3/core/contract/listing/ObjectListing$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCommonPrefixes ()Ljava/util/List;
+	public final fun getContents ()Ljava/util/List;
+	public final fun getContinuationToken ()Ljava/lang/String;
+	public final fun getDelimiter ()Ljava/lang/String;
+	public final fun getEncodingType ()Ljava/lang/String;
+	public final fun getKeyCount ()Ljava/lang/Integer;
+	public final fun getMarker ()Ljava/lang/String;
+	public final fun getMaxKeys ()Ljava/lang/Integer;
+	public final fun getName-e0xg8HQ ()Ljava/lang/String;
+	public final fun getNextContinuationToken ()Ljava/lang/String;
+	public final fun getNextMarker ()Ljava/lang/String;
+	public final fun getPrefix ()Ljava/lang/String;
+	public final fun getStartAfter ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isTruncated ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/listing/ObjectListing$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/listing/ObjectSummary {
+	public static final field Companion Lcom/davils/k3/core/contract/listing/ObjectSummary$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;JLjava/lang/String;Lcom/davils/k3/core/contract/common/Owner;Ljava/util/List;Ljava/lang/String;Lcom/davils/k3/core/contract/listing/RestoreStatus;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;JLjava/lang/String;Lcom/davils/k3/core/contract/common/Owner;Ljava/util/List;Ljava/lang/String;Lcom/davils/k3/core/contract/listing/RestoreStatus;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksumAlgorithms ()Ljava/util/List;
+	public final fun getChecksumType ()Ljava/lang/String;
+	public final fun getETag-YoOgW_E ()Ljava/lang/String;
+	public final fun getKey-Uww1WoE ()Ljava/lang/String;
+	public final fun getLastModified ()Lkotlin/time/Instant;
+	public final fun getOwner ()Lcom/davils/k3/core/contract/common/Owner;
+	public final fun getRestoreStatus ()Lcom/davils/k3/core/contract/listing/RestoreStatus;
+	public final fun getSize ()J
+	public final fun getStorageClass-djd7r50 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/listing/ObjectSummary$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/listing/ObjectVersion {
+	public static final field Companion Lcom/davils/k3/core/contract/listing/ObjectVersion$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZLkotlin/time/Instant;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Lcom/davils/k3/core/contract/common/Owner;Ljava/util/List;Ljava/lang/String;Lcom/davils/k3/core/contract/listing/RestoreStatus;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZLkotlin/time/Instant;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Lcom/davils/k3/core/contract/common/Owner;Ljava/util/List;Ljava/lang/String;Lcom/davils/k3/core/contract/listing/RestoreStatus;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksumAlgorithms ()Ljava/util/List;
+	public final fun getChecksumType ()Ljava/lang/String;
+	public final fun getETag-YoOgW_E ()Ljava/lang/String;
+	public final fun getKey-Uww1WoE ()Ljava/lang/String;
+	public final fun getLastModified ()Lkotlin/time/Instant;
+	public final fun getOwner ()Lcom/davils/k3/core/contract/common/Owner;
+	public final fun getRestoreStatus ()Lcom/davils/k3/core/contract/listing/RestoreStatus;
+	public final fun getSize ()Ljava/lang/Long;
+	public final fun getStorageClass-djd7r50 ()Ljava/lang/String;
+	public final fun getVersionId-Aptd7EI ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isLatest ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/listing/ObjectVersion$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/listing/RestoreStatus {
+	public static final field Companion Lcom/davils/k3/core/contract/listing/RestoreStatus$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Boolean;Lkotlin/time/Instant;)V
+	public synthetic fun <init> (Ljava/lang/Boolean;Lkotlin/time/Instant;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRestoreExpiryDate ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public final fun isRestoreInProgress ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/listing/RestoreStatus$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/listing/VersionListing {
+	public static final field Companion Lcom/davils/k3/core/contract/listing/VersionListing$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCommonPrefixes ()Ljava/util/List;
+	public final fun getDeleteMarkers ()Ljava/util/List;
+	public final fun getDelimiter ()Ljava/lang/String;
+	public final fun getEncodingType ()Ljava/lang/String;
+	public final fun getKeyMarker ()Ljava/lang/String;
+	public final fun getMaxKeys ()Ljava/lang/Integer;
+	public final fun getName-e0xg8HQ ()Ljava/lang/String;
+	public final fun getNextKeyMarker ()Ljava/lang/String;
+	public final fun getNextVersionIdMarker ()Ljava/lang/String;
+	public final fun getPrefix ()Ljava/lang/String;
+	public final fun getVersionIdMarker ()Ljava/lang/String;
+	public final fun getVersions ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isTruncated ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/listing/VersionListing$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/lock/DefaultRetention {
+	public static final field Companion Lcom/davils/k3/core/contract/lock/DefaultRetention$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDays ()Ljava/lang/Integer;
+	public final fun getMode-Hl4O9GU ()Ljava/lang/String;
+	public final fun getYears ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/lock/DefaultRetention$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/lock/LegalHold {
+	public static final field Companion Lcom/davils/k3/core/contract/lock/LegalHold$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStatus-Udl42hs ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/lock/LegalHold$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/lock/ObjectLockConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/lock/ObjectLockConfiguration$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/lock/ObjectLockRule;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/lock/ObjectLockRule;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getObjectLockEnabled-hx7lkEk ()Ljava/lang/String;
+	public final fun getRule ()Lcom/davils/k3/core/contract/lock/ObjectLockRule;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/lock/ObjectLockConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/lock/ObjectLockRule {
+	public static final field Companion Lcom/davils/k3/core/contract/lock/ObjectLockRule$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/k3/core/contract/lock/DefaultRetention;)V
+	public synthetic fun <init> (Lcom/davils/k3/core/contract/lock/DefaultRetention;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDefaultRetention ()Lcom/davils/k3/core/contract/lock/DefaultRetention;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/lock/ObjectLockRule$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/lock/ObjectRetention {
+	public static final field Companion Lcom/davils/k3/core/contract/lock/ObjectRetention$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/time/Instant;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMode-Hl4O9GU ()Ljava/lang/String;
+	public final fun getRetainUntilDate ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/lock/ObjectRetention$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/logging/LoggingEnabled {
+	public static final field Companion Lcom/davils/k3/core/contract/logging/LoggingEnabled$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTargetBucket ()Ljava/lang/String;
+	public final fun getTargetGrants ()Ljava/util/List;
+	public final fun getTargetPrefix ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/logging/LoggingEnabled$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/logging/LoggingStatus {
+	public static final field Companion Lcom/davils/k3/core/contract/logging/LoggingStatus$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/k3/core/contract/logging/LoggingEnabled;)V
+	public synthetic fun <init> (Lcom/davils/k3/core/contract/logging/LoggingEnabled;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLoggingEnabled ()Lcom/davils/k3/core/contract/logging/LoggingEnabled;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/logging/LoggingStatus$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/metadata/MetadataTable {
+	public static final field Companion Lcom/davils/k3/core/contract/metadata/MetadataTable$Companion;
+	public synthetic fun <init> (Lcom/davils/k3/core/contract/metadata/MetadataTableDestination;Ljava/lang/String;Lcom/davils/k3/core/contract/metadata/MetadataTableError;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lcom/davils/k3/core/contract/metadata/MetadataTableDestination;Ljava/lang/String;Lcom/davils/k3/core/contract/metadata/MetadataTableError;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConfiguration ()Lcom/davils/k3/core/contract/metadata/MetadataTableDestination;
+	public final fun getError ()Lcom/davils/k3/core/contract/metadata/MetadataTableError;
+	public final fun getStatus-VZTuHmo ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/metadata/MetadataTable$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/metadata/MetadataTableConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/metadata/MetadataTableConfiguration$Companion;
+	public fun <init> (Lcom/davils/k3/core/contract/metadata/TablesDestination;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDestination ()Lcom/davils/k3/core/contract/metadata/TablesDestination;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/metadata/MetadataTableConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/metadata/MetadataTableDestination {
+	public static final field Companion Lcom/davils/k3/core/contract/metadata/MetadataTableDestination$Companion;
+	public fun <init> (Lcom/davils/k3/core/contract/metadata/TablesDestinationResult;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDestination ()Lcom/davils/k3/core/contract/metadata/TablesDestinationResult;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/metadata/MetadataTableDestination$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/metadata/MetadataTableError {
+	public static final field Companion Lcom/davils/k3/core/contract/metadata/MetadataTableError$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrorCode ()Ljava/lang/String;
+	public final fun getErrorMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/metadata/MetadataTableError$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/metadata/TablesDestination {
+	public static final field Companion Lcom/davils/k3/core/contract/metadata/TablesDestination$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTableBucketArn ()Ljava/lang/String;
+	public final fun getTableName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/metadata/TablesDestination$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/metadata/TablesDestinationResult {
+	public static final field Companion Lcom/davils/k3/core/contract/metadata/TablesDestinationResult$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTableArn ()Ljava/lang/String;
+	public final fun getTableBucketArn ()Ljava/lang/String;
+	public final fun getTableName ()Ljava/lang/String;
+	public final fun getTableNamespace ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/metadata/TablesDestinationResult$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/metrics/MetricsConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/metrics/MetricsConfiguration$Companion;
+	public fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/common/RuleFilter;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/common/RuleFilter;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFilter ()Lcom/davils/k3/core/contract/common/RuleFilter;
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/metrics/MetricsConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/metrics/MetricsListing {
+	public static final field Companion Lcom/davils/k3/core/contract/metrics/MetricsListing$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConfigurations ()Ljava/util/List;
+	public final fun getContinuationToken ()Ljava/lang/String;
+	public final fun getNextContinuationToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isTruncated ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/metrics/MetricsListing$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/multipart/CompleteMultipartUpload {
+	public static final field Companion Lcom/davils/k3/core/contract/multipart/CompleteMultipartUpload$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getParts ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/multipart/CompleteMultipartUpload$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/multipart/CompletedPart {
+	public static final field Companion Lcom/davils/k3/core/contract/multipart/CompletedPart$Companion;
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksumCrc32 ()Ljava/lang/String;
+	public final fun getChecksumCrc32c ()Ljava/lang/String;
+	public final fun getChecksumCrc64Nvme ()Ljava/lang/String;
+	public final fun getChecksumSha1 ()Ljava/lang/String;
+	public final fun getChecksumSha256 ()Ljava/lang/String;
+	public final fun getETag-liyBiyo ()Ljava/lang/String;
+	public final fun getPartNumber ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/multipart/CompletedPart$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/multipart/CompletedUpload {
+	public static final field Companion Lcom/davils/k3/core/contract/multipart/CompletedUpload$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBucket-svJphIA ()Ljava/lang/String;
+	public final fun getChecksumCrc32 ()Ljava/lang/String;
+	public final fun getChecksumCrc32c ()Ljava/lang/String;
+	public final fun getChecksumCrc64Nvme ()Ljava/lang/String;
+	public final fun getChecksumSha1 ()Ljava/lang/String;
+	public final fun getChecksumSha256 ()Ljava/lang/String;
+	public final fun getChecksumType ()Ljava/lang/String;
+	public final fun getETag-YoOgW_E ()Ljava/lang/String;
+	public final fun getKey-2lbFTWg ()Ljava/lang/String;
+	public final fun getLocation ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/multipart/CompletedUpload$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/multipart/CopiedObject {
+	public static final field Companion Lcom/davils/k3/core/contract/multipart/CopiedObject$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksumCrc32 ()Ljava/lang/String;
+	public final fun getChecksumCrc32c ()Ljava/lang/String;
+	public final fun getChecksumCrc64Nvme ()Ljava/lang/String;
+	public final fun getChecksumSha1 ()Ljava/lang/String;
+	public final fun getChecksumSha256 ()Ljava/lang/String;
+	public final fun getChecksumType ()Ljava/lang/String;
+	public final fun getETag-YoOgW_E ()Ljava/lang/String;
+	public final fun getLastModified ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/multipart/CopiedObject$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/multipart/CopiedPart {
+	public static final field Companion Lcom/davils/k3/core/contract/multipart/CopiedPart$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksumCrc32 ()Ljava/lang/String;
+	public final fun getChecksumCrc32c ()Ljava/lang/String;
+	public final fun getChecksumCrc64Nvme ()Ljava/lang/String;
+	public final fun getChecksumSha1 ()Ljava/lang/String;
+	public final fun getChecksumSha256 ()Ljava/lang/String;
+	public final fun getETag-YoOgW_E ()Ljava/lang/String;
+	public final fun getLastModified ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/multipart/CopiedPart$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/multipart/InitiatedUpload {
+	public static final field Companion Lcom/davils/k3/core/contract/multipart/InitiatedUpload$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBucket-e0xg8HQ ()Ljava/lang/String;
+	public final fun getKey-Uww1WoE ()Ljava/lang/String;
+	public final fun getUploadId-HVqi028 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/multipart/InitiatedUpload$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/multipart/PartListing {
+	public static final field Companion Lcom/davils/k3/core/contract/multipart/PartListing$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/util/List;Lcom/davils/k3/core/contract/common/Initiator;Lcom/davils/k3/core/contract/common/Owner;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/util/List;Lcom/davils/k3/core/contract/common/Initiator;Lcom/davils/k3/core/contract/common/Owner;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBucket-e0xg8HQ ()Ljava/lang/String;
+	public final fun getChecksumAlgorithm ()Ljava/lang/String;
+	public final fun getChecksumType ()Ljava/lang/String;
+	public final fun getInitiator ()Lcom/davils/k3/core/contract/common/Initiator;
+	public final fun getKey-Uww1WoE ()Ljava/lang/String;
+	public final fun getMaxParts ()Ljava/lang/Integer;
+	public final fun getNextPartNumberMarker ()Ljava/lang/Integer;
+	public final fun getOwner ()Lcom/davils/k3/core/contract/common/Owner;
+	public final fun getPartNumberMarker ()Ljava/lang/Integer;
+	public final fun getParts ()Ljava/util/List;
+	public final fun getStorageClass-djd7r50 ()Ljava/lang/String;
+	public final fun getUploadId-HVqi028 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isTruncated ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/multipart/PartListing$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/multipart/PartSummary {
+	public static final field Companion Lcom/davils/k3/core/contract/multipart/PartSummary$Companion;
+	public synthetic fun <init> (ILkotlin/time/Instant;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (ILkotlin/time/Instant;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksumCrc32 ()Ljava/lang/String;
+	public final fun getChecksumCrc32c ()Ljava/lang/String;
+	public final fun getChecksumCrc64Nvme ()Ljava/lang/String;
+	public final fun getChecksumSha1 ()Ljava/lang/String;
+	public final fun getChecksumSha256 ()Ljava/lang/String;
+	public final fun getETag-liyBiyo ()Ljava/lang/String;
+	public final fun getLastModified ()Lkotlin/time/Instant;
+	public final fun getPartNumber ()I
+	public final fun getSize ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/multipart/PartSummary$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/multipart/UploadListing {
+	public static final field Companion Lcom/davils/k3/core/contract/multipart/UploadListing$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBucket-e0xg8HQ ()Ljava/lang/String;
+	public final fun getCommonPrefixes ()Ljava/util/List;
+	public final fun getDelimiter ()Ljava/lang/String;
+	public final fun getEncodingType ()Ljava/lang/String;
+	public final fun getKeyMarker ()Ljava/lang/String;
+	public final fun getMaxUploads ()Ljava/lang/Integer;
+	public final fun getNextKeyMarker ()Ljava/lang/String;
+	public final fun getNextUploadIdMarker ()Ljava/lang/String;
+	public final fun getPrefix ()Ljava/lang/String;
+	public final fun getUploadIdMarker ()Ljava/lang/String;
+	public final fun getUploads ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isTruncated ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/multipart/UploadListing$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/multipart/UploadSummary {
+	public static final field Companion Lcom/davils/k3/core/contract/multipart/UploadSummary$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/core/contract/common/Initiator;Lcom/davils/k3/core/contract/common/Owner;Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/core/contract/common/Initiator;Lcom/davils/k3/core/contract/common/Owner;Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksumAlgorithm ()Ljava/lang/String;
+	public final fun getChecksumType ()Ljava/lang/String;
+	public final fun getInitiated ()Lkotlin/time/Instant;
+	public final fun getInitiator ()Lcom/davils/k3/core/contract/common/Initiator;
+	public final fun getKey-Uww1WoE ()Ljava/lang/String;
+	public final fun getOwner ()Lcom/davils/k3/core/contract/common/Owner;
+	public final fun getStorageClass-djd7r50 ()Ljava/lang/String;
+	public final fun getUploadId-HVqi028 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/multipart/UploadSummary$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/notification/EventBridgeConfiguration {
+	public static final field INSTANCE Lcom/davils/k3/core/contract/notification/EventBridgeConfiguration;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/notification/FilterRule {
+	public static final field Companion Lcom/davils/k3/core/contract/notification/FilterRule$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/notification/FilterRule$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/notification/KeyFilter {
+	public static final field Companion Lcom/davils/k3/core/contract/notification/KeyFilter$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRules ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/notification/KeyFilter$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/notification/LambdaConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/notification/LambdaConfiguration$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/davils/k3/core/contract/notification/NotificationFilter;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/davils/k3/core/contract/notification/NotificationFilter;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCloudFunction ()Ljava/lang/String;
+	public final fun getEvents ()Ljava/util/List;
+	public final fun getFilter ()Lcom/davils/k3/core/contract/notification/NotificationFilter;
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/notification/LambdaConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/notification/NotificationConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/notification/NotificationConfiguration$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Lcom/davils/k3/core/contract/notification/EventBridgeConfiguration;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Lcom/davils/k3/core/contract/notification/EventBridgeConfiguration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEventBridgeConfiguration ()Lcom/davils/k3/core/contract/notification/EventBridgeConfiguration;
+	public final fun getLambdaConfigurations ()Ljava/util/List;
+	public final fun getQueueConfigurations ()Ljava/util/List;
+	public final fun getTopicConfigurations ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/notification/NotificationConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/notification/NotificationFilter {
+	public static final field Companion Lcom/davils/k3/core/contract/notification/NotificationFilter$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/k3/core/contract/notification/KeyFilter;)V
+	public synthetic fun <init> (Lcom/davils/k3/core/contract/notification/KeyFilter;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Lcom/davils/k3/core/contract/notification/KeyFilter;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/notification/NotificationFilter$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/notification/QueueConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/notification/QueueConfiguration$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/davils/k3/core/contract/notification/NotificationFilter;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/davils/k3/core/contract/notification/NotificationFilter;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEvents ()Ljava/util/List;
+	public final fun getFilter ()Lcom/davils/k3/core/contract/notification/NotificationFilter;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getQueue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/notification/QueueConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/notification/TopicConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/notification/TopicConfiguration$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/davils/k3/core/contract/notification/NotificationFilter;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/davils/k3/core/contract/notification/NotificationFilter;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEvents ()Ljava/util/List;
+	public final fun getFilter ()Lcom/davils/k3/core/contract/notification/NotificationFilter;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getTopic ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/notification/TopicConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/payment/RequestPaymentConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/payment/RequestPaymentConfiguration$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPayer-xERv3lw ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/payment/RequestPaymentConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/policy/BucketPolicy {
+	public static final field Companion Lcom/davils/k3/core/contract/policy/BucketPolicy$Companion;
+	public static final field VERSION Ljava/lang/String;
+	public fun <init> (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getStatements ()Ljava/util/List;
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/policy/BucketPolicy$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/policy/PolicyEffect : java/lang/Enum {
+	public static final field Allow Lcom/davils/k3/core/contract/policy/PolicyEffect;
+	public static final field Companion Lcom/davils/k3/core/contract/policy/PolicyEffect$Companion;
+	public static final field Deny Lcom/davils/k3/core/contract/policy/PolicyEffect;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/k3/core/contract/policy/PolicyEffect;
+	public static fun values ()[Lcom/davils/k3/core/contract/policy/PolicyEffect;
+}
+
+public final class com/davils/k3/core/contract/policy/PolicyEffect$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/policy/PolicyJson {
+	public static final field INSTANCE Lcom/davils/k3/core/contract/policy/PolicyJson;
+	public final fun decodeOrNull (Ljava/lang/String;)Lcom/davils/k3/core/contract/policy/BucketPolicy;
+	public final fun encode (Lcom/davils/k3/core/contract/policy/BucketPolicy;)Ljava/lang/String;
+}
+
+public abstract interface com/davils/k3/core/contract/policy/PolicyPrincipal {
+	public static final field Companion Lcom/davils/k3/core/contract/policy/PolicyPrincipal$Companion;
+}
+
+public final class com/davils/k3/core/contract/policy/PolicyPrincipal$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/policy/PolicyPrincipal$Everyone : com/davils/k3/core/contract/policy/PolicyPrincipal {
+	public static final field INSTANCE Lcom/davils/k3/core/contract/policy/PolicyPrincipal$Everyone;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/policy/PolicyPrincipal$Named : com/davils/k3/core/contract/policy/PolicyPrincipal {
+	public static final field Companion Lcom/davils/k3/core/contract/policy/PolicyPrincipal$Named$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccounts ()Ljava/util/List;
+	public final fun getCanonicalUsers ()Ljava/util/List;
+	public final fun getFederated ()Ljava/util/List;
+	public final fun getServices ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/policy/PolicyPrincipal$Named$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/policy/PolicyStatement {
+	public static final field Companion Lcom/davils/k3/core/contract/policy/PolicyStatement$Companion;
+	public fun <init> (Lcom/davils/k3/core/contract/policy/PolicyEffect;Ljava/lang/String;Lcom/davils/k3/core/contract/policy/PolicyPrincipal;Lcom/davils/k3/core/contract/policy/PolicyPrincipal;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Map;)V
+	public synthetic fun <init> (Lcom/davils/k3/core/contract/policy/PolicyEffect;Ljava/lang/String;Lcom/davils/k3/core/contract/policy/PolicyPrincipal;Lcom/davils/k3/core/contract/policy/PolicyPrincipal;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActions ()Ljava/util/List;
+	public final fun getConditions ()Ljava/util/Map;
+	public final fun getEffect ()Lcom/davils/k3/core/contract/policy/PolicyEffect;
+	public final fun getNotActions ()Ljava/util/List;
+	public final fun getNotPrincipal ()Lcom/davils/k3/core/contract/policy/PolicyPrincipal;
+	public final fun getNotResources ()Ljava/util/List;
+	public final fun getPrincipal ()Lcom/davils/k3/core/contract/policy/PolicyPrincipal;
+	public final fun getResources ()Ljava/util/List;
+	public final fun getSid ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/policy/PolicyStatement$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/replication/AccessControlTranslation {
+	public static final field Companion Lcom/davils/k3/core/contract/replication/AccessControlTranslation$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOwner ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/replication/AccessControlTranslation$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/replication/ReplicaEncryption {
+	public static final field Companion Lcom/davils/k3/core/contract/replication/ReplicaEncryption$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReplicaKmsKeyId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/replication/ReplicaEncryption$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/replication/ReplicationConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/replication/ReplicationConfiguration$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRole ()Ljava/lang/String;
+	public final fun getRules ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/replication/ReplicationConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/replication/ReplicationDestination {
+	public static final field Companion Lcom/davils/k3/core/contract/replication/ReplicationDestination$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/core/contract/replication/AccessControlTranslation;Lcom/davils/k3/core/contract/replication/ReplicaEncryption;Lcom/davils/k3/core/contract/replication/ReplicationTime;Lcom/davils/k3/core/contract/replication/ReplicationMetrics;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/core/contract/replication/AccessControlTranslation;Lcom/davils/k3/core/contract/replication/ReplicaEncryption;Lcom/davils/k3/core/contract/replication/ReplicationTime;Lcom/davils/k3/core/contract/replication/ReplicationMetrics;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccessControlTranslation ()Lcom/davils/k3/core/contract/replication/AccessControlTranslation;
+	public final fun getAccount ()Ljava/lang/String;
+	public final fun getBucket ()Ljava/lang/String;
+	public final fun getEncryptionConfiguration ()Lcom/davils/k3/core/contract/replication/ReplicaEncryption;
+	public final fun getMetrics ()Lcom/davils/k3/core/contract/replication/ReplicationMetrics;
+	public final fun getReplicationTime ()Lcom/davils/k3/core/contract/replication/ReplicationTime;
+	public final fun getStorageClass-djd7r50 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/replication/ReplicationDestination$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/replication/ReplicationMetrics {
+	public static final field Companion Lcom/davils/k3/core/contract/replication/ReplicationMetrics$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/replication/ReplicationMinutes;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/replication/ReplicationMinutes;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEventThreshold ()Lcom/davils/k3/core/contract/replication/ReplicationMinutes;
+	public final fun getStatus-dJy96-s ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/replication/ReplicationMetrics$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/replication/ReplicationMinutes {
+	public static final field Companion Lcom/davils/k3/core/contract/replication/ReplicationMinutes$Companion;
+	public fun <init> (I)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMinutes ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/replication/ReplicationMinutes$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/replication/ReplicationRule {
+	public static final field Companion Lcom/davils/k3/core/contract/replication/ReplicationRule$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Lcom/davils/k3/core/contract/common/RuleFilter;Ljava/lang/String;Lcom/davils/k3/core/contract/replication/SourceSelectionCriteria;Lcom/davils/k3/core/contract/common/Status;Lcom/davils/k3/core/contract/replication/ReplicationDestination;Lcom/davils/k3/core/contract/common/Status;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Lcom/davils/k3/core/contract/common/RuleFilter;Ljava/lang/String;Lcom/davils/k3/core/contract/replication/SourceSelectionCriteria;Lcom/davils/k3/core/contract/common/Status;Lcom/davils/k3/core/contract/replication/ReplicationDestination;Lcom/davils/k3/core/contract/common/Status;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeleteMarkerReplication ()Lcom/davils/k3/core/contract/common/Status;
+	public final fun getDestination ()Lcom/davils/k3/core/contract/replication/ReplicationDestination;
+	public final fun getExistingObjectReplication ()Lcom/davils/k3/core/contract/common/Status;
+	public final fun getFilter ()Lcom/davils/k3/core/contract/common/RuleFilter;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getPrefix ()Ljava/lang/String;
+	public final fun getPriority ()Ljava/lang/Integer;
+	public final fun getSourceSelectionCriteria ()Lcom/davils/k3/core/contract/replication/SourceSelectionCriteria;
+	public final fun getStatus-dJy96-s ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/replication/ReplicationRule$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/replication/ReplicationTime {
+	public static final field Companion Lcom/davils/k3/core/contract/replication/ReplicationTime$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/replication/ReplicationMinutes;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStatus-dJy96-s ()Ljava/lang/String;
+	public final fun getTime ()Lcom/davils/k3/core/contract/replication/ReplicationMinutes;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/replication/ReplicationTime$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/replication/SourceSelectionCriteria {
+	public static final field Companion Lcom/davils/k3/core/contract/replication/SourceSelectionCriteria$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/k3/core/contract/common/Status;Lcom/davils/k3/core/contract/common/Status;)V
+	public synthetic fun <init> (Lcom/davils/k3/core/contract/common/Status;Lcom/davils/k3/core/contract/common/Status;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReplicaModifications ()Lcom/davils/k3/core/contract/common/Status;
+	public final fun getSseKmsEncryptedObjects ()Lcom/davils/k3/core/contract/common/Status;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/replication/SourceSelectionCriteria$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/restore/GlacierJobParameters {
+	public static final field Companion Lcom/davils/k3/core/contract/restore/GlacierJobParameters$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTier-wmqBLn0 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/restore/GlacierJobParameters$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/restore/RestoreRequest {
+	public static final field Companion Lcom/davils/k3/core/contract/restore/RestoreRequest$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/Integer;Lcom/davils/k3/core/contract/restore/GlacierJobParameters;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/Integer;Lcom/davils/k3/core/contract/restore/GlacierJobParameters;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDays ()Ljava/lang/Integer;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getGlacierJobParameters ()Lcom/davils/k3/core/contract/restore/GlacierJobParameters;
+	public final fun getTier-zhCkNow ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/restore/RestoreRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/select/CsvInput {
+	public static final field Companion Lcom/davils/k3/core/contract/select/CsvInput$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getComments ()Ljava/lang/String;
+	public final fun getFieldDelimiter ()Ljava/lang/String;
+	public final fun getFileHeaderInfo ()Ljava/lang/String;
+	public final fun getQuoteCharacter ()Ljava/lang/String;
+	public final fun getQuoteEscapeCharacter ()Ljava/lang/String;
+	public final fun getRecordDelimiter ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isQuotedRecordDelimiterAllowed ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/select/CsvInput$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/select/CsvOutput {
+	public static final field Companion Lcom/davils/k3/core/contract/select/CsvOutput$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFieldDelimiter ()Ljava/lang/String;
+	public final fun getQuoteCharacter ()Ljava/lang/String;
+	public final fun getQuoteEscapeCharacter ()Ljava/lang/String;
+	public final fun getQuoteFields ()Ljava/lang/String;
+	public final fun getRecordDelimiter ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/select/CsvOutput$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/select/InputSerialization {
+	public static final field Companion Lcom/davils/k3/core/contract/select/InputSerialization$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/select/CsvInput;Lcom/davils/k3/core/contract/select/JsonInput;Lcom/davils/k3/core/contract/select/ParquetInput;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/select/CsvInput;Lcom/davils/k3/core/contract/select/JsonInput;Lcom/davils/k3/core/contract/select/ParquetInput;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCompressionType ()Ljava/lang/String;
+	public final fun getCsv ()Lcom/davils/k3/core/contract/select/CsvInput;
+	public final fun getJson ()Lcom/davils/k3/core/contract/select/JsonInput;
+	public final fun getParquet ()Lcom/davils/k3/core/contract/select/ParquetInput;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/select/InputSerialization$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/select/JsonInput {
+	public static final field Companion Lcom/davils/k3/core/contract/select/JsonInput$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/select/JsonInput$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/select/JsonOutput {
+	public static final field Companion Lcom/davils/k3/core/contract/select/JsonOutput$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRecordDelimiter ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/select/JsonOutput$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/select/OutputSerialization {
+	public static final field Companion Lcom/davils/k3/core/contract/select/OutputSerialization$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/k3/core/contract/select/CsvOutput;Lcom/davils/k3/core/contract/select/JsonOutput;)V
+	public synthetic fun <init> (Lcom/davils/k3/core/contract/select/CsvOutput;Lcom/davils/k3/core/contract/select/JsonOutput;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCsv ()Lcom/davils/k3/core/contract/select/CsvOutput;
+	public final fun getJson ()Lcom/davils/k3/core/contract/select/JsonOutput;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/select/OutputSerialization$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/select/ParquetInput {
+	public static final field INSTANCE Lcom/davils/k3/core/contract/select/ParquetInput;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/select/RequestProgress {
+	public static final field Companion Lcom/davils/k3/core/contract/select/RequestProgress$Companion;
+	public fun <init> (Z)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public final fun isEnabled ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/select/RequestProgress$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/select/ScanRange {
+	public static final field Companion Lcom/davils/k3/core/contract/select/ScanRange$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Long;Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/Long;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnd ()Ljava/lang/Long;
+	public final fun getStart ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/select/ScanRange$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/select/SelectProgress {
+	public static final field Companion Lcom/davils/k3/core/contract/select/SelectProgress$Companion;
+	public fun <init> (JJJ)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytesProcessed ()J
+	public final fun getBytesReturned ()J
+	public final fun getBytesScanned ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/select/SelectProgress$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/select/SelectRequest {
+	public static final field Companion Lcom/davils/k3/core/contract/select/SelectRequest$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/core/contract/select/RequestProgress;Lcom/davils/k3/core/contract/select/InputSerialization;Lcom/davils/k3/core/contract/select/OutputSerialization;Lcom/davils/k3/core/contract/select/ScanRange;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/core/contract/select/RequestProgress;Lcom/davils/k3/core/contract/select/InputSerialization;Lcom/davils/k3/core/contract/select/OutputSerialization;Lcom/davils/k3/core/contract/select/ScanRange;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExpression ()Ljava/lang/String;
+	public final fun getExpressionType ()Ljava/lang/String;
+	public final fun getInputSerialization ()Lcom/davils/k3/core/contract/select/InputSerialization;
+	public final fun getOutputSerialization ()Lcom/davils/k3/core/contract/select/OutputSerialization;
+	public final fun getRequestProgress ()Lcom/davils/k3/core/contract/select/RequestProgress;
+	public final fun getScanRange ()Lcom/davils/k3/core/contract/select/ScanRange;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/select/SelectRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/select/SelectStats {
+	public static final field Companion Lcom/davils/k3/core/contract/select/SelectStats$Companion;
+	public fun <init> (JJJ)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytesProcessed ()J
+	public final fun getBytesReturned ()J
+	public final fun getBytesScanned ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/select/SelectStats$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/session/SessionCredentials {
+	public static final field Companion Lcom/davils/k3/core/contract/session/SessionCredentials$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccessKeyId ()Ljava/lang/String;
+	public final fun getExpiration ()Lkotlin/time/Instant;
+	public final fun getSecretAccessKey ()Ljava/lang/String;
+	public final fun getSessionToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/session/SessionCredentials$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/session/SessionResult {
+	public static final field Companion Lcom/davils/k3/core/contract/session/SessionResult$Companion;
+	public fun <init> (Lcom/davils/k3/core/contract/session/SessionCredentials;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCredentials ()Lcom/davils/k3/core/contract/session/SessionCredentials;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/session/SessionResult$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/tagging/Tagging {
+	public static final field Companion Lcom/davils/k3/core/contract/tagging/Tagging$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTagSet ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/tagging/Tagging$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/tiering/Tiering {
+	public static final field Companion Lcom/davils/k3/core/contract/tiering/Tiering$Companion;
+	public synthetic fun <init> (ILjava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccessTier-sc_hBUI ()Ljava/lang/String;
+	public final fun getDays ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/tiering/Tiering$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/tiering/TieringConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/tiering/TieringConfiguration$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/common/RuleFilter;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/k3/core/contract/common/RuleFilter;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFilter ()Lcom/davils/k3/core/contract/common/RuleFilter;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getStatus-dJy96-s ()Ljava/lang/String;
+	public final fun getTierings ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/tiering/TieringConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/tiering/TieringListing {
+	public static final field Companion Lcom/davils/k3/core/contract/tiering/TieringListing$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConfigurations ()Ljava/util/List;
+	public final fun getContinuationToken ()Ljava/lang/String;
+	public final fun getNextContinuationToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isTruncated ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/tiering/TieringListing$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/versioning/VersioningConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/versioning/VersioningConfiguration$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMfaDelete ()Ljava/lang/String;
+	public final fun getStatus-oryxsiE ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/versioning/VersioningConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/website/IndexDocument {
+	public static final field Companion Lcom/davils/k3/core/contract/website/IndexDocument$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSuffix ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/website/IndexDocument$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/website/Redirect {
+	public static final field Companion Lcom/davils/k3/core/contract/website/Redirect$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHostName ()Ljava/lang/String;
+	public final fun getHttpRedirectCode ()Ljava/lang/String;
+	public final fun getProtocol ()Ljava/lang/String;
+	public final fun getReplaceKeyPrefixWith ()Ljava/lang/String;
+	public final fun getReplaceKeyWith ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/website/Redirect$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/website/RedirectAllRequestsTo {
+	public static final field Companion Lcom/davils/k3/core/contract/website/RedirectAllRequestsTo$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHostName ()Ljava/lang/String;
+	public final fun getProtocol ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/website/RedirectAllRequestsTo$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/website/RoutingCondition {
+	public static final field Companion Lcom/davils/k3/core/contract/website/RoutingCondition$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHttpErrorCodeReturnedEquals ()Ljava/lang/String;
+	public final fun getKeyPrefixEquals ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/website/RoutingCondition$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/website/RoutingRule {
+	public static final field Companion Lcom/davils/k3/core/contract/website/RoutingRule$Companion;
+	public fun <init> (Lcom/davils/k3/core/contract/website/RoutingCondition;Lcom/davils/k3/core/contract/website/Redirect;)V
+	public synthetic fun <init> (Lcom/davils/k3/core/contract/website/RoutingCondition;Lcom/davils/k3/core/contract/website/Redirect;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCondition ()Lcom/davils/k3/core/contract/website/RoutingCondition;
+	public final fun getRedirect ()Lcom/davils/k3/core/contract/website/Redirect;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/website/RoutingRule$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/website/WebsiteConfiguration {
+	public static final field Companion Lcom/davils/k3/core/contract/website/WebsiteConfiguration$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/k3/core/contract/website/WebsiteErrorDocument;Lcom/davils/k3/core/contract/website/IndexDocument;Lcom/davils/k3/core/contract/website/RedirectAllRequestsTo;Ljava/util/List;)V
+	public synthetic fun <init> (Lcom/davils/k3/core/contract/website/WebsiteErrorDocument;Lcom/davils/k3/core/contract/website/IndexDocument;Lcom/davils/k3/core/contract/website/RedirectAllRequestsTo;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrorDocument ()Lcom/davils/k3/core/contract/website/WebsiteErrorDocument;
+	public final fun getIndexDocument ()Lcom/davils/k3/core/contract/website/IndexDocument;
+	public final fun getRedirectAllRequestsTo ()Lcom/davils/k3/core/contract/website/RedirectAllRequestsTo;
+	public final fun getRoutingRules ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/website/WebsiteConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/contract/website/WebsiteErrorDocument {
+	public static final field Companion Lcom/davils/k3/core/contract/website/WebsiteErrorDocument$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/contract/website/WebsiteErrorDocument$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/encoding/UriEncoding {
+	public static final field INSTANCE Lcom/davils/k3/core/encoding/UriEncoding;
+	public final fun component (Ljava/lang/String;)Ljava/lang/String;
+	public final fun path (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface com/davils/k3/core/encryption/Encryption {
+	public static final synthetic field Companion Lcom/davils/k3/core/encryption/Encryption$Companion;
+}
+
+public final class com/davils/k3/core/encryption/Encryption$CustomerKey : com/davils/k3/core/encryption/Encryption {
+	public static final field Companion Lcom/davils/k3/core/encryption/Encryption$CustomerKey$Companion;
+	public synthetic fun <init> (Lcom/davils/krypt/core/SecretBytes;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Lcom/davils/krypt/core/SecretBytes;
+	public final fun getKeyMd5 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/encryption/Encryption$CustomerKey$Companion {
+	public final fun ofOrNull (Lcom/davils/krypt/core/SecretBytes;)Lcom/davils/k3/core/encryption/Encryption$CustomerKey;
+}
+
+public final class com/davils/k3/core/encryption/Encryption$DualLayerKms : com/davils/k3/core/encryption/Encryption {
+	public static final field Companion Lcom/davils/k3/core/encryption/Encryption$DualLayerKms$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContext ()Ljava/util/Map;
+	public final fun getKeyId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/encryption/Encryption$DualLayerKms$Companion {
+	public final fun ofOrNull (Ljava/lang/String;Ljava/util/Map;)Lcom/davils/k3/core/encryption/Encryption$DualLayerKms;
+	public static synthetic fun ofOrNull$default (Lcom/davils/k3/core/encryption/Encryption$DualLayerKms$Companion;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lcom/davils/k3/core/encryption/Encryption$DualLayerKms;
+}
+
+public final class com/davils/k3/core/encryption/Encryption$Kms : com/davils/k3/core/encryption/Encryption {
+	public static final field Companion Lcom/davils/k3/core/encryption/Encryption$Kms$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;Ljava/lang/Boolean;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContext ()Ljava/util/Map;
+	public final fun getKeyId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isBucketKeyEnabled ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/encryption/Encryption$Kms$Companion {
+	public final fun ofOrNull (Ljava/lang/String;Ljava/util/Map;Ljava/lang/Boolean;)Lcom/davils/k3/core/encryption/Encryption$Kms;
+	public static synthetic fun ofOrNull$default (Lcom/davils/k3/core/encryption/Encryption$Kms$Companion;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Boolean;ILjava/lang/Object;)Lcom/davils/k3/core/encryption/Encryption$Kms;
+}
+
+public final class com/davils/k3/core/encryption/Encryption$S3Managed : com/davils/k3/core/encryption/Encryption {
+	public static final field INSTANCE Lcom/davils/k3/core/encryption/Encryption$S3Managed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/endpoint/Addressing : java/lang/Enum {
+	public static final field Auto Lcom/davils/k3/core/endpoint/Addressing;
+	public static final field PathStyle Lcom/davils/k3/core/endpoint/Addressing;
+	public static final field VirtualHosted Lcom/davils/k3/core/endpoint/Addressing;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/k3/core/endpoint/Addressing;
+	public static fun values ()[Lcom/davils/k3/core/endpoint/Addressing;
+}
+
+public final class com/davils/k3/core/endpoint/Endpoint {
+	public static final field Companion Lcom/davils/k3/core/endpoint/Endpoint$Companion;
+	public synthetic fun <init> (Lcom/davils/k3/core/endpoint/Scheme;Ljava/lang/String;Lcom/davils/konnect/core/port/Port;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBasePath ()Ljava/lang/String;
+	public final fun getHost ()Ljava/lang/String;
+	public final fun getPort-QijQQSI ()Lcom/davils/konnect/core/port/Port;
+	public final fun getScheme ()Lcom/davils/k3/core/endpoint/Scheme;
+	public fun hashCode ()I
+	public final fun isAws ()Z
+	public final fun isSecure ()Z
+	public final fun target-kIl_iMs (Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/core/endpoint/Addressing;)Lcom/davils/k3/core/endpoint/Target;
+	public static synthetic fun target-kIl_iMs$default (Lcom/davils/k3/core/endpoint/Endpoint;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/core/endpoint/Addressing;ILjava/lang/Object;)Lcom/davils/k3/core/endpoint/Target;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/endpoint/Endpoint$Companion {
+	public final fun aws-sQaYYg8 (Ljava/lang/String;ZZZ)Lcom/davils/k3/core/endpoint/Endpoint;
+	public static synthetic fun aws-sQaYYg8$default (Lcom/davils/k3/core/endpoint/Endpoint$Companion;Ljava/lang/String;ZZZILjava/lang/Object;)Lcom/davils/k3/core/endpoint/Endpoint;
+	public final fun parse (Ljava/lang/String;)Lcom/davils/k3/core/endpoint/Endpoint;
+	public final fun parseOrNull (Ljava/lang/String;)Lcom/davils/k3/core/endpoint/Endpoint;
+}
+
+public final class com/davils/k3/core/endpoint/Scheme : java/lang/Enum {
+	public static final field Http Lcom/davils/k3/core/endpoint/Scheme;
+	public static final field Https Lcom/davils/k3/core/endpoint/Scheme;
+	public final fun getDefaultPort-KoCe0UA ()I
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getValue ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/k3/core/endpoint/Scheme;
+	public static fun values ()[Lcom/davils/k3/core/endpoint/Scheme;
+}
+
+public final class com/davils/k3/core/endpoint/Target {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuthority ()Ljava/lang/String;
+	public final fun getHost ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getPort-QijQQSI ()Lcom/davils/konnect/core/port/Port;
+	public final fun getScheme ()Lcom/davils/k3/core/endpoint/Scheme;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun url (Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun url$default (Lcom/davils/k3/core/endpoint/Target;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/failure/ErrorCode {
+	public static final field Companion Lcom/davils/k3/core/failure/ErrorCode$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/failure/ErrorCode;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public static final fun isRedirect-impl (Ljava/lang/String;)Z
+	public static final fun isThrottling-impl (Ljava/lang/String;)Z
+	public static final fun isTransient-impl (Ljava/lang/String;)Z
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/failure/ErrorCode$Companion {
+	public final fun getAccessDenied-BxZWwig ()Ljava/lang/String;
+	public final fun getAccountProblem-BxZWwig ()Ljava/lang/String;
+	public final fun getAuthorizationHeaderMalformed-BxZWwig ()Ljava/lang/String;
+	public final fun getBadDigest-BxZWwig ()Ljava/lang/String;
+	public final fun getBucketAlreadyExists-BxZWwig ()Ljava/lang/String;
+	public final fun getBucketAlreadyOwnedByYou-BxZWwig ()Ljava/lang/String;
+	public final fun getBucketNotEmpty-BxZWwig ()Ljava/lang/String;
+	public final fun getConditionalRequestConflict-BxZWwig ()Ljava/lang/String;
+	public final fun getEntityTooLarge-BxZWwig ()Ljava/lang/String;
+	public final fun getEntityTooSmall-BxZWwig ()Ljava/lang/String;
+	public final fun getExpiredToken-BxZWwig ()Ljava/lang/String;
+	public final fun getIllegalLocationConstraintException-BxZWwig ()Ljava/lang/String;
+	public final fun getInternalError-BxZWwig ()Ljava/lang/String;
+	public final fun getInvalidAccessKeyId-BxZWwig ()Ljava/lang/String;
+	public final fun getInvalidArgument-BxZWwig ()Ljava/lang/String;
+	public final fun getInvalidBucketName-BxZWwig ()Ljava/lang/String;
+	public final fun getInvalidBucketState-BxZWwig ()Ljava/lang/String;
+	public final fun getInvalidDigest-BxZWwig ()Ljava/lang/String;
+	public final fun getInvalidObjectState-BxZWwig ()Ljava/lang/String;
+	public final fun getInvalidPart-BxZWwig ()Ljava/lang/String;
+	public final fun getInvalidPartOrder-BxZWwig ()Ljava/lang/String;
+	public final fun getInvalidRange-BxZWwig ()Ljava/lang/String;
+	public final fun getInvalidRequest-BxZWwig ()Ljava/lang/String;
+	public final fun getInvalidStorageClass-BxZWwig ()Ljava/lang/String;
+	public final fun getInvalidToken-BxZWwig ()Ljava/lang/String;
+	public final fun getKeyTooLongError-BxZWwig ()Ljava/lang/String;
+	public final fun getMalformedXML-BxZWwig ()Ljava/lang/String;
+	public final fun getMethodNotAllowed-BxZWwig ()Ljava/lang/String;
+	public final fun getMissingContentLength-BxZWwig ()Ljava/lang/String;
+	public final fun getNoSuchBucket-BxZWwig ()Ljava/lang/String;
+	public final fun getNoSuchBucketPolicy-BxZWwig ()Ljava/lang/String;
+	public final fun getNoSuchCORSConfiguration-BxZWwig ()Ljava/lang/String;
+	public final fun getNoSuchKey-BxZWwig ()Ljava/lang/String;
+	public final fun getNoSuchLifecycleConfiguration-BxZWwig ()Ljava/lang/String;
+	public final fun getNoSuchObjectLockConfiguration-BxZWwig ()Ljava/lang/String;
+	public final fun getNoSuchPublicAccessBlockConfiguration-BxZWwig ()Ljava/lang/String;
+	public final fun getNoSuchTagSet-BxZWwig ()Ljava/lang/String;
+	public final fun getNoSuchUpload-BxZWwig ()Ljava/lang/String;
+	public final fun getNoSuchVersion-BxZWwig ()Ljava/lang/String;
+	public final fun getNoSuchWebsiteConfiguration-BxZWwig ()Ljava/lang/String;
+	public final fun getNotImplemented-BxZWwig ()Ljava/lang/String;
+	public final fun getNotModified-BxZWwig ()Ljava/lang/String;
+	public final fun getOperationAborted-BxZWwig ()Ljava/lang/String;
+	public final fun getPermanentRedirect-BxZWwig ()Ljava/lang/String;
+	public final fun getPreconditionFailed-BxZWwig ()Ljava/lang/String;
+	public final fun getRedirect-BxZWwig ()Ljava/lang/String;
+	public final fun getRequestTimeTooSkewed-BxZWwig ()Ljava/lang/String;
+	public final fun getRequestTimeout-BxZWwig ()Ljava/lang/String;
+	public final fun getServerSideEncryptionConfigurationNotFoundError-BxZWwig ()Ljava/lang/String;
+	public final fun getServiceUnavailable-BxZWwig ()Ljava/lang/String;
+	public final fun getSignatureDoesNotMatch-BxZWwig ()Ljava/lang/String;
+	public final fun getSlowDown-BxZWwig ()Ljava/lang/String;
+	public final fun getTemporaryRedirect-BxZWwig ()Ljava/lang/String;
+	public final fun getThrottling-BxZWwig ()Ljava/lang/String;
+	public final fun getTooManyBuckets-BxZWwig ()Ljava/lang/String;
+	public final fun getUnknown-BxZWwig ()Ljava/lang/String;
+	public final fun parseOrNull-6LscCsE (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface com/davils/k3/core/failure/Failure {
+	public abstract fun getClassification ()Lcom/davils/k3/core/failure/FailureClass;
+	public abstract fun getMessage ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/failure/Failure$ChecksumMismatch : com/davils/k3/core/failure/Failure {
+	public fun <init> (Lcom/davils/k3/core/checksum/ChecksumAlgorithm;Ljava/lang/String;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActual ()Ljava/lang/String;
+	public final fun getAlgorithm ()Lcom/davils/k3/core/checksum/ChecksumAlgorithm;
+	public fun getClassification ()Lcom/davils/k3/core/failure/FailureClass;
+	public final fun getExpected ()Ljava/lang/String;
+	public fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/failure/Failure$Closed : com/davils/k3/core/failure/Failure {
+	public static final field INSTANCE Lcom/davils/k3/core/failure/Failure$Closed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getClassification ()Lcom/davils/k3/core/failure/FailureClass;
+	public fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/failure/Failure$Credentials : com/davils/k3/core/failure/Failure {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getClassification ()Lcom/davils/k3/core/failure/FailureClass;
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/failure/Failure$Invalid : com/davils/k3/core/failure/Failure {
+	public fun <init> (Lcom/davils/kore/core/validation/report/ValidationReport;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getClassification ()Lcom/davils/k3/core/failure/FailureClass;
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getReport ()Lcom/davils/kore/core/validation/report/ValidationReport;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/failure/Failure$Malformed : com/davils/k3/core/failure/Failure {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getClassification ()Lcom/davils/k3/core/failure/FailureClass;
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/failure/Failure$Refused : com/davils/k3/core/failure/Failure {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getClassification ()Lcom/davils/k3/core/failure/FailureClass;
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/failure/Failure$Rejected : com/davils/k3/core/failure/Failure {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getClassification ()Lcom/davils/k3/core/failure/FailureClass;
+	public final fun getKind ()Ljava/lang/String;
+	public fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/failure/Failure$Service : com/davils/k3/core/failure/Failure {
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getClassification ()Lcom/davils/k3/core/failure/FailureClass;
+	public final fun getCode-BxZWwig ()Ljava/lang/String;
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getExtendedRequestId ()Ljava/lang/String;
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getRegion--6h7EsI ()Ljava/lang/String;
+	public final fun getRequestId ()Ljava/lang/String;
+	public final fun getStatus ()I
+	public fun hashCode ()I
+	public final fun isConflict ()Z
+	public final fun isForbidden ()Z
+	public final fun isNotFound ()Z
+	public final fun isPreconditionFailed ()Z
+	public final fun isRangeNotSatisfiable ()Z
+	public final fun isUnsupported ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/failure/Failure$Storage : com/davils/k3/core/failure/Failure {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getClassification ()Lcom/davils/k3/core/failure/FailureClass;
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/failure/Failure$Tls : com/davils/k3/core/failure/Failure {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getClassification ()Lcom/davils/k3/core/failure/FailureClass;
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/failure/Failure$TooLarge : com/davils/k3/core/failure/Failure {
+	public fun <init> (J)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getClassification ()Lcom/davils/k3/core/failure/FailureClass;
+	public final fun getLimit ()J
+	public fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/failure/Failure$Transport : com/davils/k3/core/failure/Failure {
+	public fun <init> (Ljava/lang/String;ZZ)V
+	public synthetic fun <init> (Ljava/lang/String;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getClassification ()Lcom/davils/k3/core/failure/FailureClass;
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isSent ()Z
+	public final fun isTimeout ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/failure/FailureClass : java/lang/Enum {
+	public static final field Permanent Lcom/davils/k3/core/failure/FailureClass;
+	public static final field Transient Lcom/davils/k3/core/failure/FailureClass;
+	public static final field Uncertain Lcom/davils/k3/core/failure/FailureClass;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/k3/core/failure/FailureClass;
+	public static fun values ()[Lcom/davils/k3/core/failure/FailureClass;
+}
+
+public final class com/davils/k3/core/failure/FailureException : java/lang/RuntimeException {
+	public fun <init> (Lcom/davils/k3/core/failure/Failure;)V
+	public final fun getFailure ()Lcom/davils/k3/core/failure/Failure;
+}
+
+public final class com/davils/k3/core/model/AccessTier {
+	public static final field Companion Lcom/davils/k3/core/model/AccessTier$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/AccessTier;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/AccessTier$Companion {
+	public final fun getArchiveAccess-sc_hBUI ()Ljava/lang/String;
+	public final fun getDeepArchiveAccess-sc_hBUI ()Ljava/lang/String;
+	public final fun parse-qjvfTmE (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-JyDKa1Y (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/AccountId {
+	public static final field Companion Lcom/davils/k3/core/model/AccountId$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/AccountId;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/AccountId$Companion {
+	public final fun parse-Oud_6GM (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-R4GxzqQ (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/BucketName {
+	public static final field Companion Lcom/davils/k3/core/model/BucketName$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/BucketName;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public static final fun getZone-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public static final fun isDirectory-impl (Ljava/lang/String;)Z
+	public static final fun isDnsCompatible-impl (Ljava/lang/String;)Z
+	public static final fun isVirtualHostable-impl (Ljava/lang/String;)Z
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/BucketName$Companion {
+	public final fun parse-usXOEiI (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-tyLQ0Dc (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/ETag {
+	public static final field Companion Lcom/davils/k3/core/model/ETag$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/ETag;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public static final fun getParts-impl (Ljava/lang/String;)Ljava/lang/Integer;
+	public static final fun getQuoted-impl (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun getUnquoted-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/ETag$Companion {
+	public final fun parse-0yPYEsw (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-BvFifi8 (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/EncryptionAlgorithm {
+	public static final field Companion Lcom/davils/k3/core/model/EncryptionAlgorithm$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/EncryptionAlgorithm;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/EncryptionAlgorithm$Companion {
+	public final fun getAes256-w_sVf8E ()Ljava/lang/String;
+	public final fun getDualLayerKms-w_sVf8E ()Ljava/lang/String;
+	public final fun getKms-w_sVf8E ()Ljava/lang/String;
+	public final fun parse-8mU7TAI (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-jUdZUzY (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/Frequency {
+	public static final field Companion Lcom/davils/k3/core/model/Frequency$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/Frequency;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/Frequency$Companion {
+	public final fun getDaily-Pyow8Vs ()Ljava/lang/String;
+	public final fun getWeekly-Pyow8Vs ()Ljava/lang/String;
+	public final fun parse-PpU9284 (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-PNUcjME (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/InventoryFormat {
+	public static final field Companion Lcom/davils/k3/core/model/InventoryFormat$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/InventoryFormat;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/InventoryFormat$Companion {
+	public final fun getCsv-FdLigD4 ()Ljava/lang/String;
+	public final fun getOrc-FdLigD4 ()Ljava/lang/String;
+	public final fun getParquet-FdLigD4 ()Ljava/lang/String;
+	public final fun parse-xowz4rU (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-IhVCGXw (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/LegalHoldStatus {
+	public static final field Companion Lcom/davils/k3/core/model/LegalHoldStatus$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/LegalHoldStatus;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/LegalHoldStatus$Companion {
+	public final fun getOff-Udl42hs ()Ljava/lang/String;
+	public final fun getOn-Udl42hs ()Ljava/lang/String;
+	public final fun parse-O8OW1zc (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-AJCUths (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/Metadata {
+	public static final field Companion Lcom/davils/k3/core/model/Metadata$Companion;
+	public static final synthetic fun box-impl (Ljava/util/Map;)Lcom/davils/k3/core/model/Metadata;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/util/Map;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/util/Map;Ljava/util/Map;)Z
+	public static final fun get-impl (Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun getBytes-impl (Ljava/util/Map;)I
+	public final fun getEntries ()Ljava/util/Map;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/util/Map;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/util/Map;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/util/Map;
+}
+
+public final class com/davils/k3/core/model/Metadata$Companion {
+	public final fun getNone-ozlhFFU ()Ljava/util/Map;
+	public final fun of-4a__58g (Ljava/util/Map;)Ljava/util/Map;
+	public final fun ofOrNull-AW3V3uI (Ljava/util/Map;)Ljava/util/Map;
+}
+
+public final class com/davils/k3/core/model/MetadataTableStatus {
+	public static final field Companion Lcom/davils/k3/core/model/MetadataTableStatus$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/MetadataTableStatus;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/MetadataTableStatus$Companion {
+	public final fun getActive-VZTuHmo ()Ljava/lang/String;
+	public final fun getCreating-VZTuHmo ()Ljava/lang/String;
+	public final fun getFailed-VZTuHmo ()Ljava/lang/String;
+	public final fun parse-dhY5eC4 (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-TD0Z4RQ (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/NotificationEvent {
+	public static final field Companion Lcom/davils/k3/core/model/NotificationEvent$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/NotificationEvent;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/NotificationEvent$Companion {
+	public final fun getLifecycleExpiration-LFeej-w ()Ljava/lang/String;
+	public final fun getObjectCreated-LFeej-w ()Ljava/lang/String;
+	public final fun getObjectRemoved-LFeej-w ()Ljava/lang/String;
+	public final fun getObjectRestore-LFeej-w ()Ljava/lang/String;
+	public final fun getReplication-LFeej-w ()Ljava/lang/String;
+	public final fun parse-dw91r9Q (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-Q2JbY8s (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/ObjectKey : java/lang/Comparable {
+	public static final field Companion Lcom/davils/k3/core/model/ObjectKey$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/ObjectKey;
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo-OeZFrpY (Ljava/lang/String;)I
+	public static fun compareTo-OeZFrpY (Ljava/lang/String;Ljava/lang/String;)I
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/ObjectKey$Companion {
+	public final fun parse-4D222Ps (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-pLhqWr8 (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/ObjectOwnership {
+	public static final field Companion Lcom/davils/k3/core/model/ObjectOwnership$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/ObjectOwnership;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/ObjectOwnership$Companion {
+	public final fun getBucketOwnerEnforced-dCUbBw4 ()Ljava/lang/String;
+	public final fun getBucketOwnerPreferred-dCUbBw4 ()Ljava/lang/String;
+	public final fun getObjectWriter-dCUbBw4 ()Ljava/lang/String;
+	public final fun parse-tTL0vds (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-Do2tBJw (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/PartNumber : java/lang/Comparable {
+	public static final field Companion Lcom/davils/k3/core/model/PartNumber$Companion;
+	public static final synthetic fun box-impl (I)Lcom/davils/k3/core/model/PartNumber;
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo-HoNerXA (I)I
+	public static fun compareTo-HoNerXA (II)I
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (ILjava/lang/Object;)Z
+	public static final fun equals-impl0 (II)Z
+	public final fun getValue ()I
+	public fun hashCode ()I
+	public static fun hashCode-impl (I)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (I)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()I
+}
+
+public final class com/davils/k3/core/model/PartNumber$Companion {
+	public final fun getFirst-GugD4aU ()I
+	public final fun getLast-GugD4aU ()I
+	public final fun of-fajlNQE (I)I
+	public final fun ofOrNull-jg7RI6g (I)Lcom/davils/k3/core/model/PartNumber;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/Payer {
+	public static final field Companion Lcom/davils/k3/core/model/Payer$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/Payer;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/Payer$Companion {
+	public final fun getBucketOwner-xERv3lw ()Ljava/lang/String;
+	public final fun getRequester-xERv3lw ()Ljava/lang/String;
+	public final fun parse-7wPT7Kw (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-XhkBloU (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/Permission {
+	public static final field Companion Lcom/davils/k3/core/model/Permission$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/Permission;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/Permission$Companion {
+	public final fun getFullControl-vUFV-6Y ()Ljava/lang/String;
+	public final fun getRead-vUFV-6Y ()Ljava/lang/String;
+	public final fun getReadAcp-vUFV-6Y ()Ljava/lang/String;
+	public final fun getWrite-vUFV-6Y ()Ljava/lang/String;
+	public final fun getWriteAcp-vUFV-6Y ()Ljava/lang/String;
+	public final fun parse-m-P5j8s (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-ojVnJz0 (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/Region {
+	public static final field Companion Lcom/davils/k3/core/model/Region$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/Region;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/Region$Companion {
+	public final fun getEuCentral1-1fkXCDk ()Ljava/lang/String;
+	public final fun getEuWest1-1fkXCDk ()Ljava/lang/String;
+	public final fun getUsEast1-1fkXCDk ()Ljava/lang/String;
+	public final fun parse-1D-o7oI (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-JHAkjkY (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/RetentionMode {
+	public static final field Companion Lcom/davils/k3/core/model/RetentionMode$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/RetentionMode;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/RetentionMode$Companion {
+	public final fun getCompliance-j6w23Ys ()Ljava/lang/String;
+	public final fun getGovernance-j6w23Ys ()Ljava/lang/String;
+	public final fun parse-sJp2DZM (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-tO232GI (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/RetrievalTier {
+	public static final field Companion Lcom/davils/k3/core/model/RetrievalTier$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/RetrievalTier;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/RetrievalTier$Companion {
+	public final fun getBulk-wmqBLn0 ()Ljava/lang/String;
+	public final fun getExpedited-wmqBLn0 ()Ljava/lang/String;
+	public final fun getStandard-wmqBLn0 ()Ljava/lang/String;
+	public final fun parse-8JHvHIo (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-eSL0238 (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/RuleStatus {
+	public static final field Companion Lcom/davils/k3/core/model/RuleStatus$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/RuleStatus;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/RuleStatus$Companion {
+	public final fun getDisabled-dJy96-s ()Ljava/lang/String;
+	public final fun getEnabled-dJy96-s ()Ljava/lang/String;
+	public final fun parse-Y_2-xzs (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-A5eSIig (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/StorageClass {
+	public static final field Companion Lcom/davils/k3/core/model/StorageClass$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/StorageClass;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/StorageClass$Companion {
+	public final fun getDeepArchive-JtQZVrw ()Ljava/lang/String;
+	public final fun getExpressOneZone-JtQZVrw ()Ljava/lang/String;
+	public final fun getGlacier-JtQZVrw ()Ljava/lang/String;
+	public final fun getGlacierInstantRetrieval-JtQZVrw ()Ljava/lang/String;
+	public final fun getIntelligentTiering-JtQZVrw ()Ljava/lang/String;
+	public final fun getOneZoneInfrequentAccess-JtQZVrw ()Ljava/lang/String;
+	public final fun getOutposts-JtQZVrw ()Ljava/lang/String;
+	public final fun getReducedRedundancy-JtQZVrw ()Ljava/lang/String;
+	public final fun getStandard-JtQZVrw ()Ljava/lang/String;
+	public final fun getStandardInfrequentAccess-JtQZVrw ()Ljava/lang/String;
+	public final fun parseOrNull-4t83CqQ (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/UploadId {
+	public static final field Companion Lcom/davils/k3/core/model/UploadId$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/UploadId;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/UploadId$Companion {
+	public final fun parse-a2UkRQk (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-NHQRq5M (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/VersionId {
+	public static final field Companion Lcom/davils/k3/core/model/VersionId$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/VersionId;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public static final fun isNull-impl (Ljava/lang/String;)Z
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/VersionId$Companion {
+	public final fun getNull-Aptd7EI ()Ljava/lang/String;
+	public final fun parse-kdyJgpI (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-CLNH7Us (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/model/VersioningStatus {
+	public static final field Companion Lcom/davils/k3/core/model/VersioningStatus$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/core/model/VersioningStatus;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/core/model/VersioningStatus$Companion {
+	public final fun getEnabled-wCfYDlY ()Ljava/lang/String;
+	public final fun getSuspended-wCfYDlY ()Ljava/lang/String;
+	public final fun parse-DOUljco (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseOrNull-UdVmbBk (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/k3/core/xml/S3Xml {
+	public static final field INSTANCE Lcom/davils/k3/core/xml/S3Xml;
+	public static final field NAMESPACE Ljava/lang/String;
+	public final fun getFormat ()Lcom/davils/kxml/serialization/XmlFormat;
+}
+
