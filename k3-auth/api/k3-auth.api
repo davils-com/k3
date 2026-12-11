@@ -1,0 +1,238 @@
+public final class com/davils/k3/auth/credentials/Credentials {
+	public static final field Companion Lcom/davils/k3/auth/credentials/Credentials$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/krypt/core/SecretText;Lcom/davils/krypt/core/SecretText;Lkotlin/time/Instant;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAccessKeyId ()Ljava/lang/String;
+	public final fun getExpiration ()Lkotlin/time/Instant;
+	public final fun getSecretAccessKey ()Lcom/davils/krypt/core/SecretText;
+	public final fun getSessionToken ()Lcom/davils/krypt/core/SecretText;
+	public final fun isExpiredAt-HG0u8IE (Lkotlin/time/Instant;J)Z
+	public static synthetic fun isExpiredAt-HG0u8IE$default (Lcom/davils/k3/auth/credentials/Credentials;Lkotlin/time/Instant;JILjava/lang/Object;)Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/credentials/Credentials$Companion {
+	public final fun ofOrNull (Ljava/lang/String;Lcom/davils/krypt/core/SecretText;Lcom/davils/krypt/core/SecretText;Lkotlin/time/Instant;)Lcom/davils/k3/auth/credentials/Credentials;
+	public static synthetic fun ofOrNull$default (Lcom/davils/k3/auth/credentials/Credentials$Companion;Ljava/lang/String;Lcom/davils/krypt/core/SecretText;Lcom/davils/krypt/core/SecretText;Lkotlin/time/Instant;ILjava/lang/Object;)Lcom/davils/k3/auth/credentials/Credentials;
+}
+
+public abstract interface com/davils/k3/auth/credentials/CredentialsProvider {
+	public abstract fun resolve (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/k3/auth/credentials/CredentialsProvidersKt {
+	public static final fun cachedCredentials-exY8QGI (Lcom/davils/k3/auth/credentials/CredentialsProvider;Lkotlin/time/Clock;JLcom/davils/kore/kheck/Logger;)Lcom/davils/k3/auth/credentials/CredentialsProvider;
+	public static synthetic fun cachedCredentials-exY8QGI$default (Lcom/davils/k3/auth/credentials/CredentialsProvider;Lkotlin/time/Clock;JLcom/davils/kore/kheck/Logger;ILjava/lang/Object;)Lcom/davils/k3/auth/credentials/CredentialsProvider;
+	public static final fun credentialsChain ([Lcom/davils/k3/auth/credentials/CredentialsProvider;)Lcom/davils/k3/auth/credentials/CredentialsProvider;
+	public static final fun environmentCredentials (Lcom/davils/knot/environment/Environment;)Lcom/davils/k3/auth/credentials/CredentialsProvider;
+	public static synthetic fun environmentCredentials$default (Lcom/davils/knot/environment/Environment;ILjava/lang/Object;)Lcom/davils/k3/auth/credentials/CredentialsProvider;
+	public static final fun staticCredentials (Lcom/davils/k3/auth/credentials/Credentials;)Lcom/davils/k3/auth/credentials/CredentialsProvider;
+}
+
+public abstract interface com/davils/k3/auth/post/PostCondition {
+}
+
+public final class com/davils/k3/auth/post/PostCondition$ContentLength : com/davils/k3/auth/post/PostCondition {
+	public fun <init> (JJ)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaximum ()J
+	public final fun getMinimum ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/post/PostCondition$Exactly : com/davils/k3/auth/post/PostCondition {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getField ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/post/PostCondition$StartsWith : com/davils/k3/auth/post/PostCondition {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getField ()Ljava/lang/String;
+	public final fun getPrefix ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/post/PostForm {
+	public final fun getFields ()Ljava/util/Map;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/post/PostPoliciesKt {
+	public static final fun postPolicy (Lkotlin/time/Instant;Lkotlin/jvm/functions/Function1;)Lcom/davils/k3/auth/post/PostPolicy;
+}
+
+public final class com/davils/k3/auth/post/PostPolicy {
+	public final fun getConditions ()Ljava/util/List;
+	public final fun getExpiration ()Lkotlin/time/Instant;
+	public final fun getFields ()Ljava/util/Map;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/post/PostPolicyBuilder {
+	public final fun bucket-5A7msIU (Ljava/lang/String;)V
+	public final fun contentLength (Lkotlin/ranges/LongRange;)V
+	public final fun exactly (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun key-OeZFrpY (Ljava/lang/String;)V
+	public final fun keyStartsWith (Ljava/lang/String;)V
+	public final fun startsWith (Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public final class com/davils/k3/auth/request/HttpRequest {
+	public fun <init> (Lcom/davils/k3/auth/request/Method;Lcom/davils/k3/core/endpoint/Target;Ljava/util/List;Ljava/util/Map;)V
+	public synthetic fun <init> (Lcom/davils/k3/auth/request/Method;Lcom/davils/k3/core/endpoint/Target;Ljava/util/List;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeaders ()Ljava/util/Map;
+	public final fun getMethod ()Lcom/davils/k3/auth/request/Method;
+	public final fun getQuery ()Ljava/util/List;
+	public final fun getTarget ()Lcom/davils/k3/core/endpoint/Target;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun withHeaders (Ljava/util/Map;)Lcom/davils/k3/auth/request/HttpRequest;
+	public final fun withQuery (Ljava/util/List;)Lcom/davils/k3/auth/request/HttpRequest;
+}
+
+public final class com/davils/k3/auth/request/Method : java/lang/Enum {
+	public static final field Delete Lcom/davils/k3/auth/request/Method;
+	public static final field Get Lcom/davils/k3/auth/request/Method;
+	public static final field Head Lcom/davils/k3/auth/request/Method;
+	public static final field Post Lcom/davils/k3/auth/request/Method;
+	public static final field Put Lcom/davils/k3/auth/request/Method;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWireName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/k3/auth/request/Method;
+	public static fun values ()[Lcom/davils/k3/auth/request/Method;
+}
+
+public final class com/davils/k3/auth/request/QueryParameter {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/signing/ChunkSigner {
+	public final fun chunk (Lkotlinx/io/bytestring/ByteString;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun finish (Lcom/davils/k3/core/checksum/Checksum;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun finish$default (Lcom/davils/k3/auth/signing/ChunkSigner;Lcom/davils/k3/core/checksum/Checksum;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/signing/ChunkedLength {
+	public static final field INSTANCE Lcom/davils/k3/auth/signing/ChunkedLength;
+	public final fun signed (JILcom/davils/k3/core/checksum/ChecksumAlgorithm;)J
+	public static synthetic fun signed$default (Lcom/davils/k3/auth/signing/ChunkedLength;JILcom/davils/k3/core/checksum/ChecksumAlgorithm;ILjava/lang/Object;)J
+	public final fun unsigned (JILcom/davils/k3/core/checksum/ChecksumAlgorithm;)J
+	public static synthetic fun unsigned$default (Lcom/davils/k3/auth/signing/ChunkedLength;JILcom/davils/k3/core/checksum/ChecksumAlgorithm;ILjava/lang/Object;)J
+}
+
+public abstract interface com/davils/k3/auth/signing/Payload {
+	public abstract fun getHash ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/signing/Payload$Hashed : com/davils/k3/auth/signing/Payload {
+	public static final field Companion Lcom/davils/k3/auth/signing/Payload$Hashed$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getHash ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/signing/Payload$Hashed$Companion {
+	public final fun getEmpty ()Lcom/davils/k3/auth/signing/Payload$Hashed;
+	public final fun of (Lkotlinx/io/bytestring/ByteString;)Lcom/davils/k3/auth/signing/Payload$Hashed;
+	public final fun parseOrNull (Ljava/lang/String;)Lcom/davils/k3/auth/signing/Payload$Hashed;
+}
+
+public final class com/davils/k3/auth/signing/Payload$Streaming : com/davils/k3/auth/signing/Payload {
+	public static final field INSTANCE Lcom/davils/k3/auth/signing/Payload$Streaming;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getHash ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/signing/Payload$StreamingWithTrailer : com/davils/k3/auth/signing/Payload {
+	public static final field INSTANCE Lcom/davils/k3/auth/signing/Payload$StreamingWithTrailer;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getHash ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/signing/Payload$Unsigned : com/davils/k3/auth/signing/Payload {
+	public static final field INSTANCE Lcom/davils/k3/auth/signing/Payload$Unsigned;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getHash ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/signing/Payload$UnsignedWithTrailer : com/davils/k3/auth/signing/Payload {
+	public static final field INSTANCE Lcom/davils/k3/auth/signing/Payload$UnsignedWithTrailer;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getHash ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/signing/PresignedRequest {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExpiresAt ()Lkotlin/time/Instant;
+	public final fun getHeaders ()Ljava/util/Map;
+	public final fun getMethod ()Lcom/davils/k3/auth/request/Method;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/signing/SigV4 {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getRegion-1fkXCDk ()Ljava/lang/String;
+	public final fun getService ()Ljava/lang/String;
+	public final fun presign-zkXUZaI (Lcom/davils/k3/auth/request/HttpRequest;Lcom/davils/k3/auth/credentials/Credentials;Lkotlin/time/Instant;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun sign (Lcom/davils/k3/auth/request/HttpRequest;Lcom/davils/k3/auth/credentials/Credentials;Lkotlin/time/Instant;Lcom/davils/k3/auth/signing/Payload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun sign$default (Lcom/davils/k3/auth/signing/SigV4;Lcom/davils/k3/auth/request/HttpRequest;Lcom/davils/k3/auth/credentials/Credentials;Lkotlin/time/Instant;Lcom/davils/k3/auth/signing/Payload;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun signPost (Lcom/davils/k3/auth/post/PostPolicy;Lcom/davils/k3/auth/credentials/Credentials;Lkotlin/time/Instant;Lcom/davils/k3/core/endpoint/Target;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/signing/SigV4a {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getRegionSet ()Ljava/util/List;
+	public final fun getService ()Ljava/lang/String;
+	public final fun sign (Lcom/davils/k3/auth/request/HttpRequest;Lcom/davils/k3/auth/credentials/Credentials;Lkotlin/time/Instant;Lcom/davils/k3/auth/signing/Payload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun sign$default (Lcom/davils/k3/auth/signing/SigV4a;Lcom/davils/k3/auth/request/HttpRequest;Lcom/davils/k3/auth/credentials/Credentials;Lkotlin/time/Instant;Lcom/davils/k3/auth/signing/Payload;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/signing/SignedRequest {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChunks ()Lcom/davils/k3/auth/signing/ChunkSigner;
+	public final fun getRequest ()Lcom/davils/k3/auth/request/HttpRequest;
+	public final fun getSignature ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/auth/signing/UnsignedChunks {
+	public static final field INSTANCE Lcom/davils/k3/auth/signing/UnsignedChunks;
+	public final fun chunk (Lkotlinx/io/bytestring/ByteString;)Lkotlinx/io/bytestring/ByteString;
+	public final fun finish (Lcom/davils/k3/core/checksum/Checksum;)Lkotlinx/io/bytestring/ByteString;
+	public static synthetic fun finish$default (Lcom/davils/k3/auth/signing/UnsignedChunks;Lcom/davils/k3/core/checksum/Checksum;ILjava/lang/Object;)Lkotlinx/io/bytestring/ByteString;
+}
+

@@ -24,3 +24,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   replication, inventory and S3 Select, read and written through kxml with unknown elements ignored, no document type
   declaration and the limits of kxml for untrusted input; open sets of S3 values such as `Permission`, `RuleStatus` or
   `RetentionMode`; bucket policies as JSON. Every document round trips in full and with its required parts only.
+- **`k3-auth`, the authentication of K3.** `Credentials` keep their secret and session token as krypt secrets and
+  show neither; providers for static credentials, the variables of the environment through knot, chains and a cache
+  that refreshes shortly before expiry, shares one refresh among concurrent callers and logs through kore-kheck without
+  secrets. AWS Signature Version 4 signs headers, presigns URLs of 1 second to 7 days, signs `aws-chunked` bodies with
+  trailing checksums and the policies of browser uploads; Signature Version 4A signs with ECDSA over P-256 for
+  Multi-Region Access Points. HMAC, SHA-256 and ECDSA come from krypt; every signature is checked against the examples
+  of AWS and the test vector of the AWS common runtime, and secrets shorter than 16 bytes, as RustFS and MinIO use them
+  by default, sign as RFC 2104 defines.

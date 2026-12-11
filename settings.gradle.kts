@@ -100,4 +100,5 @@ dependencyResolutionManagement {
 rootProject.name = "k3"
 
 include(":k3-core")
+include(":k3-auth")
 include(":k3-bom")
