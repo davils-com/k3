@@ -32,6 +32,7 @@ import com.davils.k3.transfer.internal.download.Downloads
 import com.davils.k3.transfer.internal.engine.Activity
 import com.davils.k3.transfer.internal.engine.Fault
 import com.davils.k3.transfer.internal.engine.Job
+import com.davils.k3.transfer.internal.engine.PartGuard
 import com.davils.k3.transfer.internal.engine.ProgressTracker
 import com.davils.k3.transfer.internal.engine.TransferLog
 import com.davils.k3.transfer.internal.store.TransferStore
@@ -64,11 +65,12 @@ public class Transfer internal constructor(
      * @since 1.0.0
      */
     public val configuration: TransferConfiguration,
+    guard: PartGuard,
 ) {
     private val log = TransferLog(configuration.logger)
-    private val uploads = Uploads(store, configuration, log)
-    private val downloads = Downloads(store, configuration)
-    private val copies = Copies(store, configuration)
+    private val uploads = Uploads(store = store, configuration = configuration, log = log, guard = guard)
+    private val downloads = Downloads(store, configuration, guard)
+    private val copies = Copies(store, configuration, guard)
     private val directories = DirectoryTransfers(
         store = store,
         uploads = uploads,

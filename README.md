@@ -58,6 +58,7 @@ val client = client {
     logger = kheckLogger
     resilience {
         attempts = 4
+        callTimeout = 30.seconds
         circuitBreaker = breakerConfig
     }
 }
@@ -89,7 +90,8 @@ photos.objects.read(key) { head, chunks -> chunks.collect(sink::write) }
 Every write carries a checksum, CRC32C by default, and a streamed body travels `aws-chunked` with a trailing checksum.
 A streamed read is verified against the full-object checksum before its last byte reaches the caller. Idempotent and
 read-only calls are retried through kontinuity; an unsafe call only when it provably never reached S3, and a streamed
-body never.
+body never. A retry waits as long as a `Retry-After` of S3 asks, bounded by `maxRetryAfter`, and `callTimeout` puts a
+time limiter of kontinuity around a whole call with all its attempts.
 
 The facets of a bucket hold tags, Object Lock, access control lists, the storage of objects with S3 Select and
 restoration, multipart `uploads` and the `presigner`; `settings` holds versioning, lifecycle, replication, encryption,
@@ -102,6 +104,7 @@ Intelligent-Tiering. Directory buckets of S3 Express One Zone and S3 Object Lamb
 val transfers = transfer(client, scope) {
     partSize = 16L * 1024 * 1024
     concurrency = 8
+    maxConcurrentParts = 32
     checkpoints = fileCheckpoints(fileSystem, Path.parse("file:///var/lib/app/checkpoints"))
 }
 
@@ -112,7 +115,8 @@ job.await()
 transfers.downloadDirectory(bucket, "backup/", TransferDirectory(fileSystem, Path.parse("file:///restore")))
 ```
 
-Uploads, downloads and copies run in parts in parallel, with at most one part per worker in memory. A download is
+Uploads, downloads and copies run in parts in parallel. A bulkhead of kontinuity bounds the requests in flight across
+every transfer, and with it the memory, and a retry of kontinuity repeats a part that arrived corrupted. A download is
 pinned to the version and entity tag of its first answer and verified part by part and as a whole; a file is written
 atomically through katalog. With checkpoints, a failed upload resumes and reuses only parts whose size and checksum
 still match. Keys that would write outside a target directory are refused. K3 reaches files only through katalog.

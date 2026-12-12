@@ -24,9 +24,13 @@ public final class com/davils/k3/transfer/Transfer {
 public final class com/davils/k3/transfer/TransferBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
 	public static final field Companion Lcom/davils/k3/transfer/TransferBuilder$Companion;
 	public static final field DEFAULT_CONCURRENCY I
+	public static final field DEFAULT_MAX_CONCURRENT_PARTS I
 	public static final field DEFAULT_MAX_DIRECTORY_FILES I
+	public static final field DEFAULT_PART_ATTEMPTS I
 	public static final field DEFAULT_PART_SIZE J
 	public static final field MAXIMUM_CONCURRENCY I
+	public static final field MAXIMUM_CONCURRENT_PARTS I
+	public static final field MAXIMUM_PART_ATTEMPTS I
 	public static final field MAXIMUM_PART_SIZE J
 	public static final field MINIMUM_PART_SIZE J
 	protected fun assemble ()Lcom/davils/k3/transfer/TransferConfiguration;
@@ -34,15 +38,19 @@ public final class com/davils/k3/transfer/TransferBuilder : com/davils/kore/core
 	public final fun getCheckpoints ()Lcom/davils/k3/transfer/checkpoint/CheckpointStore;
 	public final fun getConcurrency ()I
 	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
+	public final fun getMaxConcurrentParts ()I
 	public final fun getMaxDirectoryFiles ()I
 	public final fun getMultipartThreshold ()J
+	public final fun getPartAttempts ()I
 	public final fun getPartSize ()J
 	protected fun getSubject ()Ljava/lang/String;
 	public final fun setCheckpoints (Lcom/davils/k3/transfer/checkpoint/CheckpointStore;)V
 	public final fun setConcurrency (I)V
 	public final fun setLogger (Lcom/davils/kore/kheck/Logger;)V
+	public final fun setMaxConcurrentParts (I)V
 	public final fun setMaxDirectoryFiles (I)V
 	public final fun setMultipartThreshold (J)V
+	public final fun setPartAttempts (I)V
 	public final fun setPartSize (J)V
 }
 
@@ -53,8 +61,10 @@ public final class com/davils/k3/transfer/TransferConfiguration : com/davils/kor
 	public final fun getCheckpoints ()Lcom/davils/k3/transfer/checkpoint/CheckpointStore;
 	public final fun getConcurrency ()I
 	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
+	public final fun getMaxConcurrentParts ()I
 	public final fun getMaxDirectoryFiles ()I
 	public final fun getMultipartThreshold ()J
+	public final fun getPartAttempts ()I
 	public final fun getPartSize ()J
 	public fun toString ()Ljava/lang/String;
 	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V

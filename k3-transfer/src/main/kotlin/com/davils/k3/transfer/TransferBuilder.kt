@@ -24,8 +24,9 @@ import com.davils.kore.kheck.Logger
 /**
  * Describes how a [Transfer] splits, parallelises and resumes its work.
  *
- * Every part is held in memory while it travels, so a transfer holds at most about [concurrency] times the larger of
- * [partSize] and [multipartThreshold] at once.
+ * Every part is held in memory while it travels. However many transfers and directories run at once, at most
+ * [maxConcurrentParts] parts travel at the same time, through one bulkhead of kontinuity, so a transfer holds at most
+ * about [maxConcurrentParts] times the larger of [partSize] and [multipartThreshold] in requests at once.
  *
  * @since 1.0.0
  */
@@ -74,6 +75,33 @@ public class TransferBuilder internal constructor() : ValidatingBuilder<Transfer
      * @since 1.0.0
      */
     public var maxDirectoryFiles: Int = DEFAULT_MAX_DIRECTORY_FILES
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * How many requests of parts, single objects or copies may travel at once across every transfer of the [Transfer],
+     * from 1 to [MAXIMUM_CONCURRENT_PARTS]. A request waits up to an hour for its turn and then fails as
+     * `Failure.Rejected` with the kind `saturated`.
+     *
+     * @since 1.0.0
+     */
+    public var maxConcurrentParts: Int = DEFAULT_MAX_CONCURRENT_PARTS
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * How often a part, a single object or a range is sent or fetched, from 1 to [MAXIMUM_PART_ATTEMPTS], when it
+     * arrives corrupted: when its checksum does not match, S3 answers `BadDigest` or a range arrives with another size.
+     * The retry of kontinuity repeats only such a part, whose bytes are still held in memory; every other failure was
+     * already retried by the client as far as its safety allows and ends the transfer.
+     *
+     * @since 1.0.0
+     */
+    public var partAttempts: Int = DEFAULT_PART_ATTEMPTS
         set(value) {
             checkOpen()
             field = value
@@ -151,5 +179,33 @@ public class TransferBuilder internal constructor() : ValidatingBuilder<Transfer
          * @since 1.0.0
          */
         public const val DEFAULT_MAX_DIRECTORY_FILES: Int = 100_000
+
+        /**
+         * The default number of requests that travel at once across every transfer.
+         *
+         * @since 1.0.0
+         */
+        public const val DEFAULT_MAX_CONCURRENT_PARTS: Int = 16
+
+        /**
+         * The most requests that may travel at once across every transfer.
+         *
+         * @since 1.0.0
+         */
+        public const val MAXIMUM_CONCURRENT_PARTS: Int = 1024
+
+        /**
+         * The default number of attempts of a part that arrives corrupted.
+         *
+         * @since 1.0.0
+         */
+        public const val DEFAULT_PART_ATTEMPTS: Int = 3
+
+        /**
+         * The most attempts of a part that arrives corrupted.
+         *
+         * @since 1.0.0
+         */
+        public const val MAXIMUM_PART_ATTEMPTS: Int = 10
     }
 }

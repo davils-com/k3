@@ -41,7 +41,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the last byte, head, delete, batch delete, copy, listings and versions, multipart uploads and presigned requests;
   every upload carries a checksum, CRC32C by default, and streamed bodies are sent `aws-chunked` with a trailing
   checksum. Every call runs through kontinuity: idempotent and read-only calls are retried, unsafe ones only when they
-  provably never reached S3, a streamed body never; a circuit breaker, a bulkhead and a rate limiter can be added.
+  provably never reached S3, a streamed body never. A retry waits as long as a `Retry-After` of S3 asks, cut to
+  `maxRetryAfter`, a time limiter can bound a whole call with `callTimeout`, and a circuit breaker, a bulkhead and a
+  rate limiter can be added.
   The client logs through kore-kheck without secrets, reports meters and spans to kollect, events to konfetti and its
   health to kollect, drains and closes through the shutdown plan of knot and reads `AWS_REGION` and
   `AWS_ENDPOINT_URL_S3` through the environment of knot.
@@ -78,9 +80,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   entity tag of its first answer, verified part by part and as a whole, and holds back its last chunk until the
   checksum matched; a file is written atomically. A multipart copy keeps the metadata and media type of its source.
   Checkpoints in memory or in files of katalog let a failed upload resume, reusing only parts whose size and checksum
-  still match. A failed stream never completes an object, an upload that cannot resume is aborted, at most one part per
-  worker is held in memory, keys that would leave a target directory are refused, and the transfers drain through the
-  shutdown plan of knot.
+  still match. A failed stream never completes an object, an upload that cannot resume is aborted, keys that would
+  leave a target directory are refused, and the transfers drain through the shutdown plan of knot. A bulkhead of
+  kontinuity bounds the requests in flight across every transfer by `maxConcurrentParts`, and a retry of kontinuity
+  sends or fetches a part again, up to `partAttempts` times, when it arrives corrupted: a checksum that does not match,
+  `BadDigest` or a short range.
 - **`UploadOptions.mediaType` in `k3-client`**, the `Content-Type` of an object written in parts.
 
 ### Fixed

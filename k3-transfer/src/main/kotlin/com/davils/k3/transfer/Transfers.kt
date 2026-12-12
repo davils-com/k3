@@ -17,14 +17,24 @@
 package com.davils.k3.transfer
 
 import com.davils.k3.client.Client
+import com.davils.k3.client.ClientConfiguration
+import com.davils.k3.transfer.internal.engine.PartGuard
 import com.davils.k3.transfer.internal.store.ClientStore
+import com.davils.kontinuity.core.Environment
+import com.davils.kontinuity.core.environment
 import kotlinx.coroutines.CoroutineScope
+
+private const val SUFFIX: String = ".transfer"
 
 /**
  * Creates a [Transfer] that moves objects through [client] and runs every transfer as a coroutine of [scope].
  *
  * An exception of the code a caller hands in fails its transfer like any exception of a coroutine, so [scope] should
  * carry a `SupervisorJob` when one failing transfer must not cancel the others.
+ *
+ * The bulkhead and the retry of its parts are kontinuity instances named after the client, such as
+ * `billing.transfer.parts`; they report to the meters, the tracer and the events of the client and log to the logger
+ * of the transfer.
  *
  * @param client the client every request goes through, with its resilience, limits and credentials.
  * @param scope the scope of the transfers.
@@ -37,5 +47,18 @@ import kotlinx.coroutines.CoroutineScope
 public fun transfer(client: Client, scope: CoroutineScope, configure: TransferBuilder.() -> Unit = {}): Transfer {
     val builder = TransferBuilder()
     builder.configure()
-    return Transfer(ClientStore(client), scope, builder.build())
+    val configuration = builder.build()
+    val guard = PartGuard(
+        name = client.configuration.name + SUFFIX,
+        configuration = configuration,
+        environment = resilienceOf(client.configuration, configuration),
+    )
+    return Transfer(store = ClientStore(client), scope = scope, configuration = configuration, guard = guard)
+}
+
+private fun resilienceOf(client: ClientConfiguration, transfer: TransferConfiguration): Environment = environment {
+    tracer = client.tracer
+    client.meters?.let { registry -> meters(registry) }
+    client.events?.let { bus -> events(bus) }
+    logging { logger = transfer.logger }
 }

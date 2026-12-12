@@ -20,12 +20,14 @@ import com.davils.k3.core.model.BucketName
 import com.davils.k3.core.model.ObjectKey
 import com.davils.k3.transfer.Transfer
 import com.davils.k3.transfer.TransferBuilder
+import com.davils.k3.transfer.internal.engine.PartGuard
 import com.davils.katalog.core.FileSystem
 import com.davils.katalog.core.FileSystemBuilder
 import com.davils.katalog.core.fileSystem
 import com.davils.katalog.core.memory.memory
 import com.davils.katalog.core.path.Path
 import com.davils.katalog.core.path.Scheme
+import com.davils.kontinuity.core.Environment
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
@@ -56,7 +58,13 @@ internal fun bytesOf(size: Int, seed: Int = SEED): ByteString =
 internal fun transferOf(store: FakeStore, scope: CoroutineScope, configure: TransferBuilder.() -> Unit = {}): Transfer {
     val builder = TransferBuilder()
     builder.configure()
-    return Transfer(store, scope, builder.build())
+    val configuration = builder.build()
+    return Transfer(
+        store = store,
+        scope = scope,
+        configuration = configuration,
+        guard = PartGuard(name = "test", configuration = configuration, environment = Environment.Default),
+    )
 }
 
 internal fun TransferBuilder.parted() {

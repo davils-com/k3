@@ -30,6 +30,8 @@ dependencies {
     api(libs.katalog.core)
     api(libs.kore.kheck)
     api(libs.knot.shutdown)
+    implementation(libs.kontinuity.bulkhead)
+    implementation(libs.kontinuity.retry)
     api(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.io.core)
     implementation(libs.kotlinx.serialization.json)

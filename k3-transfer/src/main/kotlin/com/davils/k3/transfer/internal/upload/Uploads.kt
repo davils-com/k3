@@ -26,6 +26,7 @@ import com.davils.k3.transfer.TransferConfiguration
 import com.davils.k3.transfer.TransferSource
 import com.davils.k3.transfer.internal.engine.Fault
 import com.davils.k3.transfer.internal.engine.Parallel
+import com.davils.k3.transfer.internal.engine.PartGuard
 import com.davils.k3.transfer.internal.engine.PartPlan
 import com.davils.k3.transfer.internal.engine.ProgressTracker
 import com.davils.k3.transfer.internal.engine.TransferLog
@@ -55,6 +56,7 @@ internal class Uploads(
     private val store: TransferStore,
     private val configuration: TransferConfiguration,
     log: TransferLog,
+    private val guard: PartGuard,
 ) {
     private val multipart = Multipart(store, configuration, log)
 
@@ -139,7 +141,7 @@ internal class Uploads(
 
     private suspend fun single(target: UploadTarget, bytes: ByteString, tracker: ProgressTracker): PutResult {
         tracker.planned(bytes.size.toLong(), 1)
-        val result = store.put(target, bytes).orFault()
+        val result = guard.verified { store.put(target, bytes).orFault() }
         tracker.advanced(bytes.size.toLong())
         return result
     }
@@ -150,7 +152,7 @@ internal class Uploads(
         bytes: ByteString,
         tracker: ProgressTracker,
     ): UploadedPart {
-        val uploaded = upload.upload(PartNumber.of(number), bytes).orFault()
+        val uploaded = guard.verified { upload.upload(PartNumber.of(number), bytes).orFault() }
         tracker.advanced(bytes.size.toLong())
         return uploaded
     }

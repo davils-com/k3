@@ -26,6 +26,7 @@ import com.davils.k3.transfer.TransferConfiguration
 import com.davils.k3.transfer.TransferTarget
 import com.davils.k3.transfer.internal.engine.Fault
 import com.davils.k3.transfer.internal.engine.Parallel
+import com.davils.k3.transfer.internal.engine.PartGuard
 import com.davils.k3.transfer.internal.engine.PartPlan
 import com.davils.k3.transfer.internal.engine.ProgressTracker
 import com.davils.k3.transfer.internal.engine.length
@@ -38,7 +39,11 @@ import kotlinx.io.bytestring.ByteString
 
 private const val SHORT: String = "a range arrived with another size than requested"
 
-internal class Downloads(private val store: TransferStore, private val configuration: TransferConfiguration) {
+internal class Downloads(
+    private val store: TransferStore,
+    private val configuration: TransferConfiguration,
+    private val guard: PartGuard,
+) {
     suspend fun download(source: DownloadSource, target: TransferTarget, tracker: ProgressTracker): ObjectHead {
         val found = store.head(
             bucket = source.bucket,
@@ -82,10 +87,16 @@ internal class Downloads(private val store: TransferStore, private val configura
     }
 
     private suspend fun fetched(request: PieceRequest, tracker: ProgressTracker): ByteString {
+        val content = guard.verified { checked(request) }
+        tracker.advanced(content.size.toLong())
+        return content
+    }
+
+    private suspend fun checked(request: PieceRequest): ByteString {
         val read = store.read(request).orFault()
         val piece = request.piece
         if (piece is Piece.Range && read.content.size.toLong() != piece.range.length) {
-            throw Fault(Failure.Malformed(SHORT))
+            throw Fault(Failure.Malformed(SHORT), isCorrupted = true)
         }
         if (piece is Piece.Part) {
             val expected = read.checksums.filter { checksum -> checksum.isFullObject }
@@ -93,7 +104,6 @@ internal class Downloads(private val store: TransferStore, private val configura
                 Verified.verify(expected = checksum, actual = checksum.algorithm.checksum(read.content))
             }
         }
-        tracker.advanced(read.content.size.toLong())
         return read.content
     }
 

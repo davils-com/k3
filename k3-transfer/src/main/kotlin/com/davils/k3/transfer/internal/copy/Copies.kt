@@ -26,6 +26,7 @@ import com.davils.k3.core.model.Metadata
 import com.davils.k3.core.model.PartNumber
 import com.davils.k3.transfer.TransferConfiguration
 import com.davils.k3.transfer.internal.engine.Parallel
+import com.davils.k3.transfer.internal.engine.PartGuard
 import com.davils.k3.transfer.internal.engine.PartPlan
 import com.davils.k3.transfer.internal.engine.ProgressTracker
 import com.davils.k3.transfer.internal.engine.length
@@ -36,7 +37,11 @@ import com.davils.k3.transfer.internal.store.UploadTarget
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 
-internal class Copies(private val store: TransferStore, private val configuration: TransferConfiguration) {
+internal class Copies(
+    private val store: TransferStore,
+    private val configuration: TransferConfiguration,
+    private val guard: PartGuard,
+) {
     suspend fun copy(source: CopySource, target: UploadTarget, tracker: ProgressTracker): PutResult {
         val found = store.head(
             bucket = source.bucket,
@@ -93,7 +98,7 @@ internal class Copies(private val store: TransferStore, private val configuratio
         tracker: ProgressTracker,
     ): List<UploadedPart> = Parallel.all(count = plan.count, concurrency = configuration.concurrency) { index ->
         val range = plan.rangeOf(index)
-        val copied = session.copy(PartNumber.of(index + 1), source, range).orFault()
+        val copied = guard.held { session.copy(PartNumber.of(index + 1), source, range).orFault() }
         tracker.advanced(range.length)
         copied
     }
@@ -116,7 +121,7 @@ internal class Copies(private val store: TransferStore, private val configuratio
         tracker: ProgressTracker,
     ): PutResult {
         tracker.planned(size, 1)
-        val copied = store.copy(target, source).orFault()
+        val copied = guard.held { store.copy(target, source).orFault() }
         tracker.advanced(size)
         return copied
     }

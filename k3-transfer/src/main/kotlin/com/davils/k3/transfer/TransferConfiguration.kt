@@ -57,6 +57,20 @@ public class TransferConfiguration internal constructor(builder: TransferBuilder
     public val maxDirectoryFiles: Int = builder.maxDirectoryFiles
 
     /**
+     * How many requests travel at once across every transfer.
+     *
+     * @since 1.0.0
+     */
+    public val maxConcurrentParts: Int = builder.maxConcurrentParts
+
+    /**
+     * How often a part that arrives corrupted is sent or fetched.
+     *
+     * @since 1.0.0
+     */
+    public val partAttempts: Int = builder.partAttempts
+
+    /**
      * Where the checkpoints of multipart uploads are kept, or `null`.
      *
      * @since 1.0.0
@@ -81,9 +95,16 @@ public class TransferConfiguration internal constructor(builder: TransferBuilder
             fail(::concurrency, "must be from 1 to 64", ViolationCodes.INVALID_SIZE)
         }
         if (maxDirectoryFiles < 1) fail(::maxDirectoryFiles, "must be at least 1", ViolationCodes.INVALID_SIZE)
+        if (maxConcurrentParts !in 1..TransferBuilder.MAXIMUM_CONCURRENT_PARTS) {
+            fail(::maxConcurrentParts, "must be from 1 to 1024", ViolationCodes.INVALID_SIZE)
+        }
+        if (partAttempts !in 1..TransferBuilder.MAXIMUM_PART_ATTEMPTS) {
+            fail(::partAttempts, "must be from 1 to 10", ViolationCodes.INVALID_SIZE)
+        }
     }
 
     override fun toString(): String =
         "TransferConfiguration(partSize=$partSize, multipartThreshold=$multipartThreshold, " +
-            "concurrency=$concurrency, maxDirectoryFiles=$maxDirectoryFiles, checkpoints=${checkpoints != null})"
+            "concurrency=$concurrency, maxDirectoryFiles=$maxDirectoryFiles, maxConcurrentParts=$maxConcurrentParts, " +
+            "partAttempts=$partAttempts, checkpoints=${checkpoints != null})"
 }

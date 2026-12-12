@@ -38,6 +38,8 @@ import com.davils.k3.transfer.fixture.supervised
 import com.davils.k3.transfer.fixture.transferOf
 import com.davils.k3.transfer.fixture.usingFiles
 import com.davils.knot.shutdown.shutdown
+import com.davils.kollect.core.meterRegistry
+import com.davils.konfetti.core.eventBus
 import com.davils.kore.core.validation.report.ValidationException
 import com.davils.krypt.core.SecretText
 import io.kotest.assertions.throwables.shouldThrow
@@ -49,6 +51,7 @@ import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldNotContain
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.io.bytestring.ByteString
@@ -56,7 +59,7 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
-private const val INVALID_VALUES: Int = 4
+private const val INVALID_VALUES: Int = 6
 private const val SECRET: String = "secret"
 
 private fun fresh(): TransferProgress =
@@ -73,7 +76,9 @@ class TransferTest : FunSpec({
             configuration.maxDirectoryFiles shouldBe TransferBuilder.DEFAULT_MAX_DIRECTORY_FILES
             configuration.checkpoints shouldBe null
             configuration.toString() shouldBe "TransferConfiguration(partSize=8388608, multipartThreshold=8388608, " +
-                "concurrency=4, maxDirectoryFiles=100000, checkpoints=false)"
+                "concurrency=4, maxDirectoryFiles=100000, maxConcurrentParts=16, partAttempts=3, checkpoints=false)"
+            configuration.maxConcurrentParts shouldBe TransferBuilder.DEFAULT_MAX_CONCURRENT_PARTS
+            configuration.partAttempts shouldBe TransferBuilder.DEFAULT_PART_ATTEMPTS
         }
 
         test("report every value outside its limits at once") {
@@ -83,6 +88,8 @@ class TransferTest : FunSpec({
                     multipartThreshold = 0
                     concurrency = TransferBuilder.MAXIMUM_CONCURRENCY + 1
                     maxDirectoryFiles = 0
+                    maxConcurrentParts = TransferBuilder.MAXIMUM_CONCURRENT_PARTS + 1
+                    partAttempts = TransferBuilder.MAXIMUM_PART_ATTEMPTS + 1
                 }
             }
 
@@ -102,6 +109,8 @@ class TransferTest : FunSpec({
                 multipartThreshold = TransferBuilder.MAXIMUM_PART_SIZE
                 concurrency = TransferBuilder.MAXIMUM_CONCURRENCY
                 maxDirectoryFiles = 1
+                maxConcurrentParts = TransferBuilder.MAXIMUM_CONCURRENT_PARTS
+                partAttempts = TransferBuilder.MAXIMUM_PART_ATTEMPTS
                 this.checkpoints = checkpoints
                 this.logger = logger
             }.configuration
@@ -115,7 +124,11 @@ class TransferTest : FunSpec({
             shouldThrow<ValidationException> {
                 transferOf(FakeStore(), this) { multipartThreshold = TransferBuilder.MAXIMUM_PART_SIZE + 1 }
             }
+            configuration.maxConcurrentParts shouldBe TransferBuilder.MAXIMUM_CONCURRENT_PARTS
+            configuration.partAttempts shouldBe TransferBuilder.MAXIMUM_PART_ATTEMPTS
             shouldThrow<ValidationException> { transferOf(FakeStore(), this) { concurrency = 0 } }
+            shouldThrow<ValidationException> { transferOf(FakeStore(), this) { maxConcurrentParts = 0 } }
+            shouldThrow<ValidationException> { transferOf(FakeStore(), this) { partAttempts = 0 } }
         }
 
         test("create a transfer through a client") {
@@ -136,6 +149,27 @@ class TransferTest : FunSpec({
                 transfer.configuration.concurrency shouldBe 2
                 transfer.toString() shouldContain "concurrency=2"
             }
+        }
+
+        test("hand the meters and the events of the client to the resilience of a transfer") {
+            val found = Credentials.ofOrNull(
+                accessKeyId = "AKIAIOSFODNN7EXAMPLE",
+                secretAccessKey = SecretText.of("example"),
+            )
+            val owner = supervised()
+            val client = client {
+                endpoint = Endpoint.parse("http://localhost:9000")
+                isPlainHttpAllowed = true
+                credentials = staticCredentials(found.shouldNotBeNull())
+                meters = meterRegistry()
+                events = eventBus(owner)
+            }
+            client.use {
+                val transfer = transfer(client, this) { maxConcurrentParts = 2 }
+
+                transfer.configuration.maxConcurrentParts shouldBe 2
+            }
+            owner.cancel()
         }
     }
 
