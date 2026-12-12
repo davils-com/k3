@@ -2591,6 +2591,7 @@ public final class com/davils/k3/core/failure/ErrorCode$Companion {
 	public final fun getNoSuchUpload-BxZWwig ()Ljava/lang/String;
 	public final fun getNoSuchVersion-BxZWwig ()Ljava/lang/String;
 	public final fun getNoSuchWebsiteConfiguration-BxZWwig ()Ljava/lang/String;
+	public final fun getNotFound-BxZWwig ()Ljava/lang/String;
 	public final fun getNotImplemented-BxZWwig ()Ljava/lang/String;
 	public final fun getNotModified-BxZWwig ()Ljava/lang/String;
 	public final fun getOperationAborted-BxZWwig ()Ljava/lang/String;

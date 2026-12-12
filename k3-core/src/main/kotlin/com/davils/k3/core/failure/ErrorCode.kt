@@ -335,6 +335,13 @@ public value class ErrorCode private constructor(public val value: String) {
         public val NoSuchWebsiteConfiguration: ErrorCode = ErrorCode("NoSuchWebsiteConfiguration")
 
         /**
+         * `NotFound`, the code K3 gives an answer with status 404 and no body, such as the answer to a `HEAD`.
+         *
+         * @since 1.0.0
+         */
+        public val NotFound: ErrorCode = ErrorCode("NotFound")
+
+        /**
          * `NotImplemented`.
          *
          * @since 1.0.0

@@ -32,3 +32,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Multi-Region Access Points. HMAC, SHA-256 and ECDSA come from krypt; every signature is checked against the examples
   of AWS and the test vector of the AWS common runtime, and secrets shorter than 16 bytes, as RustFS and MinIO use them
   by default, sign as RFC 2104 defines.
+- **`ErrorCode.NotFound` in `k3-core`**, the code of an answer with status 404 and no body, as S3 sends it to `HEAD`.
