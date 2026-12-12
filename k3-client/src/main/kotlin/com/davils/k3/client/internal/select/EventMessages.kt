@@ -33,6 +33,8 @@ private const val BYTE_MASK: Int = 0xFF
 private const val SHORT_MASK: Int = 0xFFFF
 private const val WORD_MASK: Long = 0xFFFFFFFFL
 private const val MAX_HEADERS: Int = 64
+private const val TYPE_AND_LENGTH: Int = 3
+private const val CUT_SHORT: String = "an event header is longer than its message"
 
 internal object EventMessages {
     const val SMALLEST: Int = PRELUDE + TRAILER
@@ -57,11 +59,23 @@ internal object EventMessages {
         val headers = mutableMapOf<String, String>()
         while (!source.exhausted()) {
             if (headers.size >= MAX_HEADERS) throw malformed("an event message has too many headers")
-            val name = source.readString((source.readByte().toInt() and BYTE_MASK).toLong())
-            if (source.readByte() != STRING) throw malformed("an event header is no string")
-            headers[name] = source.readString((source.readShort().toInt() and SHORT_MASK).toLong())
+            val name = nameOf(source)
+            headers[name] = valueOf(source)
         }
         headers
+    }
+
+    private fun nameOf(source: Buffer): String {
+        val length = (source.readByte().toInt() and BYTE_MASK).toLong()
+        if (source.size < length + TYPE_AND_LENGTH) throw malformed(CUT_SHORT)
+        return source.readString(length)
+    }
+
+    private fun valueOf(source: Buffer): String {
+        if (source.readByte() != STRING) throw malformed("an event header is no string")
+        val length = (source.readShort().toInt() and SHORT_MASK).toLong()
+        if (source.size < length) throw malformed(CUT_SHORT)
+        return source.readString(length)
     }
 
     private fun trailerOf(bytes: ByteString): Long {

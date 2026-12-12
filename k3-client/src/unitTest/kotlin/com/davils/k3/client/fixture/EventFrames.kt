@@ -39,11 +39,14 @@ internal object EventFrames {
         val encoded = headers.entries.fold(ByteArray(0)) { bytes, (name, value) ->
             bytes + headerOf(name = name, value = value, type = headerType)
         }
-        val total = PRELUDE + encoded.size + payload.size + TRAILER
-        val declared = headersLength ?: encoded.size
-        val prelude = intOf(total) + intOf(declared)
+        return sealed(headers = encoded, payload = payload, headersLength = headersLength ?: encoded.size)
+    }
+
+    fun sealed(headers: ByteArray, payload: ByteArray, headersLength: Int = headers.size): ByteArray {
+        val total = PRELUDE + headers.size + payload.size + TRAILER
+        val prelude = intOf(total) + intOf(headersLength)
         val head = prelude + intOf(crcOf(prelude))
-        val body = head + encoded + payload
+        val body = head + headers + payload
         return body + intOf(crcOf(body))
     }
 
