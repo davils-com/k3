@@ -21,8 +21,10 @@ import com.davils.kontinuity.bulkhead.BulkheadConfig
 import com.davils.kontinuity.circuitbreaker.CircuitBreakerConfig
 import com.davils.kontinuity.core.backoff.Backoff
 import com.davils.kontinuity.ratelimiter.RateLimiterConfig
+import com.davils.kontinuity.timelimiter.TimeLimiterConfig
 import com.davils.kore.core.validation.Validatable
 import com.davils.kore.core.validation.ValidationScope
+import kotlin.time.Duration
 
 /**
  * How the calls of a client are tried and protected, built with [ResilienceBuilder].
@@ -52,6 +54,20 @@ public class ResilienceConfiguration internal constructor(builder: ResilienceBui
     public val isUncertainRetried: Boolean = builder.isUncertainRetried
 
     /**
+     * The longest wait a `Retry-After` may ask for.
+     *
+     * @since 1.0.0
+     */
+    public val maxRetryAfter: Duration = builder.maxRetryAfter
+
+    /**
+     * The deadline of one call over all its attempts, or `null`.
+     *
+     * @since 1.0.0
+     */
+    public val callTimeout: Duration? = builder.callTimeout
+
+    /**
      * The circuit breaker, or `null`.
      *
      * @since 1.0.0
@@ -74,10 +90,19 @@ public class ResilienceConfiguration internal constructor(builder: ResilienceBui
 
     override fun ValidationScope.validate() {
         within(::attempts, attempts.toLong(), 1L..MAX_ATTEMPTS)
+        if (maxRetryAfter !in Duration.ZERO..ResilienceBuilder.MAXIMUM_RETRY_AFTER) {
+            fail(::maxRetryAfter, "must be from zero to five minutes", ViolationCodes.INVALID_DURATION)
+        }
+        callTimeout?.let { timeout ->
+            if (!timeout.isPositive() || timeout > TimeLimiterConfig.HARD_TIMEOUT) {
+                fail(::callTimeout, "must be positive and at most one day", ViolationCodes.INVALID_DURATION)
+            }
+        }
     }
 
     override fun toString(): String = "ResilienceConfiguration(attempts=$attempts, " +
-        "isUncertainRetried=$isUncertainRetried, circuitBreaker=${circuitBreaker != null}, " +
+        "isUncertainRetried=$isUncertainRetried, maxRetryAfter=$maxRetryAfter, callTimeout=${callTimeout ?: "none"}, " +
+        "circuitBreaker=${circuitBreaker != null}, " +
         "bulkhead=${bulkhead != null}, rateLimiter=${rateLimiter != null})"
 
     private companion object {

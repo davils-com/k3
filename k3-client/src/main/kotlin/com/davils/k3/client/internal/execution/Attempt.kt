@@ -17,11 +17,16 @@
 package com.davils.k3.client.internal.execution
 
 import com.davils.k3.core.failure.Failure
+import kotlin.time.Duration
 
 internal sealed interface Attempt<out T> {
     data class Succeeded<out T>(val value: T) : Attempt<T>
 
-    data class Failed(val failure: Failure, val isRetryable: Boolean) : Attempt<Nothing> {
+    data class Failed(
+        val failure: Failure,
+        val isRetryable: Boolean,
+        val retryAfter: Duration? = null,
+    ) : Attempt<Nothing> {
         val isServerFault: Boolean get() = RetryPolicy.isServerFault(failure)
     }
 }

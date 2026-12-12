@@ -24,6 +24,7 @@ import com.davils.kontinuity.circuitbreaker.CallNotPermittedException
 import com.davils.kontinuity.circuitbreaker.CircuitBreaker
 import com.davils.kontinuity.circuitbreaker.circuitBreaker
 import com.davils.kontinuity.circuitbreaker.circuitBreakerConfig
+import com.davils.kontinuity.core.CallTimeoutException
 import com.davils.kontinuity.core.Environment
 import com.davils.kontinuity.core.Stage
 import com.davils.kontinuity.ratelimiter.RequestNotPermittedException
@@ -31,7 +32,11 @@ import com.davils.kontinuity.ratelimiter.rateLimiter
 import com.davils.kontinuity.retry.Retry
 import com.davils.kontinuity.retry.retry
 import com.davils.kontinuity.retry.retryConfig
+import com.davils.kontinuity.timelimiter.TimeLimiter
+import com.davils.kontinuity.timelimiter.timeLimiter
+import com.davils.kontinuity.timelimiter.timeLimiterConfig
 import com.davils.kore.core.outcome.Outcome
+import kotlin.time.Duration
 
 internal class Guard(name: String, resilience: ResilienceConfiguration, environment: Environment) {
     val policy: RetryPolicy = RetryPolicy(resilience.isUncertainRetried)
@@ -52,11 +57,20 @@ internal class Guard(name: String, resilience: ResilienceConfiguration, environm
         config = retryConfig {
             maxAttempts = resilience.attempts
             backoff = resilience.backoff
+            interval { _, _, result -> waitOf(result, resilience.maxRetryAfter) }
             failures { ignoreIf { true } }
             results { failIf<Attempt.Failed> { attempt -> attempt.isRetryable } }
         },
         environment = environment,
     )
+
+    private val deadline: TimeLimiter? = resilience.callTimeout?.let { timeout ->
+        timeLimiter(
+            name = name + CALLS,
+            config = timeLimiterConfig { this.timeout = timeout },
+            environment = environment,
+        )
+    }
 
     private val protections: List<Stage> = listOfNotNull(
         resilience.rateLimiter?.let { config ->
@@ -85,6 +99,8 @@ internal class Guard(name: String, resilience: ResilienceConfiguration, environm
             rejected(SATURATED)
         } catch (_: RequestNotPermittedException) {
             rejected(RATE_LIMITED)
+        } catch (_: CallTimeoutException) {
+            Attempt.Failed(Failure.Transport(DEADLINE_PASSED, isSent = true, isTimeout = true), isRetryable = false)
         }
         return when (attempt) {
             is Attempt.Succeeded -> Outcome.Success(attempt.value)
@@ -94,7 +110,13 @@ internal class Guard(name: String, resilience: ResilienceConfiguration, environm
 
     private suspend fun <T> guarded(block: suspend () -> Attempt<T>): Attempt<T> {
         val protected = protections.foldRight(block) { stage, inner -> { stage.execute(inner) } }
-        return retrying.execute(protected)
+        val limited = deadline ?: return retrying.execute(protected)
+        return limited.execute { retrying.execute(protected) }
+    }
+
+    private fun waitOf(result: Any?, longest: Duration): Duration? {
+        val asked = (result as? Attempt.Failed)?.retryAfter
+        return asked?.takeIf { longest.isPositive() }?.coerceAtMost(longest)
     }
 
     private fun rejected(kind: String): Attempt.Failed = Attempt.Failed(Failure.Rejected(kind), isRetryable = false)
@@ -105,6 +127,7 @@ internal class Guard(name: String, resilience: ResilienceConfiguration, environm
         const val RATE_LIMITED: String = "rate-limited"
         const val DRAINING: String = "draining"
         private const val CALLS: String = ".calls"
+        private const val DEADLINE_PASSED: String = "the call ran out of its time"
         private const val SERVER: String = ".server"
     }
 }

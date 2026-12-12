@@ -18,10 +18,12 @@ package com.davils.k3.client.internal.execution
 
 import com.davils.k3.core.failure.Failure
 import com.davils.kore.core.outcome.Outcome
+import kotlin.time.Duration
 import kotlin.time.Instant
 
 internal data class Sending<out T>(
     val outcome: Outcome<T, Failure>,
     val serverTime: Instant? = null,
     val isFinal: Boolean = false,
+    val retryAfter: Duration? = null,
 )

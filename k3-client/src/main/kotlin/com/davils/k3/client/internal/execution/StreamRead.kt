@@ -110,7 +110,7 @@ internal class StreamRead<T>(
 
         is Exchange.Answered -> {
             val answer = Answer(status = exchange.status, headers = exchange.headers, content = exchange.content)
-            Sending(Outcome.Failure(Codec.refusalOf(answer)), serverTime = Executor.serverTimeOf(answer))
+            Executor.refused(answer, Executor.serverTimeOf(answer))
         }
     }
 

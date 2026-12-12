@@ -103,27 +103,35 @@ public final class com/davils/k3/client/ResilienceBuilder : com/davils/kore/core
 	public final fun getAttempts ()I
 	public final fun getBackoff ()Lcom/davils/kontinuity/core/backoff/Backoff;
 	public final fun getBulkhead ()Lcom/davils/kontinuity/bulkhead/BulkheadConfig;
+	public final fun getCallTimeout-FghU774 ()Lkotlin/time/Duration;
 	public final fun getCircuitBreaker ()Lcom/davils/kontinuity/circuitbreaker/CircuitBreakerConfig;
+	public final fun getMaxRetryAfter-UwyO8pc ()J
 	public final fun getRateLimiter ()Lcom/davils/kontinuity/ratelimiter/RateLimiterConfig;
 	protected fun getSubject ()Ljava/lang/String;
 	public final fun isUncertainRetried ()Z
 	public final fun setAttempts (I)V
 	public final fun setBackoff (Lcom/davils/kontinuity/core/backoff/Backoff;)V
 	public final fun setBulkhead (Lcom/davils/kontinuity/bulkhead/BulkheadConfig;)V
+	public final fun setCallTimeout-BwNAW2A (Lkotlin/time/Duration;)V
 	public final fun setCircuitBreaker (Lcom/davils/kontinuity/circuitbreaker/CircuitBreakerConfig;)V
+	public final fun setMaxRetryAfter-LRDsOJo (J)V
 	public final fun setRateLimiter (Lcom/davils/kontinuity/ratelimiter/RateLimiterConfig;)V
 	public final fun setUncertainRetried (Z)V
 }
 
 public final class com/davils/k3/client/ResilienceBuilder$Companion {
 	public final fun getDEFAULT_BACKOFF ()Lcom/davils/kontinuity/core/backoff/Backoff;
+	public final fun getDEFAULT_MAX_RETRY_AFTER-UwyO8pc ()J
+	public final fun getMAXIMUM_RETRY_AFTER-UwyO8pc ()J
 }
 
 public final class com/davils/k3/client/ResilienceConfiguration : com/davils/kore/core/validation/Validatable {
 	public final fun getAttempts ()I
 	public final fun getBackoff ()Lcom/davils/kontinuity/core/backoff/Backoff;
 	public final fun getBulkhead ()Lcom/davils/kontinuity/bulkhead/BulkheadConfig;
+	public final fun getCallTimeout-FghU774 ()Lkotlin/time/Duration;
 	public final fun getCircuitBreaker ()Lcom/davils/kontinuity/circuitbreaker/CircuitBreakerConfig;
+	public final fun getMaxRetryAfter-UwyO8pc ()J
 	public final fun getRateLimiter ()Lcom/davils/kontinuity/ratelimiter/RateLimiterConfig;
 	public final fun isUncertainRetried ()Z
 	public fun toString ()Ljava/lang/String;

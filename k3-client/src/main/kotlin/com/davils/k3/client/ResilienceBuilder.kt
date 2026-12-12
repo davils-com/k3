@@ -25,7 +25,9 @@ import com.davils.kontinuity.core.backoff.jittered
 import com.davils.kontinuity.ratelimiter.RateLimiterConfig
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.dsl.ValidatingBuilder
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
 /**
@@ -71,6 +73,33 @@ public class ResilienceBuilder internal constructor() : ValidatingBuilder<Resili
      * @since 1.0.0
      */
     public var isUncertainRetried: Boolean = true
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * The longest wait a `Retry-After` of S3 may ask for before a retry, from zero to [MAXIMUM_RETRY_AFTER]; a longer
+     * wait is cut to it, and zero ignores `Retry-After` and waits the [backoff]. The header comes from the network, so
+     * it is bounded here and never trusted as it is. An answer without one waits the [backoff].
+     *
+     * @since 1.0.0
+     */
+    public var maxRetryAfter: Duration = DEFAULT_MAX_RETRY_AFTER
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * The deadline of one call through a time limiter of kontinuity, over every attempt, every wait between them and
+     * the time a consumer of a streamed answer takes, positive and at most one day; `null` for none, so that only the
+     * timeouts of each request apply. A call that runs out of time fails as a [com.davils.k3.core.failure.Failure.Transport]
+     * that timed out and may have reached S3, and is not retried.
+     *
+     * @since 1.0.0
+     */
+    public var callTimeout: Duration? = null
         set(value) {
             checkOpen()
             field = value
@@ -131,5 +160,19 @@ public class ResilienceBuilder internal constructor() : ValidatingBuilder<Resili
          */
         public val DEFAULT_BACKOFF: Backoff = exponential(initial = 100.milliseconds, maximum = 10.seconds)
             .jittered(Jitter.Equal)
+
+        /**
+         * The default of [maxRetryAfter], 20 seconds.
+         *
+         * @since 1.0.0
+         */
+        public val DEFAULT_MAX_RETRY_AFTER: Duration = 20.seconds
+
+        /**
+         * The longest [maxRetryAfter], five minutes.
+         *
+         * @since 1.0.0
+         */
+        public val MAXIMUM_RETRY_AFTER: Duration = 5.minutes
     }
 }

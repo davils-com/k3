@@ -34,6 +34,7 @@ import com.davils.kapi.runtime.client.call.Call
 import com.davils.kapi.runtime.client.call.Exchange
 import com.davils.kapi.runtime.client.call.apiCall
 import com.davils.kapi.runtime.core.conditional.HttpDate
+import com.davils.kapi.runtime.core.header.RetryAfter
 import com.davils.kapi.runtime.core.negotiation.MediaType
 import com.davils.kore.core.failure.attempted
 import com.davils.kore.core.outcome.Outcome
@@ -43,10 +44,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.io.bytestring.ByteString
 import kotlinx.serialization.DeserializationStrategy
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 
 private const val HOST: String = "host"
 private const val DATE: String = "date"
+private const val RETRY_AFTER: String = "retry-after"
 private const val CONTENT_ENCODING: String = "content-encoding"
 private const val MAX_CORRECTIONS: Int = 2
 private const val PROVIDER_FAILED: String = "the credentials provider failed"
@@ -117,7 +120,7 @@ internal class Executor(
         val remaining = retried.takeUnless { sending.isFinal } ?: Retries.None
         return when (val outcome = sending.outcome) {
             is Outcome.Success -> Attempt.Succeeded(outcome.value)
-            is Outcome.Failure -> failed(request, outcome.failure, remaining)
+            is Outcome.Failure -> failed(request, outcome.failure, remaining).copy(retryAfter = sending.retryAfter)
         }
     }
 
@@ -219,7 +222,7 @@ internal class Executor(
 
     private fun <T> answered(answer: Answer, interpret: (Answer) -> Outcome<T, Failure>): Sending<T> {
         val serverTime = serverTimeOf(answer)
-        if (!answer.isSuccess) return Sending(Outcome.Failure(Codec.refusalOf(answer)), serverTime)
+        if (!answer.isSuccess) return refused(answer, serverTime)
         return Sending(interpret(answer), serverTime)
     }
 
@@ -227,6 +230,22 @@ internal class Executor(
         private val bodied: Set<Method> = setOf(Method.Put, Method.Post)
 
         private const val MIS_SIZED: String = "the body was not of its declared length"
+
+        fun refused(answer: Answer, serverTime: Instant?): Sending<Nothing> = Sending(
+            outcome = Outcome.Failure(Codec.refusalOf(answer)),
+            serverTime = serverTime,
+            retryAfter = retryAfterOf(answer, serverTime),
+        )
+
+        private fun retryAfterOf(answer: Answer, serverTime: Instant?): Duration? {
+            val now = serverTime?.let { time -> HttpDate(time.epochSeconds) }
+            val parsed = answer.header(RETRY_AFTER)?.let { text -> RetryAfter.parseOrNull(text, now) }
+            return when (parsed) {
+                null -> null
+                is RetryAfter.Delay -> parsed.seconds.seconds
+                is RetryAfter.Date -> now?.let { found -> parsed.secondsFrom(found).seconds }
+            }
+        }
 
         fun serverTimeOf(answer: Answer): Instant? {
             val date = answer.header(DATE)?.let(HttpDate::parseOrNull) ?: return null
