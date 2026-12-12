@@ -73,7 +73,7 @@ public class Endpoint private constructor(
      * address or `localhost`, and [addressing] asks for it; otherwise it is the first segment of the path.
      *
      * @param bucket the bucket, or `null` for a request to the service itself.
-     * @param key the key, or `null` for a request to the bucket.
+     * @param key the key, or `null` for a request to the bucket; without a bucket, a path below the endpoint.
      * @param addressing how the bucket is named.
      * @return the target.
      * @since 1.0.0
@@ -84,7 +84,8 @@ public class Endpoint private constructor(
         addressing: Addressing = Addressing.Auto,
     ): Target {
         val keyPath = key?.let { present -> SEPARATOR + UriEncoding.path(present.value) }.orEmpty()
-        val named = bucket ?: return Target(scheme = scheme, host = host, port = port, path = basePath + SEPARATOR)
+        val servicePath = basePath + keyPath.ifEmpty { SEPARATOR }
+        val named = bucket ?: return Target(scheme = scheme, host = host, port = port, path = servicePath)
         val isVirtual = isVirtual(named, addressing)
         val targetHost = "${named.value}.$host".takeIf { isVirtual } ?: host
         val bucketPath = "".takeIf { isVirtual } ?: SEPARATOR + UriEncoding.component(named.value)
