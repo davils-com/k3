@@ -23,7 +23,9 @@ import com.davils.k3.auth.signing.PresignedRequest
 import com.davils.k3.auth.signing.SigV4
 import com.davils.k3.auth.signing.SignedRequest
 import com.davils.k3.client.ClientConfiguration
+import com.davils.k3.client.internal.directory.Directories
 import com.davils.k3.core.checksum.ChecksumAlgorithm
+import com.davils.k3.core.endpoint.Addressing
 import kotlin.time.Duration
 
 private const val AMAZON_PREFIX: String = "x-amz-"
@@ -33,12 +35,11 @@ private const val TRAILER: String = "x-amz-trailer"
 
 internal class Signing(private val configuration: ClientConfiguration, private val corrections: Corrections) {
     suspend fun sign(request: Request, credentials: Credentials): SignedRequest {
-        val region = corrections.regionOf(request.bucket)
-        val endpoint = corrections.endpointOf(region)
-        val target = endpoint.target(bucket = request.bucket, key = request.key, addressing = configuration.addressing)
+        val route = routeOf(request)
+        val target = route.endpoint.target(bucket = route.bucket, key = request.key, addressing = route.addressing)
         val headers = request.headers.filterKeys(::isSigned) + streamingHeadersOf(request.content)
         val http = HttpRequest(method = request.method, target = target, query = request.query, headers = headers)
-        return SigV4(region).sign(
+        return SigV4(route.region, Directories.serviceOf(request)).sign(
             request = http,
             credentials = credentials,
             at = corrections.now(),
@@ -47,17 +48,33 @@ internal class Signing(private val configuration: ClientConfiguration, private v
     }
 
     suspend fun presign(request: Request, credentials: Credentials, expiresIn: Duration): PresignedRequest {
-        val region = corrections.regionOf(request.bucket)
-        val endpoint = corrections.endpointOf(region)
-        val target = endpoint.target(bucket = request.bucket, key = request.key, addressing = configuration.addressing)
+        val route = routeOf(request)
+        val target = route.endpoint.target(bucket = route.bucket, key = request.key, addressing = route.addressing)
         val http = HttpRequest(
             method = request.method,
             target = target,
             query = request.query,
             headers = request.headers,
         )
-        val signer = SigV4(region)
+        val signer = SigV4(route.region, Directories.serviceOf(request))
         return signer.presign(request = http, credentials = credentials, at = corrections.now(), expiresIn = expiresIn)
+    }
+
+    private fun routeOf(request: Request): Route {
+        val explicit = request.endpoint?.let { endpoint ->
+            Route(endpoint = endpoint, bucket = null, addressing = Addressing.PathStyle, region = configuration.region)
+        }
+        return explicit ?: Directories.routeOf(request, configuration) ?: regularOf(request)
+    }
+
+    private fun regularOf(request: Request): Route {
+        val region = corrections.regionOf(request.bucket)
+        return Route(
+            endpoint = corrections.endpointOf(region),
+            bucket = request.bucket,
+            addressing = configuration.addressing,
+            region = region,
+        )
     }
 
     fun unsignedOf(request: Request): Map<String, String> = request.headers.filterKeys { name -> !isSigned(name) }

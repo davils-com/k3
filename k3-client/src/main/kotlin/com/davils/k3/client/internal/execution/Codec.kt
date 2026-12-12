@@ -47,6 +47,11 @@ internal object Codec {
         return refusal?.let { found -> Outcome.Failure(found) } ?: decoded(deserializer, root)
     }
 
+    fun <T> decode(deserializer: DeserializationStrategy<T>, bytes: ByteString): Outcome<T, Failure> {
+        val root = rootOf(bytes) ?: return Outcome.Failure(Failure.Malformed(NO_DOCUMENT))
+        return decoded(deserializer, root)
+    }
+
     private fun <T> decoded(deserializer: DeserializationStrategy<T>, root: XmlNode.Element): Outcome<T, Failure> =
         when (val decoding = S3Xml.format.decodeOrFailure(deserializer, root)) {
             is XmlDecoding.Decoded -> Outcome.Success(decoding.value)
@@ -63,7 +68,7 @@ internal object Codec {
         return (decoding as? XmlDecoding.Decoded)?.value
     }
 
-    private fun rootOf(bytes: ByteString): XmlNode.Element? {
+    fun rootOf(bytes: ByteString): XmlNode.Element? {
         if (bytes.isEmpty()) return null
         val parsed = S3Xml.format.configuration.xml
             .parse(bytes.decodeToString())

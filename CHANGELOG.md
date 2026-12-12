@@ -45,4 +45,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The client logs through kore-kheck without secrets, reports meters and spans to kollect, events to konfetti and its
   health to kollect, drains and closes through the shutdown plan of knot and reads `AWS_REGION` and
   `AWS_ENDPOINT_URL_S3` through the environment of knot.
+- **The facets of objects in `k3-client`.** Every bucket offers the tags, the retention and legal holds of S3 Object
+  Lock, the access control lists, with canned lists or whole policies, and the storage of its objects: attributes
+  without the content, the restoration of archived objects, torrents and S3 Select. The event stream of S3 Select is
+  read as it arrives, every message checked against both its CRC32 checksums; an error S3 reports in the stream, a
+  damaged message or a stream that ends inside a message ends the call with a failure, and a selection is never
+  retried once it reached S3. Objects of directory buckets can be renamed in one atomic step, with conditions on both
+  keys and a client token that makes a retry harmless.
+- **The settings of buckets in `k3-client`.** Versioning, with MFA delete, lifecycle, Object Lock, replication,
+  default encryption, the bucket policy as JSON, its public status, the block of public access, the ownership of
+  objects, the access control list, CORS, websites, Transfer Acceleration, who pays for requests, server access logs,
+  event notifications, the bucket's tags and its S3 Metadata table, grouped by what they decide; analytics, inventory,
+  metrics and Intelligent-Tiering as catalogs by id, listed page by page. Every write carries `Content-MD5`; an invalid
+  id is refused before anything is sent.
+- **S3 Express One Zone and S3 Object Lambda in `k3-client`.** Directory buckets are listed through the control
+  endpoint and their objects are reached through the zonal endpoint of AWS, signed with a session the client creates,
+  caches and renews shortly before it expires, presigned URLs included; a session can also be created on request.
+  Functions of S3 Object Lambda answer through `objectLambda.respond`, with a CRC32C checksum, to the endpoint the route
+  of the event names on AWS.
+- **Credentials over HTTP in `k3-client`.** `assumeRole { }` assumes a role through STS with `AssumeRole`, signed by
+  any credentials provider, or `AssumeRoleWithWebIdentity`; `instanceCredentials { }` reads the role of an EC2 instance
+  through IMDSv2; `containerCredentials { }` reads the credentials ECS and EKS Pod Identity serve, only from `https`
+  or the addresses their runtimes use. Every provider is validated at once, reaches only its own destination through
+  kapi, reads answers of at most 64 KiB, caches its credentials until shortly before they expire and closes its
+  connections on `close`. K3 never reads a file: tokens of web identities and containers that live in files come from
+  a `TokenSource` of the application.
 - **`ErrorCode.NotFound` in `k3-core`**, the code of an answer with status 404 and no body, as S3 sends it to `HEAD`.

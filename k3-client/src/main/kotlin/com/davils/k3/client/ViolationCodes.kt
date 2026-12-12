@@ -88,4 +88,18 @@ public object ViolationCodes {
      * @since 1.0.0
      */
     public val PLAIN_HTTP: ViolationCode = ViolationCode("k3.plain-http")
+
+    /**
+     * A role to assume, or the identity to assume it with, is missing.
+     *
+     * @since 1.0.0
+     */
+    public val ROLE_REQUIRED: ViolationCode = ViolationCode("k3.role-required")
+
+    /**
+     * A role, its session name or its external id has a shape STS refuses.
+     *
+     * @since 1.0.0
+     */
+    public val INVALID_ROLE: ViolationCode = ViolationCode("k3.invalid-role")
 }

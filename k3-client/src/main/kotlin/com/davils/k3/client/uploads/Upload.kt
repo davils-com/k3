@@ -116,7 +116,7 @@ public class Upload internal constructor(
         range: LongRange? = null,
     ): Outcome<UploadedPart, Failure> {
         val headers = mapOf(COPY_SOURCE to Headers.copySource(source.bucket, source.key, source.versionId)) +
-            Headers.conditions(source.conditions, isCopySource = true) +
+            Headers.conditions(source.conditions, prefix = Headers.COPY_PREFIX) +
             Headers.customer(source.customerKey, isCopySource = true) +
             Headers.customer(customerKey, isCopySource = false) +
             Headers.optional(COPY_RANGE to range?.let { found -> "bytes=${found.first}-${found.last}" })

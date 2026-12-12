@@ -23,7 +23,12 @@ import com.davils.k3.auth.signing.ChunkSigner
 import com.davils.k3.auth.signing.PresignedRequest
 import com.davils.k3.auth.signing.SignedRequest
 import com.davils.k3.client.ClientConfiguration
+import com.davils.k3.client.bucket.Session
+import com.davils.k3.client.bucket.SessionMode
+import com.davils.k3.client.internal.directory.SessionCreation
+import com.davils.k3.client.internal.directory.Sessions
 import com.davils.k3.core.failure.Failure
+import com.davils.k3.core.model.BucketName
 import com.davils.kapi.runtime.client.ApiClient
 import com.davils.kapi.runtime.client.call.Call
 import com.davils.kapi.runtime.client.call.Exchange
@@ -59,6 +64,8 @@ internal class Executor(
 
     private val signing = Signing(configuration, corrections)
 
+    private val sessions = Sessions(now = corrections::now, create = ::sessionOf)
+
     suspend fun execute(request: Request): Outcome<Answer, Failure> = run(request) { answer -> Outcome.Success(answer) }
 
     suspend fun <T> decoded(request: Request, deserializer: DeserializationStrategy<T>): Outcome<T, Failure> =
@@ -73,7 +80,22 @@ internal class Executor(
     suspend fun presign(request: Request, expiresIn: Duration): Outcome<PresignedRequest, Failure> = lifecycle.tracked {
         when (val credentials = resolved()) {
             is Outcome.Failure -> credentials
-            is Outcome.Success -> Outcome.Success(signing.presign(request, credentials.value, expiresIn))
+            is Outcome.Success -> presigned(request, credentials.value, expiresIn)
+        }
+    }
+
+    private suspend fun presigned(
+        request: Request,
+        credentials: Credentials,
+        expiresIn: Duration,
+    ): Outcome<PresignedRequest, Failure> = when (val signed = sessions.signing(request, credentials)) {
+        is Outcome.Failure -> {
+            signed
+        }
+
+        is Outcome.Success -> {
+            val presignable = sessions.presignable(signed.value)
+            Outcome.Success(signing.presign(presignable.request, presignable.credentials, expiresIn))
         }
     }
 
@@ -130,8 +152,23 @@ internal class Executor(
     private suspend fun <T> once(request: Request, send: suspend (Call) -> Sending<T>): Sending<T> =
         when (val credentials = resolved()) {
             is Outcome.Failure -> Sending(credentials)
-            is Outcome.Success -> signedAndSent(request, credentials.value, send)
+            is Outcome.Success -> sessionSent(request, credentials.value, send)
         }
+
+    private suspend fun <T> sessionSent(
+        request: Request,
+        credentials: Credentials,
+        send: suspend (Call) -> Sending<T>,
+    ): Sending<T> = when (val signed = sessions.signing(request, credentials)) {
+        is Outcome.Failure -> Sending(signed)
+        is Outcome.Success -> signedAndSent(signed.value.request, signed.value.credentials, send)
+    }
+
+    private suspend fun sessionOf(bucket: BucketName): Outcome<Session, Failure> {
+        val request = SessionCreation.requestOf(bucket, SessionMode.ReadWrite)
+        val sending = corrected(request) { call -> sent(call, SessionCreation::sessionOf) }
+        return sending.outcome
+    }
 
     private suspend fun <T> signedAndSent(
         request: Request,

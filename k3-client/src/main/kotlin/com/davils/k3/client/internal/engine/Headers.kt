@@ -39,13 +39,16 @@ import kotlin.time.Instant
 private const val SSE: String = "x-amz-server-side-encryption"
 private const val AES: String = "AES256"
 private const val CUSTOMER: String = "server-side-encryption-customer-"
-private const val COPY_PREFIX: String = "x-amz-copy-source-"
 private const val OWN_PREFIX: String = "x-amz-"
 private const val SLASH: String = "/"
 
 private const val TAG_SEPARATOR: String = "&"
 
 internal object Headers {
+    const val COPY_PREFIX: String = "x-amz-copy-source-"
+
+    const val RENAME_PREFIX: String = "x-amz-rename-source-"
+
     const val METADATA: String = "x-amz-meta-"
     const val VERSION_ID: String = "versionId"
 
@@ -98,15 +101,12 @@ internal object Headers {
         "x-amz-object-lock-legal-hold" to lock?.legalHold?.value,
     )
 
-    fun conditions(conditions: Conditions, isCopySource: Boolean = false): Map<String, String> {
-        val prefix = COPY_PREFIX.takeIf { isCopySource }.orEmpty()
-        return optional(
-            prefix + "if-match" to conditions.ifMatch?.quoted,
-            prefix + "if-none-match" to conditions.ifNoneMatch?.quoted,
-            prefix + "if-modified-since" to conditions.ifModifiedSince?.let(::dateOf),
-            prefix + "if-unmodified-since" to conditions.ifUnmodifiedSince?.let(::dateOf),
-        )
-    }
+    fun conditions(conditions: Conditions, prefix: String = ""): Map<String, String> = optional(
+        prefix + "if-match" to conditions.ifMatch?.quoted,
+        prefix + "if-none-match" to conditions.ifNoneMatch?.quoted,
+        prefix + "if-modified-since" to conditions.ifModifiedSince?.let(::dateOf),
+        prefix + "if-unmodified-since" to conditions.ifUnmodifiedSince?.let(::dateOf),
+    )
 
     fun copySource(bucket: BucketName, key: ObjectKey, versionId: VersionId?): String {
         val version = versionId?.let { found -> "?$VERSION_ID=" + UriEncoding.component(found.value) }.orEmpty()

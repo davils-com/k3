@@ -18,6 +18,7 @@ package com.davils.k3.client.internal.execution
 
 import com.davils.k3.auth.request.Method
 import com.davils.k3.auth.request.QueryParameter
+import com.davils.k3.core.endpoint.Endpoint
 import com.davils.k3.core.model.BucketName
 import com.davils.k3.core.model.ObjectKey
 
@@ -30,6 +31,12 @@ internal data class Request(
     val query: List<QueryParameter> = emptyList(),
     val headers: Map<String, String> = emptyMap(),
     val content: Content = Content.Empty,
+    val endpoint: Endpoint? = null,
+    val service: String = SERVICE,
 ) {
     val isReplayable: Boolean get() = content !is Content.Stream
+
+    companion object {
+        const val SERVICE: String = "s3"
+    }
 }

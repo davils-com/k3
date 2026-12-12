@@ -18,10 +18,12 @@ package com.davils.k3.client
 
 import com.davils.k3.client.bucket.Bucket
 import com.davils.k3.client.bucket.Buckets
+import com.davils.k3.client.bucket.DirectoryBuckets
 import com.davils.k3.client.internal.execution.Executor
 import com.davils.k3.client.internal.execution.Guard
 import com.davils.k3.client.internal.execution.Lifecycle
 import com.davils.k3.client.internal.execution.Transports
+import com.davils.k3.client.lambda.ObjectLambda
 import com.davils.k3.core.model.BucketName
 import com.davils.kapi.runtime.client.ApiClient
 import com.davils.kapi.runtime.client.apiClient
@@ -91,6 +93,20 @@ public class Client internal constructor(
      * @since 1.0.0
      */
     public val buckets: Buckets = Buckets(executor, configuration)
+
+    /**
+     * The directory buckets of S3 Express One Zone.
+     *
+     * @since 1.0.0
+     */
+    public val directoryBuckets: DirectoryBuckets = DirectoryBuckets(executor)
+
+    /**
+     * The answers of S3 Object Lambda functions.
+     *
+     * @since 1.0.0
+     */
+    public val objectLambda: ObjectLambda = ObjectLambda(executor, configuration)
 
     /**
      * The bucket [name] and what lives in it. Nothing is sent until a call is made.

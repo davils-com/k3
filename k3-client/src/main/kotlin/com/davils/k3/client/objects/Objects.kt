@@ -152,6 +152,23 @@ public class Objects internal constructor(public val bucket: BucketName, executo
     ): Outcome<CopiedObject, Failure> = writes.copy(key, source, options)
 
     /**
+     * Renames the object [source] to [key] within a directory bucket of S3 Express One Zone, in one atomic step. Other
+     * buckets do not support it and answer with a failure. A rename is retried only when it provably never reached
+     * S3, unless [RenameOptions.clientToken] makes repeating it harmless.
+     *
+     * @param key the new key.
+     * @param source the key the object has now.
+     * @param options the conditions on both keys and the client token.
+     * @return nothing, or the failure.
+     * @since 1.0.0
+     */
+    public suspend fun rename(
+        key: ObjectKey,
+        source: ObjectKey,
+        options: RenameOptions = RenameOptions(),
+    ): Outcome<Unit, Failure> = writes.rename(key, source, options)
+
+    /**
      * Lists the objects, page by page as the flow is collected, in the order of their keys.
      *
      * @param options which objects.

@@ -5,6 +5,8 @@ public final class com/davils/k3/client/Client : com/davils/kollect/core/health/
 	public final fun drain-VtjQ1oo (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getBuckets ()Lcom/davils/k3/client/bucket/Buckets;
 	public final fun getConfiguration ()Lcom/davils/k3/client/ClientConfiguration;
+	public final fun getDirectoryBuckets ()Lcom/davils/k3/client/bucket/DirectoryBuckets;
+	public final fun getObjectLambda ()Lcom/davils/k3/client/lambda/ObjectLambda;
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -133,8 +135,10 @@ public final class com/davils/k3/client/ViolationCodes {
 	public final fun getCREDENTIALS_REQUIRED-J_S2PC0 ()Ljava/lang/String;
 	public final fun getINVALID_DURATION-J_S2PC0 ()Ljava/lang/String;
 	public final fun getINVALID_NAME-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_ROLE-J_S2PC0 ()Ljava/lang/String;
 	public final fun getINVALID_SIZE-J_S2PC0 ()Ljava/lang/String;
 	public final fun getPLAIN_HTTP-J_S2PC0 ()Ljava/lang/String;
+	public final fun getROLE_REQUIRED-J_S2PC0 ()Ljava/lang/String;
 	public final fun getSYSTEM_TRUST-J_S2PC0 ()Ljava/lang/String;
 	public final fun getTLS_MISMATCH-J_S2PC0 ()Ljava/lang/String;
 	public final fun getTLS_REQUIRED-J_S2PC0 ()Ljava/lang/String;
@@ -142,9 +146,14 @@ public final class com/davils/k3/client/ViolationCodes {
 }
 
 public final class com/davils/k3/client/bucket/Bucket {
+	public final fun getAccess ()Lcom/davils/k3/client/objects/ObjectAccess;
+	public final fun getLocks ()Lcom/davils/k3/client/objects/ObjectLocks;
 	public final fun getName-e0xg8HQ ()Ljava/lang/String;
 	public final fun getObjects ()Lcom/davils/k3/client/objects/Objects;
 	public final fun getPresigner ()Lcom/davils/k3/client/presign/Presigner;
+	public final fun getSettings ()Lcom/davils/k3/client/settings/BucketSettings;
+	public final fun getStorage ()Lcom/davils/k3/client/objects/ObjectStorage;
+	public final fun getTagging ()Lcom/davils/k3/client/objects/ObjectTagging;
 	public final fun getUploads ()Lcom/davils/k3/client/uploads/Uploads;
 	public fun toString ()Ljava/lang/String;
 }
@@ -169,6 +178,230 @@ public final class com/davils/k3/client/bucket/Buckets {
 	public final fun list (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public static synthetic fun list$default (Lcom/davils/k3/client/bucket/Buckets;Ljava/lang/String;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
 	public final fun region-UcW90ak (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/bucket/DirectoryBuckets {
+	public final fun list ()Lkotlinx/coroutines/flow/Flow;
+	public final fun session-fHC5GYA (Ljava/lang/String;Lcom/davils/k3/client/bucket/SessionMode;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun session-fHC5GYA$default (Lcom/davils/k3/client/bucket/DirectoryBuckets;Ljava/lang/String;Lcom/davils/k3/client/bucket/SessionMode;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/bucket/Session {
+	public final fun getAccessKeyId ()Ljava/lang/String;
+	public final fun getExpiration ()Lkotlin/time/Instant;
+	public final fun getSecretAccessKey ()Lcom/davils/krypt/core/SecretText;
+	public final fun getToken ()Lcom/davils/krypt/core/SecretText;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/bucket/SessionMode : java/lang/Enum {
+	public static final field ReadOnly Lcom/davils/k3/client/bucket/SessionMode;
+	public static final field ReadWrite Lcom/davils/k3/client/bucket/SessionMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWireName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/k3/client/bucket/SessionMode;
+	public static fun values ()[Lcom/davils/k3/client/bucket/SessionMode;
+}
+
+public final class com/davils/k3/client/credentials/ContainerBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	protected fun assemble ()Lcom/davils/k3/client/credentials/ContainerConfiguration;
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getAuthorization ()Lcom/davils/k3/client/credentials/TokenSource;
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getEnvironment ()Lcom/davils/knot/environment/Environment;
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
+	public final fun getRefreshBefore-UwyO8pc ()J
+	protected fun getSubject ()Ljava/lang/String;
+	public final fun getTimeout-UwyO8pc ()J
+	public final fun getTls ()Lcom/davils/krypt/tls/TlsContext;
+	public final fun setAuthorization (Lcom/davils/k3/client/credentials/TokenSource;)V
+	public final fun setClock (Lkotlin/time/Clock;)V
+	public final fun setEnvironment (Lcom/davils/knot/environment/Environment;)V
+	public final fun setLogger (Lcom/davils/kore/kheck/Logger;)V
+	public final fun setRefreshBefore-LRDsOJo (J)V
+	public final fun setTimeout-LRDsOJo (J)V
+	public final fun setTls (Lcom/davils/krypt/tls/TlsContext;)V
+}
+
+public final class com/davils/k3/client/credentials/ContainerConfiguration : com/davils/kore/core/validation/Validatable {
+	public final fun getAuthorization ()Lcom/davils/k3/client/credentials/TokenSource;
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getEnvironment ()Lcom/davils/knot/environment/Environment;
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
+	public final fun getRefreshBefore-UwyO8pc ()J
+	public final fun getTimeout-UwyO8pc ()J
+	public final fun getTls ()Lcom/davils/krypt/tls/TlsContext;
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/k3/client/credentials/HttpCredentials : com/davils/k3/auth/credentials/CredentialsProvider, java/lang/AutoCloseable {
+	public fun close ()V
+	public final fun getName ()Ljava/lang/String;
+	public fun resolve (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/credentials/HttpCredentialsProvidersKt {
+	public static final fun assumeRole (Lkotlin/jvm/functions/Function1;)Lcom/davils/k3/client/credentials/HttpCredentials;
+	public static final fun containerCredentials (Lkotlin/jvm/functions/Function1;)Lcom/davils/k3/client/credentials/HttpCredentials;
+	public static synthetic fun containerCredentials$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/k3/client/credentials/HttpCredentials;
+	public static final fun instanceCredentials (Lkotlin/jvm/functions/Function1;)Lcom/davils/k3/client/credentials/HttpCredentials;
+	public static synthetic fun instanceCredentials$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/k3/client/credentials/HttpCredentials;
+}
+
+public final class com/davils/k3/client/credentials/InstanceBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	protected fun assemble ()Lcom/davils/k3/client/credentials/InstanceConfiguration;
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getEndpoint ()Lcom/davils/k3/core/endpoint/Endpoint;
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
+	public final fun getRefreshBefore-UwyO8pc ()J
+	protected fun getSubject ()Ljava/lang/String;
+	public final fun getTimeout-UwyO8pc ()J
+	public final fun getTokenLifetime-UwyO8pc ()J
+	public final fun setClock (Lkotlin/time/Clock;)V
+	public final fun setEndpoint (Lcom/davils/k3/core/endpoint/Endpoint;)V
+	public final fun setLogger (Lcom/davils/kore/kheck/Logger;)V
+	public final fun setRefreshBefore-LRDsOJo (J)V
+	public final fun setTimeout-LRDsOJo (J)V
+	public final fun setTokenLifetime-LRDsOJo (J)V
+}
+
+public final class com/davils/k3/client/credentials/InstanceConfiguration : com/davils/kore/core/validation/Validatable {
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getEndpoint ()Lcom/davils/k3/core/endpoint/Endpoint;
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
+	public final fun getRefreshBefore-UwyO8pc ()J
+	public final fun getTimeout-UwyO8pc ()J
+	public final fun getTokenLifetime-UwyO8pc ()J
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/k3/client/credentials/RoleBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	protected fun assemble ()Lcom/davils/k3/client/credentials/RoleConfiguration;
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getDuration-UwyO8pc ()J
+	public final fun getEndpoint ()Lcom/davils/k3/core/endpoint/Endpoint;
+	public final fun getExternalId ()Ljava/lang/String;
+	public final fun getIdentity ()Lcom/davils/k3/client/credentials/RoleIdentity;
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
+	public final fun getRefreshBefore-UwyO8pc ()J
+	public final fun getRegion-1fkXCDk ()Ljava/lang/String;
+	public final fun getRoleArn ()Ljava/lang/String;
+	public final fun getSessionName ()Ljava/lang/String;
+	protected fun getSubject ()Ljava/lang/String;
+	public final fun getTimeout-UwyO8pc ()J
+	public final fun getTls ()Lcom/davils/krypt/tls/TlsContext;
+	public final fun isPlainHttpAllowed ()Z
+	public final fun setClock (Lkotlin/time/Clock;)V
+	public final fun setDuration-LRDsOJo (J)V
+	public final fun setEndpoint (Lcom/davils/k3/core/endpoint/Endpoint;)V
+	public final fun setExternalId (Ljava/lang/String;)V
+	public final fun setIdentity (Lcom/davils/k3/client/credentials/RoleIdentity;)V
+	public final fun setLogger (Lcom/davils/kore/kheck/Logger;)V
+	public final fun setPlainHttpAllowed (Z)V
+	public final fun setRefreshBefore-LRDsOJo (J)V
+	public final fun setRegion-YU8lprk (Ljava/lang/String;)V
+	public final fun setRoleArn (Ljava/lang/String;)V
+	public final fun setSessionName (Ljava/lang/String;)V
+	public final fun setTimeout-LRDsOJo (J)V
+	public final fun setTls (Lcom/davils/krypt/tls/TlsContext;)V
+}
+
+public final class com/davils/k3/client/credentials/RoleConfiguration : com/davils/kore/core/validation/Validatable {
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getDuration-UwyO8pc ()J
+	public final fun getEndpoint ()Lcom/davils/k3/core/endpoint/Endpoint;
+	public final fun getExternalId ()Ljava/lang/String;
+	public final fun getIdentity ()Lcom/davils/k3/client/credentials/RoleIdentity;
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
+	public final fun getRefreshBefore-UwyO8pc ()J
+	public final fun getRegion-1fkXCDk ()Ljava/lang/String;
+	public final fun getRoleArn ()Ljava/lang/String;
+	public final fun getSessionName ()Ljava/lang/String;
+	public final fun getTimeout-UwyO8pc ()J
+	public final fun getTls ()Lcom/davils/krypt/tls/TlsContext;
+	public final fun isPlainHttpAllowed ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public abstract interface com/davils/k3/client/credentials/RoleIdentity {
+}
+
+public final class com/davils/k3/client/credentials/RoleIdentity$Credentials : com/davils/k3/client/credentials/RoleIdentity {
+	public fun <init> (Lcom/davils/k3/auth/credentials/CredentialsProvider;)V
+	public final fun getProvider ()Lcom/davils/k3/auth/credentials/CredentialsProvider;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/credentials/RoleIdentity$WebIdentity : com/davils/k3/client/credentials/RoleIdentity {
+	public fun <init> (Lcom/davils/k3/client/credentials/TokenSource;)V
+	public final fun getSource ()Lcom/davils/k3/client/credentials/TokenSource;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface com/davils/k3/client/credentials/TokenSource {
+	public abstract fun token (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/k3/client/lambda/LambdaResponse {
+	public static final field Companion Lcom/davils/k3/client/lambda/LambdaResponse$Companion;
+	public static final field OK I
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/krypt/core/SecretText;Lcom/davils/k3/client/objects/Body;ILjava/lang/String;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/krypt/core/SecretText;Lcom/davils/k3/client/objects/Body;ILjava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBody ()Lcom/davils/k3/client/objects/Body;
+	public final fun getErrorCode ()Ljava/lang/String;
+	public final fun getErrorMessage ()Ljava/lang/String;
+	public final fun getMetadata-ozlhFFU ()Ljava/util/Map;
+	public final fun getRoute ()Ljava/lang/String;
+	public final fun getStatus ()I
+	public final fun getToken ()Lcom/davils/krypt/core/SecretText;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/lambda/LambdaResponse$Companion {
+}
+
+public final class com/davils/k3/client/lambda/ObjectLambda {
+	public final fun respond (Lcom/davils/k3/client/lambda/LambdaResponse;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface com/davils/k3/client/objects/Access {
+}
+
+public final class com/davils/k3/client/objects/Access$Canned : com/davils/k3/client/objects/Access {
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAcl-KpPQyRo ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/Access$Policy : com/davils/k3/client/objects/Access {
+	public fun <init> (Lcom/davils/k3/core/contract/access/AccessControlPolicy;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPolicy ()Lcom/davils/k3/core/contract/access/AccessControlPolicy;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/AttributeOptions {
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Lcom/davils/k3/core/encryption/Encryption$CustomerKey;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Lcom/davils/k3/core/encryption/Encryption$CustomerKey;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCustomerKey ()Lcom/davils/k3/core/encryption/Encryption$CustomerKey;
+	public final fun getMaximumParts ()Ljava/lang/Integer;
+	public final fun getPartNumberMarker ()Ljava/lang/Integer;
+	public final fun getVersionId-zGz_WcQ ()Ljava/lang/String;
+	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -197,6 +430,31 @@ public final class com/davils/k3/client/objects/Body$Stream : com/davils/k3/clie
 	public fun getMediaType ()Lcom/davils/kapi/runtime/core/negotiation/MediaType;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/CannedAcl {
+	public static final field Companion Lcom/davils/k3/client/objects/CannedAcl$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/k3/client/objects/CannedAcl;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/CannedAcl$Companion {
+	public final fun getAuthenticatedRead-KpPQyRo ()Ljava/lang/String;
+	public final fun getAwsExecRead-KpPQyRo ()Ljava/lang/String;
+	public final fun getBucketOwnerFullControl-KpPQyRo ()Ljava/lang/String;
+	public final fun getBucketOwnerRead-KpPQyRo ()Ljava/lang/String;
+	public final fun getPrivate-KpPQyRo ()Ljava/lang/String;
+	public final fun getPublicRead-KpPQyRo ()Ljava/lang/String;
+	public final fun getPublicReadWrite-KpPQyRo ()Ljava/lang/String;
+	public final fun parseOrNull-Dcvr4Pk (Ljava/lang/String;)Ljava/lang/String;
 }
 
 public final class com/davils/k3/client/objects/Conditions {
@@ -313,6 +571,15 @@ public final class com/davils/k3/client/objects/ListOptions {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class com/davils/k3/client/objects/ObjectAccess {
+	public final fun getBucket-e0xg8HQ ()Ljava/lang/String;
+	public final fun grant-YMtkWkg (Ljava/lang/String;Lcom/davils/k3/client/objects/Access;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun grant-YMtkWkg$default (Lcom/davils/k3/client/objects/ObjectAccess;Ljava/lang/String;Lcom/davils/k3/client/objects/Access;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun policy-zmeo_yU (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun policy-zmeo_yU$default (Lcom/davils/k3/client/objects/ObjectAccess;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/davils/k3/client/objects/ObjectHead {
 	public synthetic fun <init> (Ljava/lang/String;JLjava/lang/String;Lkotlin/time/Instant;Lcom/davils/kapi/runtime/core/negotiation/MediaType;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;Lcom/davils/k3/client/objects/ObjectLock;Ljava/lang/Integer;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
@@ -344,6 +611,42 @@ public final class com/davils/k3/client/objects/ObjectLock {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class com/davils/k3/client/objects/ObjectLocks {
+	public final fun getBucket-e0xg8HQ ()Ljava/lang/String;
+	public final fun hold-x_5sJqU (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun hold-x_5sJqU$default (Lcom/davils/k3/client/objects/ObjectLocks;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun legalHold-zmeo_yU (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun legalHold-zmeo_yU$default (Lcom/davils/k3/client/objects/ObjectLocks;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun retain-R9Xm7tY (Ljava/lang/String;Lcom/davils/k3/core/contract/lock/ObjectRetention;Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun retain-R9Xm7tY$default (Lcom/davils/k3/client/objects/ObjectLocks;Ljava/lang/String;Lcom/davils/k3/core/contract/lock/ObjectRetention;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun retention-zmeo_yU (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun retention-zmeo_yU$default (Lcom/davils/k3/client/objects/ObjectLocks;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/ObjectStorage {
+	public final fun attributes-ajydc58 (Ljava/lang/String;Lcom/davils/k3/client/objects/AttributeOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun attributes-ajydc58$default (Lcom/davils/k3/client/objects/ObjectStorage;Ljava/lang/String;Lcom/davils/k3/client/objects/AttributeOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getBucket-e0xg8HQ ()Ljava/lang/String;
+	public final fun restore-YMtkWkg (Ljava/lang/String;Lcom/davils/k3/core/contract/restore/RestoreRequest;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun restore-YMtkWkg$default (Lcom/davils/k3/client/objects/ObjectStorage;Ljava/lang/String;Lcom/davils/k3/core/contract/restore/RestoreRequest;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun select-oSdoV14 (Ljava/lang/String;Lcom/davils/k3/core/contract/select/SelectRequest;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+	public final fun torrent-zmeo_yU (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun torrent-zmeo_yU$default (Lcom/davils/k3/client/objects/ObjectStorage;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/davils/k3/client/objects/ObjectTagging {
+	public final fun getBucket-e0xg8HQ ()Ljava/lang/String;
+	public final fun tag-YMtkWkg (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun tag-YMtkWkg$default (Lcom/davils/k3/client/objects/ObjectTagging;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun tags-zmeo_yU (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun tags-zmeo_yU$default (Lcom/davils/k3/client/objects/ObjectTagging;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+	public final fun untag-zmeo_yU (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun untag-zmeo_yU$default (Lcom/davils/k3/client/objects/ObjectTagging;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
 public final class com/davils/k3/client/objects/Objects {
 	public final fun copy-oSdoV14 (Ljava/lang/String;Lcom/davils/k3/client/objects/CopySource;Lcom/davils/k3/client/objects/CopyOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun copy-oSdoV14$default (Lcom/davils/k3/client/objects/Objects;Ljava/lang/String;Lcom/davils/k3/client/objects/CopySource;Lcom/davils/k3/client/objects/CopyOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
@@ -362,6 +665,8 @@ public final class com/davils/k3/client/objects/Objects {
 	public static synthetic fun put-oSdoV14$default (Lcom/davils/k3/client/objects/Objects;Ljava/lang/String;Lcom/davils/k3/client/objects/Body;Lcom/davils/k3/client/objects/PutOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun read-oSdoV14 (Ljava/lang/String;Lcom/davils/k3/client/objects/GetOptions;Lkotlin/jvm/functions/Function3;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun read-oSdoV14$default (Lcom/davils/k3/client/objects/Objects;Ljava/lang/String;Lcom/davils/k3/client/objects/GetOptions;Lkotlin/jvm/functions/Function3;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun rename-NumYS8U (Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/client/objects/RenameOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun rename-NumYS8U$default (Lcom/davils/k3/client/objects/Objects;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/client/objects/RenameOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public fun toString ()Ljava/lang/String;
 	public final fun versions (Lcom/davils/k3/client/objects/ListOptions;)Lkotlinx/coroutines/flow/Flow;
 	public static synthetic fun versions$default (Lcom/davils/k3/client/objects/Objects;Lcom/davils/k3/client/objects/ListOptions;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
@@ -394,6 +699,63 @@ public final class com/davils/k3/client/objects/PutResult {
 	public final fun getChecksum ()Lcom/davils/k3/core/checksum/Checksum;
 	public final fun getETag-YoOgW_E ()Ljava/lang/String;
 	public final fun getVersionId-zGz_WcQ ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/RenameOptions {
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/k3/client/objects/Conditions;Lcom/davils/k3/client/objects/Conditions;Ljava/lang/String;)V
+	public synthetic fun <init> (Lcom/davils/k3/client/objects/Conditions;Lcom/davils/k3/client/objects/Conditions;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getClientToken ()Ljava/lang/String;
+	public final fun getConditions ()Lcom/davils/k3/client/objects/Conditions;
+	public final fun getSourceConditions ()Lcom/davils/k3/client/objects/Conditions;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/Restoration : java/lang/Enum {
+	public static final field Restored Lcom/davils/k3/client/objects/Restoration;
+	public static final field Started Lcom/davils/k3/client/objects/Restoration;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/k3/client/objects/Restoration;
+	public static fun values ()[Lcom/davils/k3/client/objects/Restoration;
+}
+
+public abstract interface com/davils/k3/client/objects/SelectEvent {
+}
+
+public final class com/davils/k3/client/objects/SelectEvent$Continuation : com/davils/k3/client/objects/SelectEvent {
+	public static final field INSTANCE Lcom/davils/k3/client/objects/SelectEvent$Continuation;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/SelectEvent$End : com/davils/k3/client/objects/SelectEvent {
+	public static final field INSTANCE Lcom/davils/k3/client/objects/SelectEvent$End;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/SelectEvent$Progress : com/davils/k3/client/objects/SelectEvent {
+	public fun <init> (Lcom/davils/k3/core/contract/select/SelectProgress;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProgress ()Lcom/davils/k3/core/contract/select/SelectProgress;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/SelectEvent$Records : com/davils/k3/client/objects/SelectEvent {
+	public fun <init> (Lkotlinx/io/bytestring/ByteString;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPayload ()Lkotlinx/io/bytestring/ByteString;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/SelectEvent$Stats : com/davils/k3/client/objects/SelectEvent {
+	public fun <init> (Lcom/davils/k3/core/contract/select/SelectStats;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStats ()Lcom/davils/k3/core/contract/select/SelectStats;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -444,6 +806,88 @@ public final class com/davils/k3/client/presign/Presigner {
 	public final fun put-VakdumI (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun toString ()Ljava/lang/String;
 	public final fun uploadPart-g5X1Qyg (Ljava/lang/String;Ljava/lang/String;IJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/k3/client/settings/AccessSettings {
+	public final fun getAcl ()Lcom/davils/k3/client/settings/Setting;
+	public final fun getOwnershipControls ()Lcom/davils/k3/client/settings/RemovableSetting;
+	public final fun getPolicy ()Lcom/davils/k3/client/settings/RemovableSetting;
+	public final fun getPolicyStatus ()Lcom/davils/k3/client/settings/ReadableSetting;
+	public final fun getPublicAccessBlock ()Lcom/davils/k3/client/settings/RemovableSetting;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/settings/BucketSettings {
+	public final fun getAccess ()Lcom/davils/k3/client/settings/AccessSettings;
+	public final fun getBucket-e0xg8HQ ()Ljava/lang/String;
+	public final fun getDelivery ()Lcom/davils/k3/client/settings/DeliverySettings;
+	public final fun getInsights ()Lcom/davils/k3/client/settings/InsightSettings;
+	public final fun getStorage ()Lcom/davils/k3/client/settings/StorageSettings;
+	public final fun getTagging ()Lcom/davils/k3/client/settings/RemovableSetting;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/settings/DeliverySettings {
+	public final fun getAccelerate ()Lcom/davils/k3/client/settings/Setting;
+	public final fun getCors ()Lcom/davils/k3/client/settings/RemovableSetting;
+	public final fun getRequestPayment ()Lcom/davils/k3/client/settings/Setting;
+	public final fun getWebsite ()Lcom/davils/k3/client/settings/RemovableSetting;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/settings/InsightSettings {
+	public final fun getAnalytics ()Lcom/davils/k3/client/settings/SettingCatalog;
+	public final fun getInventory ()Lcom/davils/k3/client/settings/SettingCatalog;
+	public final fun getLogging ()Lcom/davils/k3/client/settings/Setting;
+	public final fun getMetadataTable ()Lcom/davils/k3/client/settings/MetadataTableSetting;
+	public final fun getMetrics ()Lcom/davils/k3/client/settings/SettingCatalog;
+	public final fun getNotification ()Lcom/davils/k3/client/settings/Setting;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface com/davils/k3/client/settings/MetadataTableSetting : com/davils/k3/client/settings/ReadableSetting {
+	public abstract fun create (Lcom/davils/k3/core/contract/metadata/MetadataTableConfiguration;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun delete (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/k3/client/settings/Mfa {
+	public fun <init> (Ljava/lang/String;Lcom/davils/krypt/core/SecretText;)V
+	public final fun getCode ()Lcom/davils/krypt/core/SecretText;
+	public final fun getSerialNumber ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface com/davils/k3/client/settings/ReadableSetting {
+	public abstract fun get (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface com/davils/k3/client/settings/RemovableSetting : com/davils/k3/client/settings/Setting {
+	public abstract fun delete (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface com/davils/k3/client/settings/Setting : com/davils/k3/client/settings/ReadableSetting {
+	public abstract fun put (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface com/davils/k3/client/settings/SettingCatalog {
+	public abstract fun delete (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun get (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun list ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun put (Ljava/lang/String;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/k3/client/settings/StorageSettings {
+	public final fun getEncryption ()Lcom/davils/k3/client/settings/RemovableSetting;
+	public final fun getIntelligentTiering ()Lcom/davils/k3/client/settings/SettingCatalog;
+	public final fun getLifecycle ()Lcom/davils/k3/client/settings/RemovableSetting;
+	public final fun getObjectLock ()Lcom/davils/k3/client/settings/Setting;
+	public final fun getReplication ()Lcom/davils/k3/client/settings/RemovableSetting;
+	public final fun getVersioning ()Lcom/davils/k3/client/settings/VersioningSetting;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface com/davils/k3/client/settings/VersioningSetting : com/davils/k3/client/settings/Setting {
+	public abstract fun put (Lcom/davils/k3/core/contract/versioning/VersioningConfiguration;Lcom/davils/k3/client/settings/Mfa;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class com/davils/k3/client/uploads/Upload {

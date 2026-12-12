@@ -17,8 +17,13 @@
 package com.davils.k3.client.bucket
 
 import com.davils.k3.client.internal.execution.Executor
+import com.davils.k3.client.objects.ObjectAccess
+import com.davils.k3.client.objects.ObjectLocks
+import com.davils.k3.client.objects.ObjectStorage
+import com.davils.k3.client.objects.ObjectTagging
 import com.davils.k3.client.objects.Objects
 import com.davils.k3.client.presign.Presigner
+import com.davils.k3.client.settings.BucketSettings
 import com.davils.k3.client.uploads.Uploads
 import com.davils.k3.core.model.BucketName
 
@@ -49,6 +54,41 @@ public class Bucket internal constructor(public val name: BucketName, executor: 
      * @since 1.0.0
      */
     public val presigner: Presigner = Presigner(name, executor)
+
+    /**
+     * The tags of its objects.
+     *
+     * @since 1.0.0
+     */
+    public val tagging: ObjectTagging = ObjectTagging(name, executor)
+
+    /**
+     * The retention and legal holds of its objects.
+     *
+     * @since 1.0.0
+     */
+    public val locks: ObjectLocks = ObjectLocks(name, executor)
+
+    /**
+     * The access control lists of its objects.
+     *
+     * @since 1.0.0
+     */
+    public val access: ObjectAccess = ObjectAccess(name, executor)
+
+    /**
+     * The attributes, restoration, selection and torrents of its objects.
+     *
+     * @since 1.0.0
+     */
+    public val storage: ObjectStorage = ObjectStorage(name, executor)
+
+    /**
+     * Its settings.
+     *
+     * @since 1.0.0
+     */
+    public val settings: BucketSettings = BucketSettings(name, executor)
 
     override fun toString(): String = "Bucket(${name.value})"
 }
