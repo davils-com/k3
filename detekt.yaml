@@ -348,6 +348,7 @@ complexity:
       - '**/k3-core/src/main/kotlin/com/davils/k3/core/contract/multipart/**'
       - '**/k3-client/src/main/kotlin/com/davils/k3/client/objects/ObjectHead.kt'
       - '**/k3-client/src/main/kotlin/com/davils/k3/client/objects/PutOptions.kt'
+      - '**/k3-client/src/main/kotlin/com/davils/k3/client/uploads/UploadOptions.kt'
   LabeledExpression:
     active: true
     ignoredLabels:

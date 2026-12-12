@@ -71,3 +71,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   connections on `close`. K3 never reads a file: tokens of web identities and containers that live in files come from
   a `TokenSource` of the application.
 - **`ErrorCode.NotFound` in `k3-core`**, the code of an answer with status 404 and no body, as S3 sends it to `HEAD`.
+- **`k3-transfer`, parallel and resumable transfers.** `transfer(client, scope) { }` uploads bytes, streams and
+  files of katalog in one request or in parts sent in parallel, downloads objects by ranges or by the parts of their
+  composite checksum into a sink or a file, copies objects in parts and moves whole directories of katalog under a
+  prefix. Every job reports its progress as a `StateFlow` and can be cancelled. A download is pinned to the version and
+  entity tag of its first answer, verified part by part and as a whole, and holds back its last chunk until the
+  checksum matched; a file is written atomically. A multipart copy keeps the metadata and media type of its source.
+  Checkpoints in memory or in files of katalog let a failed upload resume, reusing only parts whose size and checksum
+  still match. A failed stream never completes an object, an upload that cannot resume is aborted, at most one part per
+  worker is held in memory, keys that would leave a target directory are refused, and the transfers drain through the
+  shutdown plan of knot.
+- **`UploadOptions.mediaType` in `k3-client`**, the `Content-Type` of an object written in parts.
+
+### Fixed
+
+- **The JVM module of `k3-client` exports all its packages**, among them the bucket settings, credentials, presigning
+  and multipart uploads, which applications on the module path could not reach before.

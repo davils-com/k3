@@ -102,4 +102,7 @@ rootProject.name = "k3"
 include(":k3-core")
 include(":k3-auth")
 include(":k3-client")
+include(":k3-transfer")
+include(":k3-fixture")
+include(":k3-benchmark")
 include(":k3-bom")

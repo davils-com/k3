@@ -32,6 +32,7 @@ import com.davils.k3.core.model.Metadata
 import com.davils.k3.core.model.ObjectKey
 import com.davils.k3.core.model.PartNumber
 import com.davils.k3.core.model.UploadId
+import com.davils.kapi.runtime.core.negotiation.MediaType
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.nulls.shouldNotBeNull
@@ -68,6 +69,22 @@ class UploadsTest : FunSpec({
                 mock.last.header("x-amz-meta-a") shouldBe "b"
                 uploads.start(key).failsWith<Failure.Service>()
                 mock.requests shouldHaveSize 2
+            }
+        }
+
+        test("name the media type of the object it starts") {
+            val mock = S3Mock()
+            mock.reply(
+                body = "<InitiateMultipartUploadResult><Bucket>photos</Bucket><Key>big.bin</Key>" +
+                    "<UploadId>u-1</UploadId></InitiateMultipartUploadResult>",
+            )
+            mockClient(mock).use { client ->
+                val options = UploadOptions(mediaType = MediaType.parse("image/png"))
+
+                val uploads = client.bucket(bucketName).uploads
+                uploads.start(key, options).success()
+
+                mock.last.contentType shouldBe "image/png"
             }
         }
     }

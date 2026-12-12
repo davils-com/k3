@@ -23,6 +23,7 @@ import com.davils.k3.core.contract.common.Tag
 import com.davils.k3.core.encryption.Encryption
 import com.davils.k3.core.model.Metadata
 import com.davils.k3.core.model.StorageClass
+import com.davils.kapi.runtime.core.negotiation.MediaType
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.collection.immutableList
 
@@ -39,6 +40,7 @@ import com.davils.kore.core.collection.immutableList
  * @property contentEncoding the `Content-Encoding` of the object, or `null`.
  * @property contentLanguage the `Content-Language` of the object, or `null`.
  * @property lock the object lock, or `null`.
+ * @property mediaType the `Content-Type` of the object, or `null` for `application/octet-stream`.
  * @since 1.0.0
  */
 @OptIn(DavilsInternal::class)
@@ -53,6 +55,7 @@ public class UploadOptions(
     public val contentEncoding: String? = null,
     public val contentLanguage: String? = null,
     public val lock: ObjectLock? = null,
+    public val mediaType: MediaType? = null,
 ) {
     /**
      * The tags.
@@ -64,7 +67,7 @@ public class UploadOptions(
     private val identity: List<Any?>
         get() = listOf(
             metadata, tags, storageClass, encryption, checksum, cacheControl, contentDisposition, contentEncoding,
-            contentLanguage, lock,
+            contentLanguage, lock, mediaType,
         )
 
     override fun equals(other: Any?): Boolean = other is UploadOptions && other.identity == identity
@@ -77,5 +80,6 @@ public class UploadOptions(
         "tags" to tags.size,
         "storageClass" to storageClass?.value,
         "checksum" to checksum,
+        "mediaType" to mediaType,
     )
 }

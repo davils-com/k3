@@ -19,24 +19,123 @@ Every module requires JDK 25 and Kotlin 2.4 or newer.
 
 ## Installation
 
-```kotlin
-repositories {
-    exclusiveContent {
-        forRepository { maven("https://repo.davils.com/releases") }
-        filter { includeGroupAndSubgroups("com.davils") }
-    }
-    mavenCentral()
-}
+K3 is published to the Davils repository, not to Maven Central. Declare it for the `com.davils` group only:
 
-dependencies {
-    implementation(platform("com.davils:k3-bom:1.0.0"))
-    implementation("com.davils:k3-core")
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        exclusiveContent {
+            forRepository { maven("https://repo.davils.com/releases") }
+            filter { includeGroupAndSubgroups("com.davils") }
+        }
+        mavenCentral()
+    }
 }
 ```
 
+```kotlin
+// build.gradle.kts
+dependencies {
+    implementation(platform("com.davils:k3-bom:1.0.0"))
+    implementation("com.davils:k3-client")
+    implementation("com.davils:k3-transfer")
+}
+```
+
+## A client
+
+A client is described once and validated as a whole. TLS needs a client `TlsContext` of krypt, which also holds the
+trust anchors; K3 never reads the trust store of the JDK or a file. Plain `http` is refused unless it is allowed, and
+then only for loopback addresses unless remote plain HTTP is allowed as well.
+
+```kotlin
+val client = client {
+    region = Region.EuCentral1
+    endpoint = Endpoint.parse("https://s3.eu-central-1.amazonaws.com")
+    credentials = cachedCredentials(environmentCredentials())
+    tls = clientContext
+    logger = kheckLogger
+    resilience {
+        attempts = 4
+        circuitBreaker = breakerConfig
+    }
+}
+```
+
+`environment()` takes the region, the endpoint and the credentials from `AWS_REGION`, `AWS_ENDPOINT_URL_S3` and the
+`AWS_ACCESS_KEY_ID` family through knot. Credentials of a role come from `assumeRole { }` through STS, of an EC2
+instance from `instanceCredentials { }` through IMDSv2, and of ECS and EKS Pod Identity from `containerCredentials { }`.
+Secrets stay krypt `SecretText` and appear in no log, event, span or `toString`.
+
+## Objects
+
+Every operation returns an `Outcome` instead of throwing; a failure is a `Failure`, classified as transient,
+permanent or uncertain, with the `ErrorCode` S3 answered.
+
+```kotlin
+val photos = client.bucket(BucketName.parse("photos"))
+
+photos.objects.put(key, Body.Bytes(content, MediaType.parse("image/png")), PutOptions(metadata = metadata))
+
+when (val found = photos.objects.get(key)) {
+    is Outcome.Success -> render(found.value.content)
+    is Outcome.Failure -> report(found.failure)
+}
+
+photos.objects.read(key) { head, chunks -> chunks.collect(sink::write) }
+```
+
+Every write carries a checksum, CRC32C by default, and a streamed body travels `aws-chunked` with a trailing checksum.
+A streamed read is verified against the full-object checksum before its last byte reaches the caller. Idempotent and
+read-only calls are retried through kontinuity; an unsafe call only when it provably never reached S3, and a streamed
+body never.
+
+The facets of a bucket hold tags, Object Lock, access control lists, the storage of objects with S3 Select and
+restoration, multipart `uploads` and the `presigner`; `settings` holds versioning, lifecycle, replication, encryption,
+policies, public access, CORS, websites, logging, notifications and the catalogs of analytics, inventory, metrics and
+Intelligent-Tiering. Directory buckets of S3 Express One Zone and S3 Object Lambda are reached through the same client.
+
+## Transfers
+
+```kotlin
+val transfers = transfer(client, scope) {
+    partSize = 16L * 1024 * 1024
+    concurrency = 8
+    checkpoints = fileCheckpoints(fileSystem, Path.parse("file:///var/lib/app/checkpoints"))
+}
+
+val job = transfers.upload(bucket, key, TransferSource.File(fileSystem, Path.parse("file:///data/backup.tar")))
+job.progress.collect { progress -> show(progress.transferredBytes, progress.totalBytes) }
+job.await()
+
+transfers.downloadDirectory(bucket, "backup/", TransferDirectory(fileSystem, Path.parse("file:///restore")))
+```
+
+Uploads, downloads and copies run in parts in parallel, with at most one part per worker in memory. A download is
+pinned to the version and entity tag of its first answer and verified part by part and as a whole; a file is written
+atomically through katalog. With checkpoints, a failed upload resumes and reuses only parts whose size and checksum
+still match. Keys that would write outside a target directory are refused. K3 reaches files only through katalog.
+
+## Shutdown and telemetry
+
+```kotlin
+shutdown(scope) {
+    transfers(transfers)
+    s3(client)
+}
+```
+
+The shutdown plan of knot lets running transfers and calls finish before the client closes. The client logs through
+kore-kheck without secrets, hands its kollect meter registry and tracer and its konfetti event bus to kapi and
+kontinuity, which record every call, attempt and protection, and reports its health as a kollect `HealthIndicator`.
+
 ## Security
 
-See [SECURITY.md](SECURITY.md) for the threat model and how to report a vulnerability.
+K3 treats everything the network answers as hostile: XML is read without document type declarations and within the
+limits of kxml, answers are read within a limit, redirects are never followed and the credential endpoints of STS, IMDS
+and containers are reached only through their own destinations. See [SECURITY.md](SECURITY.md) for the threat model and
+how to report a vulnerability.
 
 ## License
 

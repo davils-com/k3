@@ -29,5 +29,6 @@ dependencies {
         api(project(":k3-core"))
         api(project(":k3-auth"))
         api(project(":k3-client"))
+        api(project(":k3-transfer"))
     }
 }

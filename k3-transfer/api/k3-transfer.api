@@ -1,0 +1,169 @@
+public final class com/davils/k3/transfer/DirectoryTransfer {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()J
+	public final fun getFiles ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/transfer/Transfer {
+	public final fun copy-rIKmAC8 (Lcom/davils/k3/client/objects/CopySource;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/client/uploads/UploadOptions;)Lcom/davils/k3/transfer/TransferJob;
+	public static synthetic fun copy-rIKmAC8$default (Lcom/davils/k3/transfer/Transfer;Lcom/davils/k3/client/objects/CopySource;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/client/uploads/UploadOptions;ILjava/lang/Object;)Lcom/davils/k3/transfer/TransferJob;
+	public final fun download-vsMmbw0 (Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/transfer/TransferTarget;Ljava/lang/String;Lcom/davils/k3/core/encryption/Encryption$CustomerKey;)Lcom/davils/k3/transfer/TransferJob;
+	public static synthetic fun download-vsMmbw0$default (Lcom/davils/k3/transfer/Transfer;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/transfer/TransferTarget;Ljava/lang/String;Lcom/davils/k3/core/encryption/Encryption$CustomerKey;ILjava/lang/Object;)Lcom/davils/k3/transfer/TransferJob;
+	public final fun downloadDirectory-fHC5GYA (Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/transfer/TransferDirectory;)Lcom/davils/k3/transfer/TransferJob;
+	public final fun drain-VtjQ1oo (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getConfiguration ()Lcom/davils/k3/transfer/TransferConfiguration;
+	public fun toString ()Ljava/lang/String;
+	public final fun upload-068PXQQ (Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/transfer/TransferSource;Lcom/davils/k3/client/uploads/UploadOptions;)Lcom/davils/k3/transfer/TransferJob;
+	public static synthetic fun upload-068PXQQ$default (Lcom/davils/k3/transfer/Transfer;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/transfer/TransferSource;Lcom/davils/k3/client/uploads/UploadOptions;ILjava/lang/Object;)Lcom/davils/k3/transfer/TransferJob;
+	public final fun uploadDirectory-A1W_6VE (Lcom/davils/k3/transfer/TransferDirectory;Ljava/lang/String;Ljava/lang/String;)Lcom/davils/k3/transfer/TransferJob;
+	public static synthetic fun uploadDirectory-A1W_6VE$default (Lcom/davils/k3/transfer/Transfer;Lcom/davils/k3/transfer/TransferDirectory;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/davils/k3/transfer/TransferJob;
+}
+
+public final class com/davils/k3/transfer/TransferBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public static final field Companion Lcom/davils/k3/transfer/TransferBuilder$Companion;
+	public static final field DEFAULT_CONCURRENCY I
+	public static final field DEFAULT_MAX_DIRECTORY_FILES I
+	public static final field DEFAULT_PART_SIZE J
+	public static final field MAXIMUM_CONCURRENCY I
+	public static final field MAXIMUM_PART_SIZE J
+	public static final field MINIMUM_PART_SIZE J
+	protected fun assemble ()Lcom/davils/k3/transfer/TransferConfiguration;
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getCheckpoints ()Lcom/davils/k3/transfer/checkpoint/CheckpointStore;
+	public final fun getConcurrency ()I
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
+	public final fun getMaxDirectoryFiles ()I
+	public final fun getMultipartThreshold ()J
+	public final fun getPartSize ()J
+	protected fun getSubject ()Ljava/lang/String;
+	public final fun setCheckpoints (Lcom/davils/k3/transfer/checkpoint/CheckpointStore;)V
+	public final fun setConcurrency (I)V
+	public final fun setLogger (Lcom/davils/kore/kheck/Logger;)V
+	public final fun setMaxDirectoryFiles (I)V
+	public final fun setMultipartThreshold (J)V
+	public final fun setPartSize (J)V
+}
+
+public final class com/davils/k3/transfer/TransferBuilder$Companion {
+}
+
+public final class com/davils/k3/transfer/TransferConfiguration : com/davils/kore/core/validation/Validatable {
+	public final fun getCheckpoints ()Lcom/davils/k3/transfer/checkpoint/CheckpointStore;
+	public final fun getConcurrency ()I
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
+	public final fun getMaxDirectoryFiles ()I
+	public final fun getMultipartThreshold ()J
+	public final fun getPartSize ()J
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/k3/transfer/TransferDirectory {
+	public fun <init> (Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFileSystem ()Lcom/davils/katalog/core/FileSystem;
+	public final fun getPath ()Lcom/davils/katalog/core/path/Path;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface com/davils/k3/transfer/TransferJob {
+	public abstract fun await (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun cancel ()V
+	public abstract fun getProgress ()Lkotlinx/coroutines/flow/StateFlow;
+}
+
+public final class com/davils/k3/transfer/TransferProgress {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCompletedParts ()I
+	public final fun getTotalBytes ()Ljava/lang/Long;
+	public final fun getTotalParts ()Ljava/lang/Integer;
+	public final fun getTransferredBytes ()J
+	public fun hashCode ()I
+	public final fun isDone ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/transfer/TransferShutdownsKt {
+	public static final fun transfers-exY8QGI (Lcom/davils/knot/shutdown/ShutdownPlanBuilder;Lcom/davils/k3/transfer/Transfer;JLjava/lang/String;)V
+	public static synthetic fun transfers-exY8QGI$default (Lcom/davils/knot/shutdown/ShutdownPlanBuilder;Lcom/davils/k3/transfer/Transfer;JLjava/lang/String;ILjava/lang/Object;)V
+}
+
+public abstract interface com/davils/k3/transfer/TransferSource {
+}
+
+public final class com/davils/k3/transfer/TransferSource$Bytes : com/davils/k3/transfer/TransferSource {
+	public fun <init> (Lkotlinx/io/bytestring/ByteString;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()Lkotlinx/io/bytestring/ByteString;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/transfer/TransferSource$Chunks : com/davils/k3/transfer/TransferSource {
+	public fun <init> (Lkotlinx/coroutines/flow/Flow;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChunks ()Lkotlinx/coroutines/flow/Flow;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/transfer/TransferSource$File : com/davils/k3/transfer/TransferSource {
+	public fun <init> (Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFileSystem ()Lcom/davils/katalog/core/FileSystem;
+	public final fun getPath ()Lcom/davils/katalog/core/path/Path;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface com/davils/k3/transfer/TransferTarget {
+}
+
+public final class com/davils/k3/transfer/TransferTarget$File : com/davils/k3/transfer/TransferTarget {
+	public fun <init> (Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFileSystem ()Lcom/davils/katalog/core/FileSystem;
+	public final fun getPath ()Lcom/davils/katalog/core/path/Path;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/transfer/TransferTarget$Sink : com/davils/k3/transfer/TransferTarget {
+	public fun <init> (Lkotlin/jvm/functions/Function2;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConsume ()Lkotlin/jvm/functions/Function2;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/transfer/TransfersKt {
+	public static final fun transfer (Lcom/davils/k3/client/Client;Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;)Lcom/davils/k3/transfer/Transfer;
+	public static synthetic fun transfer$default (Lcom/davils/k3/client/Client;Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/k3/transfer/Transfer;
+}
+
+public final class com/davils/k3/transfer/checkpoint/Checkpoint {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBucket-e0xg8HQ ()Ljava/lang/String;
+	public final fun getKey-Uww1WoE ()Ljava/lang/String;
+	public final fun getPartSize ()J
+	public final fun getSize ()J
+	public final fun getUploadId-HVqi028 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface com/davils/k3/transfer/checkpoint/CheckpointStore {
+	public abstract fun load-4lY_CkY (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun remove-4lY_CkY (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun save (Lcom/davils/k3/transfer/checkpoint/Checkpoint;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/k3/transfer/checkpoint/CheckpointStoresKt {
+	public static final fun fileCheckpoints (Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;)Lcom/davils/k3/transfer/checkpoint/CheckpointStore;
+	public static final fun memoryCheckpoints ()Lcom/davils/k3/transfer/checkpoint/CheckpointStore;
+}
+

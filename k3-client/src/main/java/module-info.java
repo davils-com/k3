@@ -43,7 +43,10 @@ module com.davils.k3.client {
 
     exports com.davils.k3.client;
     exports com.davils.k3.client.bucket;
+    exports com.davils.k3.client.credentials;
+    exports com.davils.k3.client.lambda;
     exports com.davils.k3.client.objects;
     exports com.davils.k3.client.presign;
+    exports com.davils.k3.client.settings;
     exports com.davils.k3.client.uploads;
 }

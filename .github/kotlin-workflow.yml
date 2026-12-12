@@ -27,14 +27,17 @@ check:
       - ":k3-core:clean"
       - ":k3-auth:clean"
       - ":k3-client:clean"
+      - ":k3-transfer:clean"
     tasks:
       - ":k3-core:jar"
       - ":k3-auth:jar"
       - ":k3-client:jar"
+      - ":k3-transfer:jar"
     artifacts:
       - "k3-core/build/libs/*.jar"
       - "k3-auth/build/libs/*.jar"
       - "k3-client/build/libs/*.jar"
+      - "k3-transfer/build/libs/*.jar"
 
 policy:
   push-develop:
@@ -59,6 +62,7 @@ publish:
     - ":k3-core:publishAllPublicationsToDavilsRepository"
     - ":k3-auth:publishAllPublicationsToDavilsRepository"
     - ":k3-client:publishAllPublicationsToDavilsRepository"
+    - ":k3-transfer:publishAllPublicationsToDavilsRepository"
     - ":k3-bom:publishAllPublicationsToDavilsRepository"
 
 snapshot:
@@ -78,6 +82,9 @@ release:
       - path: com/davils/k3-client
         artifact: k3-client
         task: ":k3-client:publishMavenPublicationToDavilsRepository"
+      - path: com/davils/k3-transfer
+        artifact: k3-transfer
+        task: ":k3-transfer:publishMavenPublicationToDavilsRepository"
       - path: com/davils/k3-bom
         artifact: k3-bom
         task: ":k3-bom:publishMavenPublicationToDavilsRepository"
@@ -86,6 +93,7 @@ release:
       - "k3-core/build/libs/*.jar"
       - "k3-auth/build/libs/*.jar"
       - "k3-client/build/libs/*.jar"
+      - "k3-transfer/build/libs/*.jar"
   github-release:
     enabled: false
 

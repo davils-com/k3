@@ -1,0 +1,155 @@
+/*
+ * Copyright 2026 Davils
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.davils.k3.transfer
+
+import com.davils.k3.transfer.checkpoint.CheckpointStore
+import com.davils.kore.core.annotation.DavilsDsl
+import com.davils.kore.core.dsl.ValidatingBuilder
+import com.davils.kore.kheck.Logger
+
+/**
+ * Describes how a [Transfer] splits, parallelises and resumes its work.
+ *
+ * Every part is held in memory while it travels, so a transfer holds at most about [concurrency] times the larger of
+ * [partSize] and [multipartThreshold] at once.
+ *
+ * @since 1.0.0
+ */
+@DavilsDsl
+public class TransferBuilder internal constructor() : ValidatingBuilder<TransferConfiguration>() {
+    override val subject: String get() = "transfer"
+
+    /**
+     * The size of a part, from [MINIMUM_PART_SIZE] to [MAXIMUM_PART_SIZE]; a larger object is split into larger parts
+     * so that it needs no more than 10 000.
+     *
+     * @since 1.0.0
+     */
+    public var partSize: Long = DEFAULT_PART_SIZE
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * The size up to which an object travels in one request, from 1 byte to [MAXIMUM_PART_SIZE].
+     *
+     * @since 1.0.0
+     */
+    public var multipartThreshold: Long = DEFAULT_PART_SIZE
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * How many parts or files travel at once, from 1 to [MAXIMUM_CONCURRENCY].
+     *
+     * @since 1.0.0
+     */
+    public var concurrency: Int = DEFAULT_CONCURRENCY
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * How many files one directory transfer may hold, at least 1; a larger directory or prefix is refused before
+     * anything travels.
+     *
+     * @since 1.0.0
+     */
+    public var maxDirectoryFiles: Int = DEFAULT_MAX_DIRECTORY_FILES
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * Where the checkpoints of multipart uploads are kept so that an interrupted upload resumes, or `null` to abort
+     * every upload that fails.
+     *
+     * @since 1.0.0
+     */
+    public var checkpoints: CheckpointStore? = null
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * The logger of finished transfers; it never sees the content of an object.
+     *
+     * @since 1.0.0
+     */
+    public var logger: Logger = Logger.None
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    override fun assemble(): TransferConfiguration = TransferConfiguration(this)
+
+    /**
+     * The limits and defaults of a transfer.
+     *
+     * @since 1.0.0
+     */
+    public companion object {
+        /**
+         * The smallest part S3 accepts, 5 MiB.
+         *
+         * @since 1.0.0
+         */
+        public const val MINIMUM_PART_SIZE: Long = 5L * 1024 * 1024
+
+        /**
+         * The largest part a transfer holds in memory, 1 GiB.
+         *
+         * @since 1.0.0
+         */
+        public const val MAXIMUM_PART_SIZE: Long = 1024L * 1024 * 1024
+
+        /**
+         * The default size of a part, 8 MiB.
+         *
+         * @since 1.0.0
+         */
+        public const val DEFAULT_PART_SIZE: Long = 8L * 1024 * 1024
+
+        /**
+         * The default number of parts or files that travel at once.
+         *
+         * @since 1.0.0
+         */
+        public const val DEFAULT_CONCURRENCY: Int = 4
+
+        /**
+         * The most parts or files that travel at once.
+         *
+         * @since 1.0.0
+         */
+        public const val MAXIMUM_CONCURRENCY: Int = 64
+
+        /**
+         * The default number of files one directory transfer may hold.
+         *
+         * @since 1.0.0
+         */
+        public const val DEFAULT_MAX_DIRECTORY_FILES: Int = 100_000
+    }
+}

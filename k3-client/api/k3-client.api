@@ -906,8 +906,8 @@ public final class com/davils/k3/client/uploads/Upload {
 
 public final class com/davils/k3/client/uploads/UploadOptions {
 	public fun <init> ()V
-	public synthetic fun <init> (Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Lcom/davils/k3/core/encryption/Encryption;Lcom/davils/k3/core/checksum/ChecksumAlgorithm;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/client/objects/ObjectLock;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Lcom/davils/k3/core/encryption/Encryption;Lcom/davils/k3/core/checksum/ChecksumAlgorithm;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/client/objects/ObjectLock;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Lcom/davils/k3/core/encryption/Encryption;Lcom/davils/k3/core/checksum/ChecksumAlgorithm;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/client/objects/ObjectLock;Lcom/davils/kapi/runtime/core/negotiation/MediaType;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Lcom/davils/k3/core/encryption/Encryption;Lcom/davils/k3/core/checksum/ChecksumAlgorithm;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/client/objects/ObjectLock;Lcom/davils/kapi/runtime/core/negotiation/MediaType;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCacheControl ()Ljava/lang/String;
 	public final fun getChecksum ()Lcom/davils/k3/core/checksum/ChecksumAlgorithm;
@@ -916,6 +916,7 @@ public final class com/davils/k3/client/uploads/UploadOptions {
 	public final fun getContentLanguage ()Ljava/lang/String;
 	public final fun getEncryption ()Lcom/davils/k3/core/encryption/Encryption;
 	public final fun getLock ()Lcom/davils/k3/client/objects/ObjectLock;
+	public final fun getMediaType ()Lcom/davils/kapi/runtime/core/negotiation/MediaType;
 	public final fun getMetadata-ozlhFFU ()Ljava/util/Map;
 	public final fun getStorageClass-djd7r50 ()Ljava/lang/String;
 	public final fun getTags ()Ljava/util/List;

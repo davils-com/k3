@@ -1,0 +1,89 @@
+/*
+ * Copyright 2026 Davils
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.davils.k3.transfer
+
+import com.davils.k3.client.ViolationCodes
+import com.davils.k3.transfer.checkpoint.CheckpointStore
+import com.davils.kore.core.validation.Validatable
+import com.davils.kore.core.validation.ValidationScope
+import com.davils.kore.kheck.Logger
+
+/**
+ * How a [Transfer] works, as a [TransferBuilder] describes it.
+ *
+ * @since 1.0.0
+ */
+public class TransferConfiguration internal constructor(builder: TransferBuilder) : Validatable {
+    /**
+     * The size of a part.
+     *
+     * @since 1.0.0
+     */
+    public val partSize: Long = builder.partSize
+
+    /**
+     * The size up to which an object travels in one request.
+     *
+     * @since 1.0.0
+     */
+    public val multipartThreshold: Long = builder.multipartThreshold
+
+    /**
+     * How many parts or files travel at once.
+     *
+     * @since 1.0.0
+     */
+    public val concurrency: Int = builder.concurrency
+
+    /**
+     * How many files one directory transfer may hold.
+     *
+     * @since 1.0.0
+     */
+    public val maxDirectoryFiles: Int = builder.maxDirectoryFiles
+
+    /**
+     * Where the checkpoints of multipart uploads are kept, or `null`.
+     *
+     * @since 1.0.0
+     */
+    public val checkpoints: CheckpointStore? = builder.checkpoints
+
+    /**
+     * The logger of finished transfers.
+     *
+     * @since 1.0.0
+     */
+    public val logger: Logger = builder.logger
+
+    override fun ValidationScope.validate() {
+        if (partSize !in TransferBuilder.MINIMUM_PART_SIZE..TransferBuilder.MAXIMUM_PART_SIZE) {
+            fail(::partSize, "must be from 5 MiB to 1 GiB", ViolationCodes.INVALID_SIZE)
+        }
+        if (multipartThreshold !in 1..TransferBuilder.MAXIMUM_PART_SIZE) {
+            fail(::multipartThreshold, "must be from 1 byte to 1 GiB", ViolationCodes.INVALID_SIZE)
+        }
+        if (concurrency !in 1..TransferBuilder.MAXIMUM_CONCURRENCY) {
+            fail(::concurrency, "must be from 1 to 64", ViolationCodes.INVALID_SIZE)
+        }
+        if (maxDirectoryFiles < 1) fail(::maxDirectoryFiles, "must be at least 1", ViolationCodes.INVALID_SIZE)
+    }
+
+    override fun toString(): String =
+        "TransferConfiguration(partSize=$partSize, multipartThreshold=$multipartThreshold, " +
+            "concurrency=$concurrency, maxDirectoryFiles=$maxDirectoryFiles, checkpoints=${checkpoints != null})"
+}

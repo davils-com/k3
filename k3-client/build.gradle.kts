@@ -55,3 +55,7 @@ configurations.matching { configuration -> configuration.name in testConfigurati
     dependencies.add(project.dependencies.create(libs.ktor.client.mock.get()))
     dependencies.add(project.dependencies.create(libs.krypt.authority.get()))
 }
+
+configurations.matching { configuration -> configuration.name == "integrationTestImplementation" }.configureEach {
+    dependencies.add(project.dependencies.project(mapOf("path" to ":k3-fixture")))
+}

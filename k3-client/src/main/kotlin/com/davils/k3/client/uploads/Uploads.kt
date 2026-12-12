@@ -21,6 +21,7 @@ import com.davils.k3.auth.request.QueryParameter
 import com.davils.k3.client.internal.engine.Headers
 import com.davils.k3.client.internal.engine.ListingKeys
 import com.davils.k3.client.internal.engine.Pages
+import com.davils.k3.client.internal.execution.Content
 import com.davils.k3.client.internal.execution.Executor
 import com.davils.k3.client.internal.execution.Request
 import com.davils.k3.client.internal.execution.Safety
@@ -37,6 +38,7 @@ import com.davils.kore.core.outcome.Outcome
 import com.davils.kore.core.outcome.flatMap
 import com.davils.kore.core.outcome.map
 import kotlinx.coroutines.flow.Flow
+import kotlinx.io.bytestring.ByteString
 
 /**
  * The multipart uploads of one bucket: start, resume and list them.
@@ -76,6 +78,7 @@ public class Uploads internal constructor(public val bucket: BucketName, private
             key = key,
             query = listOf(QueryParameter(UPLOADS_QUERY)),
             headers = Headers.stored(stored) + (CHECKSUM_ALGORITHM to options.checksum.wireName),
+            content = Content.Bytes(ByteString(), options.mediaType?.toString()),
         )
         val customerKey = options.encryption as? Encryption.CustomerKey
         return executor.decoded(request, InitiatedUpload.serializer()).map { initiated ->
