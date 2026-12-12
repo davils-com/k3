@@ -36,6 +36,11 @@ dependencies {
     implementation(libs.konnect.internet.protocol)
     implementation(libs.krypt.primitive)
     implementation(libs.kotlinx.serialization.json)
+    constraints {
+        api(libs.kontinuity.core)
+        api(libs.kollect.core)
+        api(libs.konfetti.core)
+    }
 }
 
 val testConfigurations: Set<String> = setOf("unitTestImplementation", "integrationTestImplementation")
