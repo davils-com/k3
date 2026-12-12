@@ -15,7 +15,12 @@
  */
 package com.davils.k3.client
 
-import com.davils.k3.client.bucket.Bucket
+import com.davils.k3.client.fixture.contentOf
+import com.davils.k3.client.fixture.keys
+import com.davils.k3.client.fixture.service
+import com.davils.k3.client.fixture.value
+import com.davils.k3.client.fixture.values
+import com.davils.k3.client.fixture.withBucket
 import com.davils.k3.client.objects.Body
 import com.davils.k3.client.objects.CopyOptions
 import com.davils.k3.client.objects.CopySource
@@ -31,7 +36,6 @@ import com.davils.k3.core.contract.common.Tag
 import com.davils.k3.core.contract.delete.ObjectIdentifier
 import com.davils.k3.core.contract.versioning.VersioningConfiguration
 import com.davils.k3.core.failure.ErrorCode
-import com.davils.k3.core.failure.Failure
 import com.davils.k3.core.model.BucketName
 import com.davils.k3.core.model.Metadata
 import com.davils.k3.core.model.ObjectKey
@@ -41,16 +45,13 @@ import com.davils.k3.fixture.client.TestClients
 import com.davils.k3.fixture.server.Docker
 import com.davils.k3.fixture.server.Servers
 import com.davils.kapi.runtime.core.negotiation.MediaType
-import com.davils.kore.core.outcome.Outcome
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
-import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.fold
-import kotlinx.coroutines.flow.toList
 import kotlinx.io.bytestring.ByteString
 import kotlinx.io.bytestring.encodeToByteString
 import java.net.URI
@@ -80,33 +81,6 @@ private fun piecesOf(bytes: ByteString): Flow<ByteString> = flow {
         val end = minOf(a = offset + PIECE, b = bytes.size)
         emit(bytes.substring(startIndex = offset, endIndex = end))
         offset = end
-    }
-}
-
-private fun <T> Outcome<T, Failure>.value(): T = shouldBeInstanceOf<Outcome.Success<T>>().value
-
-private fun Outcome<*, Failure>.service(): Failure.Service {
-    val failure = shouldBeInstanceOf<Outcome.Failure<Failure>>()
-    return failure.failure.shouldBeInstanceOf<Failure.Service>()
-}
-
-private suspend fun <T> Flow<Outcome<T, Failure>>.values(): List<T> = toList().map { outcome -> outcome.value() }
-
-private suspend fun Bucket.contentOf(key: ObjectKey): ByteString {
-    val stored = objects.get(key).value()
-    return stored.content
-}
-
-private suspend fun Bucket.keys(): List<String> {
-    val entries = objects.list().values()
-    return entries.filterIsInstance<ListEntry.Object>().map { entry -> entry.summary.key.value }
-}
-
-private suspend fun withBucket(test: suspend (Client, Bucket) -> Unit) {
-    TestClients.plain(Servers.plain).use { client ->
-        val name = TestClients.bucket()
-        client.buckets.create(name).value()
-        test(client, client.bucket(name))
     }
 }
 
