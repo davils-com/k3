@@ -1,0 +1,503 @@
+public final class com/davils/k3/client/Client : com/davils/kollect/core/health/HealthIndicator, java/lang/AutoCloseable {
+	public final fun bucket-5A7msIU (Ljava/lang/String;)Lcom/davils/k3/client/bucket/Bucket;
+	public fun check (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun close ()V
+	public final fun drain-VtjQ1oo (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getBuckets ()Lcom/davils/k3/client/bucket/Buckets;
+	public final fun getConfiguration ()Lcom/davils/k3/client/ClientConfiguration;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/ClientBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public static final field Companion Lcom/davils/k3/client/ClientBuilder$Companion;
+	public static final field DEFAULT_NAME Ljava/lang/String;
+	public static final field DEFAULT_RESPONSE_BYTES J
+	protected fun assemble ()Lcom/davils/k3/client/ClientConfiguration;
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getAddressing ()Lcom/davils/k3/core/endpoint/Addressing;
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getConnectTimeout-UwyO8pc ()J
+	public final fun getCredentials ()Lcom/davils/k3/auth/credentials/CredentialsProvider;
+	public final fun getEndpoint ()Lcom/davils/k3/core/endpoint/Endpoint;
+	public final fun getEvents ()Lcom/davils/konfetti/core/EventBus;
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
+	public final fun getMaxResponseBytes ()J
+	public final fun getMeters ()Lcom/davils/kollect/core/MeterRegistry;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRegion-1fkXCDk ()Ljava/lang/String;
+	public final fun getRequestTimeout-UwyO8pc ()J
+	public final fun getSocketTimeout-UwyO8pc ()J
+	protected fun getSubject ()Ljava/lang/String;
+	public final fun getTls ()Lcom/davils/krypt/tls/TlsContext;
+	public final fun getTracer ()Lcom/davils/kollect/core/trace/Tracer;
+	public final fun isPlainHttpAllowed ()Z
+	public final fun isRemotePlainHttpAllowed ()Z
+	public final fun resilience (Lkotlin/jvm/functions/Function1;)V
+	public final fun setAddressing (Lcom/davils/k3/core/endpoint/Addressing;)V
+	public final fun setClock (Lkotlin/time/Clock;)V
+	public final fun setConnectTimeout-LRDsOJo (J)V
+	public final fun setCredentials (Lcom/davils/k3/auth/credentials/CredentialsProvider;)V
+	public final fun setEndpoint (Lcom/davils/k3/core/endpoint/Endpoint;)V
+	public final fun setEvents (Lcom/davils/konfetti/core/EventBus;)V
+	public final fun setLogger (Lcom/davils/kore/kheck/Logger;)V
+	public final fun setMaxResponseBytes (J)V
+	public final fun setMeters (Lcom/davils/kollect/core/MeterRegistry;)V
+	public final fun setName (Ljava/lang/String;)V
+	public final fun setPlainHttpAllowed (Z)V
+	public final fun setRegion-YU8lprk (Ljava/lang/String;)V
+	public final fun setRemotePlainHttpAllowed (Z)V
+	public final fun setRequestTimeout-LRDsOJo (J)V
+	public final fun setSocketTimeout-LRDsOJo (J)V
+	public final fun setTls (Lcom/davils/krypt/tls/TlsContext;)V
+	public final fun setTracer (Lcom/davils/kollect/core/trace/Tracer;)V
+}
+
+public final class com/davils/k3/client/ClientBuilder$Companion {
+}
+
+public final class com/davils/k3/client/ClientConfiguration : com/davils/kore/core/validation/Validatable {
+	public final fun getAddressing ()Lcom/davils/k3/core/endpoint/Addressing;
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getConnectTimeout-UwyO8pc ()J
+	public final fun getCredentials ()Lcom/davils/k3/auth/credentials/CredentialsProvider;
+	public final fun getEndpoint ()Lcom/davils/k3/core/endpoint/Endpoint;
+	public final fun getEvents ()Lcom/davils/konfetti/core/EventBus;
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
+	public final fun getMaxResponseBytes ()J
+	public final fun getMeters ()Lcom/davils/kollect/core/MeterRegistry;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRegion-1fkXCDk ()Ljava/lang/String;
+	public final fun getRequestTimeout-UwyO8pc ()J
+	public final fun getResilience ()Lcom/davils/k3/client/ResilienceConfiguration;
+	public final fun getSocketTimeout-UwyO8pc ()J
+	public final fun getTls ()Lcom/davils/krypt/tls/TlsContext;
+	public final fun getTracer ()Lcom/davils/kollect/core/trace/Tracer;
+	public final fun isLoopback ()Z
+	public final fun isPlainHttpAllowed ()Z
+	public final fun isRemotePlainHttpAllowed ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/k3/client/ClientEnvironmentKt {
+	public static final fun environment (Lcom/davils/k3/client/ClientBuilder;Lcom/davils/knot/environment/Environment;)V
+	public static synthetic fun environment$default (Lcom/davils/k3/client/ClientBuilder;Lcom/davils/knot/environment/Environment;ILjava/lang/Object;)V
+}
+
+public final class com/davils/k3/client/ClientShutdownsKt {
+	public static final fun s3-exY8QGI (Lcom/davils/knot/shutdown/ShutdownPlanBuilder;Lcom/davils/k3/client/Client;JLjava/lang/String;)V
+	public static synthetic fun s3-exY8QGI$default (Lcom/davils/knot/shutdown/ShutdownPlanBuilder;Lcom/davils/k3/client/Client;JLjava/lang/String;ILjava/lang/Object;)V
+}
+
+public final class com/davils/k3/client/ClientsKt {
+	public static final fun client (Lkotlin/jvm/functions/Function1;)Lcom/davils/k3/client/Client;
+}
+
+public final class com/davils/k3/client/ResilienceBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public static final field Companion Lcom/davils/k3/client/ResilienceBuilder$Companion;
+	public static final field DEFAULT_ATTEMPTS I
+	protected fun assemble ()Lcom/davils/k3/client/ResilienceConfiguration;
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getAttempts ()I
+	public final fun getBackoff ()Lcom/davils/kontinuity/core/backoff/Backoff;
+	public final fun getBulkhead ()Lcom/davils/kontinuity/bulkhead/BulkheadConfig;
+	public final fun getCircuitBreaker ()Lcom/davils/kontinuity/circuitbreaker/CircuitBreakerConfig;
+	public final fun getRateLimiter ()Lcom/davils/kontinuity/ratelimiter/RateLimiterConfig;
+	protected fun getSubject ()Ljava/lang/String;
+	public final fun isUncertainRetried ()Z
+	public final fun setAttempts (I)V
+	public final fun setBackoff (Lcom/davils/kontinuity/core/backoff/Backoff;)V
+	public final fun setBulkhead (Lcom/davils/kontinuity/bulkhead/BulkheadConfig;)V
+	public final fun setCircuitBreaker (Lcom/davils/kontinuity/circuitbreaker/CircuitBreakerConfig;)V
+	public final fun setRateLimiter (Lcom/davils/kontinuity/ratelimiter/RateLimiterConfig;)V
+	public final fun setUncertainRetried (Z)V
+}
+
+public final class com/davils/k3/client/ResilienceBuilder$Companion {
+	public final fun getDEFAULT_BACKOFF ()Lcom/davils/kontinuity/core/backoff/Backoff;
+}
+
+public final class com/davils/k3/client/ResilienceConfiguration : com/davils/kore/core/validation/Validatable {
+	public final fun getAttempts ()I
+	public final fun getBackoff ()Lcom/davils/kontinuity/core/backoff/Backoff;
+	public final fun getBulkhead ()Lcom/davils/kontinuity/bulkhead/BulkheadConfig;
+	public final fun getCircuitBreaker ()Lcom/davils/kontinuity/circuitbreaker/CircuitBreakerConfig;
+	public final fun getRateLimiter ()Lcom/davils/kontinuity/ratelimiter/RateLimiterConfig;
+	public final fun isUncertainRetried ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/k3/client/ViolationCodes {
+	public static final field INSTANCE Lcom/davils/k3/client/ViolationCodes;
+	public final fun getCREDENTIALS_REQUIRED-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_DURATION-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_NAME-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_SIZE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getPLAIN_HTTP-J_S2PC0 ()Ljava/lang/String;
+	public final fun getSYSTEM_TRUST-J_S2PC0 ()Ljava/lang/String;
+	public final fun getTLS_MISMATCH-J_S2PC0 ()Ljava/lang/String;
+	public final fun getTLS_REQUIRED-J_S2PC0 ()Ljava/lang/String;
+	public final fun getTLS_UNVERIFIED-J_S2PC0 ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/bucket/Bucket {
+	public final fun getName-e0xg8HQ ()Ljava/lang/String;
+	public final fun getObjects ()Lcom/davils/k3/client/objects/Objects;
+	public final fun getPresigner ()Lcom/davils/k3/client/presign/Presigner;
+	public final fun getUploads ()Lcom/davils/k3/client/uploads/Uploads;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/bucket/BucketCreation {
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;ZLjava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOwnership-0YPeF_c ()Ljava/lang/String;
+	public final fun getRegion--6h7EsI ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isObjectLockEnabled ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/bucket/Buckets {
+	public final fun create-fHC5GYA (Ljava/lang/String;Lcom/davils/k3/client/bucket/BucketCreation;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun create-fHC5GYA$default (Lcom/davils/k3/client/bucket/Buckets;Ljava/lang/String;Lcom/davils/k3/client/bucket/BucketCreation;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun delete-UcW90ak (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun exists-UcW90ak (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun list (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun list$default (Lcom/davils/k3/client/bucket/Buckets;Ljava/lang/String;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun region-UcW90ak (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface com/davils/k3/client/objects/Body {
+	public abstract fun getLength ()J
+	public abstract fun getMediaType ()Lcom/davils/kapi/runtime/core/negotiation/MediaType;
+}
+
+public final class com/davils/k3/client/objects/Body$Bytes : com/davils/k3/client/objects/Body {
+	public fun <init> (Lkotlinx/io/bytestring/ByteString;Lcom/davils/kapi/runtime/core/negotiation/MediaType;)V
+	public synthetic fun <init> (Lkotlinx/io/bytestring/ByteString;Lcom/davils/kapi/runtime/core/negotiation/MediaType;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()Lkotlinx/io/bytestring/ByteString;
+	public fun getLength ()J
+	public fun getMediaType ()Lcom/davils/kapi/runtime/core/negotiation/MediaType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/Body$Stream : com/davils/k3/client/objects/Body {
+	public fun <init> (JLcom/davils/kapi/runtime/core/negotiation/MediaType;Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (JLcom/davils/kapi/runtime/core/negotiation/MediaType;Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChunks ()Lkotlin/jvm/functions/Function0;
+	public fun getLength ()J
+	public fun getMediaType ()Lcom/davils/kapi/runtime/core/negotiation/MediaType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/Conditions {
+	public static final field Companion Lcom/davils/k3/client/objects/Conditions$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIfMatch-YoOgW_E ()Ljava/lang/String;
+	public final fun getIfModifiedSince ()Lkotlin/time/Instant;
+	public final fun getIfNoneMatch-YoOgW_E ()Ljava/lang/String;
+	public final fun getIfUnmodifiedSince ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/Conditions$Companion {
+	public final fun getNone ()Lcom/davils/k3/client/objects/Conditions;
+}
+
+public final class com/davils/k3/client/objects/CopyOptions {
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Lcom/davils/k3/core/encryption/Encryption;Lcom/davils/k3/core/checksum/ChecksumAlgorithm;Lcom/davils/k3/client/objects/ObjectLock;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Lcom/davils/k3/core/encryption/Encryption;Lcom/davils/k3/core/checksum/ChecksumAlgorithm;Lcom/davils/k3/client/objects/ObjectLock;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksum ()Lcom/davils/k3/core/checksum/ChecksumAlgorithm;
+	public final fun getEncryption ()Lcom/davils/k3/core/encryption/Encryption;
+	public final fun getLock ()Lcom/davils/k3/client/objects/ObjectLock;
+	public final fun getMetadata-Xv-UDQ8 ()Ljava/util/Map;
+	public final fun getStorageClass-djd7r50 ()Ljava/lang/String;
+	public final fun getTags ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/CopySource {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/client/objects/Conditions;Lcom/davils/k3/core/encryption/Encryption$CustomerKey;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/client/objects/Conditions;Lcom/davils/k3/core/encryption/Encryption$CustomerKey;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBucket-e0xg8HQ ()Ljava/lang/String;
+	public final fun getConditions ()Lcom/davils/k3/client/objects/Conditions;
+	public final fun getCustomerKey ()Lcom/davils/k3/core/encryption/Encryption$CustomerKey;
+	public final fun getKey-Uww1WoE ()Ljava/lang/String;
+	public final fun getVersionId-zGz_WcQ ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/DeleteOptions {
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIfMatch-YoOgW_E ()Ljava/lang/String;
+	public final fun getVersionId-zGz_WcQ ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isGovernanceBypassed ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/Deletion {
+	public synthetic fun <init> (Ljava/lang/String;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getVersionId-zGz_WcQ ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isDeleteMarker ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/GetOptions {
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/ranges/LongRange;Lcom/davils/k3/core/model/PartNumber;Lcom/davils/k3/client/objects/Conditions;Lcom/davils/k3/core/encryption/Encryption$CustomerKey;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/ranges/LongRange;Lcom/davils/k3/core/model/PartNumber;Lcom/davils/k3/client/objects/Conditions;Lcom/davils/k3/core/encryption/Encryption$CustomerKey;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConditions ()Lcom/davils/k3/client/objects/Conditions;
+	public final fun getCustomerKey ()Lcom/davils/k3/core/encryption/Encryption$CustomerKey;
+	public final fun getPartNumber-tAdxmAg ()Lcom/davils/k3/core/model/PartNumber;
+	public final fun getRange ()Lkotlin/ranges/LongRange;
+	public final fun getVersionId-zGz_WcQ ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isChecksumVerified ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface com/davils/k3/client/objects/ListEntry {
+}
+
+public final class com/davils/k3/client/objects/ListEntry$Object : com/davils/k3/client/objects/ListEntry {
+	public fun <init> (Lcom/davils/k3/core/contract/listing/ObjectSummary;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSummary ()Lcom/davils/k3/core/contract/listing/ObjectSummary;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/ListEntry$Prefix : com/davils/k3/client/objects/ListEntry {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPrefix ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/ListOptions {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDelimiter ()Ljava/lang/String;
+	public final fun getPageSize ()I
+	public final fun getPrefix ()Ljava/lang/String;
+	public final fun getStartAfter ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/ObjectHead {
+	public synthetic fun <init> (Ljava/lang/String;JLjava/lang/String;Lkotlin/time/Instant;Lcom/davils/kapi/runtime/core/negotiation/MediaType;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;Lcom/davils/k3/client/objects/ObjectLock;Ljava/lang/Integer;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksums ()Ljava/util/List;
+	public final fun getETag-YoOgW_E ()Ljava/lang/String;
+	public final fun getKey-Uww1WoE ()Ljava/lang/String;
+	public final fun getLastModified ()Lkotlin/time/Instant;
+	public final fun getLock ()Lcom/davils/k3/client/objects/ObjectLock;
+	public final fun getMediaType ()Lcom/davils/kapi/runtime/core/negotiation/MediaType;
+	public final fun getMetadata-ozlhFFU ()Ljava/util/Map;
+	public final fun getParts ()Ljava/lang/Integer;
+	public final fun getSize ()J
+	public final fun getStorageClass-djd7r50 ()Ljava/lang/String;
+	public final fun getTagCount ()Ljava/lang/Integer;
+	public final fun getVersionId-zGz_WcQ ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/ObjectLock {
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLegalHold-vFX5uk4 ()Ljava/lang/String;
+	public final fun getMode-Hl4O9GU ()Ljava/lang/String;
+	public final fun getRetainUntil ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/Objects {
+	public final fun copy-oSdoV14 (Ljava/lang/String;Lcom/davils/k3/client/objects/CopySource;Lcom/davils/k3/client/objects/CopyOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun copy-oSdoV14$default (Lcom/davils/k3/client/objects/Objects;Ljava/lang/String;Lcom/davils/k3/client/objects/CopySource;Lcom/davils/k3/client/objects/CopyOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun delete-ajydc58 (Ljava/lang/String;Lcom/davils/k3/client/objects/DeleteOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun delete-ajydc58$default (Lcom/davils/k3/client/objects/Objects;Ljava/lang/String;Lcom/davils/k3/client/objects/DeleteOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun deleteAll (Ljava/util/List;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun deleteAll$default (Lcom/davils/k3/client/objects/Objects;Ljava/util/List;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun get-ajydc58 (Ljava/lang/String;Lcom/davils/k3/client/objects/GetOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun get-ajydc58$default (Lcom/davils/k3/client/objects/Objects;Ljava/lang/String;Lcom/davils/k3/client/objects/GetOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getBucket-e0xg8HQ ()Ljava/lang/String;
+	public final fun head-ajydc58 (Ljava/lang/String;Lcom/davils/k3/client/objects/GetOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun head-ajydc58$default (Lcom/davils/k3/client/objects/Objects;Ljava/lang/String;Lcom/davils/k3/client/objects/GetOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun list (Lcom/davils/k3/client/objects/ListOptions;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun list$default (Lcom/davils/k3/client/objects/Objects;Lcom/davils/k3/client/objects/ListOptions;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun put-oSdoV14 (Ljava/lang/String;Lcom/davils/k3/client/objects/Body;Lcom/davils/k3/client/objects/PutOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun put-oSdoV14$default (Lcom/davils/k3/client/objects/Objects;Ljava/lang/String;Lcom/davils/k3/client/objects/Body;Lcom/davils/k3/client/objects/PutOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun read-oSdoV14 (Ljava/lang/String;Lcom/davils/k3/client/objects/GetOptions;Lkotlin/jvm/functions/Function3;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun read-oSdoV14$default (Lcom/davils/k3/client/objects/Objects;Ljava/lang/String;Lcom/davils/k3/client/objects/GetOptions;Lkotlin/jvm/functions/Function3;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+	public final fun versions (Lcom/davils/k3/client/objects/ListOptions;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun versions$default (Lcom/davils/k3/client/objects/Objects;Lcom/davils/k3/client/objects/ListOptions;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class com/davils/k3/client/objects/PutOptions {
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Lcom/davils/k3/core/encryption/Encryption;Lcom/davils/k3/core/checksum/ChecksumAlgorithm;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/client/objects/ObjectLock;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Lcom/davils/k3/core/encryption/Encryption;Lcom/davils/k3/core/checksum/ChecksumAlgorithm;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/client/objects/ObjectLock;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCacheControl ()Ljava/lang/String;
+	public final fun getChecksum ()Lcom/davils/k3/core/checksum/ChecksumAlgorithm;
+	public final fun getContentDisposition ()Ljava/lang/String;
+	public final fun getContentEncoding ()Ljava/lang/String;
+	public final fun getContentLanguage ()Ljava/lang/String;
+	public final fun getEncryption ()Lcom/davils/k3/core/encryption/Encryption;
+	public final fun getIfMatch-YoOgW_E ()Ljava/lang/String;
+	public final fun getLock ()Lcom/davils/k3/client/objects/ObjectLock;
+	public final fun getMetadata-ozlhFFU ()Ljava/util/Map;
+	public final fun getStorageClass-djd7r50 ()Ljava/lang/String;
+	public final fun getTags ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isCreateOnly ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/PutResult {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/core/checksum/Checksum;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksum ()Lcom/davils/k3/core/checksum/Checksum;
+	public final fun getETag-YoOgW_E ()Ljava/lang/String;
+	public final fun getVersionId-zGz_WcQ ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/StoredObject {
+	public fun <init> (Lcom/davils/k3/client/objects/ObjectHead;Lkotlinx/io/bytestring/ByteString;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContent ()Lkotlinx/io/bytestring/ByteString;
+	public final fun getHead ()Lcom/davils/k3/client/objects/ObjectHead;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface com/davils/k3/client/objects/VersionEntry {
+}
+
+public final class com/davils/k3/client/objects/VersionEntry$DeleteMarker : com/davils/k3/client/objects/VersionEntry {
+	public fun <init> (Lcom/davils/k3/core/contract/listing/DeleteMarkerEntry;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMarker ()Lcom/davils/k3/core/contract/listing/DeleteMarkerEntry;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/VersionEntry$Prefix : com/davils/k3/client/objects/VersionEntry {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPrefix ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/objects/VersionEntry$Version : com/davils/k3/client/objects/VersionEntry {
+	public fun <init> (Lcom/davils/k3/core/contract/listing/ObjectVersion;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getVersion ()Lcom/davils/k3/core/contract/listing/ObjectVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/presign/Presigner {
+	public final fun delete-evtct7U (Ljava/lang/String;JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun delete-evtct7U$default (Lcom/davils/k3/client/presign/Presigner;Ljava/lang/String;JLjava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun get-evtct7U (Ljava/lang/String;JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun get-evtct7U$default (Lcom/davils/k3/client/presign/Presigner;Ljava/lang/String;JLjava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getBucket-e0xg8HQ ()Ljava/lang/String;
+	public final fun head-VakdumI (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun put-VakdumI (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+	public final fun uploadPart-g5X1Qyg (Ljava/lang/String;Ljava/lang/String;IJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/k3/client/uploads/Upload {
+	public final fun abort (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun complete (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun copyPart-lo1alTE (ILcom/davils/k3/client/objects/CopySource;Lkotlin/ranges/LongRange;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun copyPart-lo1alTE$default (Lcom/davils/k3/client/uploads/Upload;ILcom/davils/k3/client/objects/CopySource;Lkotlin/ranges/LongRange;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getBucket-e0xg8HQ ()Ljava/lang/String;
+	public final fun getChecksum ()Lcom/davils/k3/core/checksum/ChecksumAlgorithm;
+	public final fun getKey-Uww1WoE ()Ljava/lang/String;
+	public final fun getUploadId-HVqi028 ()Ljava/lang/String;
+	public final fun parts ()Lkotlinx/coroutines/flow/Flow;
+	public fun toString ()Ljava/lang/String;
+	public final fun uploadPart-qUPBnK4 (ILcom/davils/k3/client/objects/Body;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/k3/client/uploads/UploadOptions {
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Lcom/davils/k3/core/encryption/Encryption;Lcom/davils/k3/core/checksum/ChecksumAlgorithm;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/client/objects/ObjectLock;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Lcom/davils/k3/core/encryption/Encryption;Lcom/davils/k3/core/checksum/ChecksumAlgorithm;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/client/objects/ObjectLock;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCacheControl ()Ljava/lang/String;
+	public final fun getChecksum ()Lcom/davils/k3/core/checksum/ChecksumAlgorithm;
+	public final fun getContentDisposition ()Ljava/lang/String;
+	public final fun getContentEncoding ()Ljava/lang/String;
+	public final fun getContentLanguage ()Ljava/lang/String;
+	public final fun getEncryption ()Lcom/davils/k3/core/encryption/Encryption;
+	public final fun getLock ()Lcom/davils/k3/client/objects/ObjectLock;
+	public final fun getMetadata-ozlhFFU ()Ljava/util/Map;
+	public final fun getStorageClass-djd7r50 ()Ljava/lang/String;
+	public final fun getTags ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/uploads/UploadedPart {
+	public synthetic fun <init> (ILjava/lang/String;Lcom/davils/k3/core/checksum/Checksum;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (ILjava/lang/String;Lcom/davils/k3/core/checksum/Checksum;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksum ()Lcom/davils/k3/core/checksum/Checksum;
+	public final fun getETag-liyBiyo ()Ljava/lang/String;
+	public final fun getNumber-GugD4aU ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/k3/client/uploads/Uploads {
+	public final fun getBucket-e0xg8HQ ()Ljava/lang/String;
+	public final fun list (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun list$default (Lcom/davils/k3/client/uploads/Uploads;Ljava/lang/String;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun resume-YPEt24c (Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/core/checksum/ChecksumAlgorithm;Lcom/davils/k3/core/encryption/Encryption$CustomerKey;)Lcom/davils/k3/client/uploads/Upload;
+	public static synthetic fun resume-YPEt24c$default (Lcom/davils/k3/client/uploads/Uploads;Ljava/lang/String;Ljava/lang/String;Lcom/davils/k3/core/checksum/ChecksumAlgorithm;Lcom/davils/k3/core/encryption/Encryption$CustomerKey;ILjava/lang/Object;)Lcom/davils/k3/client/uploads/Upload;
+	public final fun start-ajydc58 (Ljava/lang/String;Lcom/davils/k3/client/uploads/UploadOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun start-ajydc58$default (Lcom/davils/k3/client/uploads/Uploads;Ljava/lang/String;Lcom/davils/k3/client/uploads/UploadOptions;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+

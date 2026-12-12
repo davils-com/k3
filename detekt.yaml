@@ -149,6 +149,9 @@ style:
       - '**/execution/TransactionResult.kt'
       - '**/reply/DecodeResult.kt'
       - '**/reply/Reply.kt'
+      - '**/fixture/Reply.kt'
+      - '**/objects/ListEntry.kt'
+      - '**/objects/VersionEntry.kt'
       - '**/reply/ReplyEntry.kt'
       - '**/telemetry/ClientEvent.kt'
       - '**/timeseries/model/SeriesGroup.kt'
@@ -337,6 +340,8 @@ complexity:
     excludes:
       - '**/k3-core/src/main/kotlin/com/davils/k3/core/contract/listing/**'
       - '**/k3-core/src/main/kotlin/com/davils/k3/core/contract/multipart/**'
+      - '**/k3-client/src/main/kotlin/com/davils/k3/client/objects/ObjectHead.kt'
+      - '**/k3-client/src/main/kotlin/com/davils/k3/client/objects/PutOptions.kt'
   LabeledExpression:
     active: true
     ignoredLabels:

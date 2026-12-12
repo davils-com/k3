@@ -32,4 +32,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Multi-Region Access Points. HMAC, SHA-256 and ECDSA come from krypt; every signature is checked against the examples
   of AWS and the test vector of the AWS common runtime, and secrets shorter than 16 bytes, as RustFS and MinIO use them
   by default, sign as RFC 2104 defines.
+- **`k3-client`, the client of K3.** `client { }` validates its whole configuration at once and connects through
+  kapi and the HTTP client of the JDK, with TLS through a krypt `TlsContext`, redirects never followed, plain http only
+  on request and for loopback addresses unless private networks are allowed too, and answers read within a limit.
+  Every attempt is signed anew with Signature Version 4; errors of S3 become `Failure`s, an error inside an answer
+  with status 200 as well; a region redirect re-signs once for the region S3 named and the clock is corrected by the
+  skew S3 reports. Buckets, objects with put, get, streamed reads verified against their full-object checksum before
+  the last byte, head, delete, batch delete, copy, listings and versions, multipart uploads and presigned requests;
+  every upload carries a checksum, CRC32C by default, and streamed bodies are sent `aws-chunked` with a trailing
+  checksum. Every call runs through kontinuity: idempotent and read-only calls are retried, unsafe ones only when they
+  provably never reached S3, a streamed body never; a circuit breaker, a bulkhead and a rate limiter can be added.
+  The client logs through kore-kheck without secrets, reports meters and spans to kollect, events to konfetti and its
+  health to kollect, drains and closes through the shutdown plan of knot and reads `AWS_REGION` and
+  `AWS_ENDPOINT_URL_S3` through the environment of knot.
 - **`ErrorCode.NotFound` in `k3-core`**, the code of an answer with status 404 and no body, as S3 sends it to `HEAD`.

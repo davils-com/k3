@@ -1,0 +1,41 @@
+/*
+ * Copyright 2026 Davils
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.davils.k3.client.objects
+
+import com.davils.k3.client.internal.Descriptions
+import com.davils.k3.core.model.VersionId
+
+/**
+ * What S3 answered to a delete.
+ *
+ * @property versionId the version that was deleted or the version of the delete marker, or `null`.
+ * @property isDeleteMarker whether the delete left or removed a delete marker.
+ * @since 1.0.0
+ */
+public class Deletion(public val versionId: VersionId?, public val isDeleteMarker: Boolean) {
+    private val identity: List<Any?> get() = listOf(versionId, isDeleteMarker)
+
+    override fun equals(other: Any?): Boolean = other is Deletion && other.identity == identity
+
+    override fun hashCode(): Int = identity.hashCode()
+
+    override fun toString(): String = Descriptions.describe(
+        "Deletion",
+        "versionId" to versionId?.value,
+        "isDeleteMarker" to isDeleteMarker,
+    )
+}
