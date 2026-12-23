@@ -17,6 +17,7 @@
 package com.davils.k3.auth.credentials
 
 import com.davils.k3.auth.credentials.fixture.CountingProvider
+import com.davils.k3.auth.credentials.fixture.FailingLogger
 import com.davils.k3.auth.credentials.fixture.MovingClock
 import com.davils.k3.auth.credentials.fixture.RecordingLogger
 import com.davils.k3.auth.fixture.AwsExamples
@@ -46,6 +47,7 @@ private const val KEY_VARIABLE: String = "AWS_SECRET_ACCESS_KEY"
 private const val SESSION_VARIABLE: String = "AWS_SESSION_TOKEN"
 private const val SESSION: String = "session"
 private const val KEY_ID: String = "AKIA"
+private const val OFFLINE: String = "offline"
 private const val FRESH: String = "resolved fresh S3 credentials"
 private const val TOO_LONG: Int = 129
 private val start: Instant = Instant.parse("2026-11-14T10:00:00Z")
@@ -174,12 +176,22 @@ class CredentialsTest : FunSpec({
             logger.events.joinToString().shouldNotContain(AwsExamples.EXAMPLE_KEY)
         }
 
-        test("report when nothing resolves and do not keep the failure") {
-            val logger = RecordingLogger()
-            val source = CountingProvider(listOf(unavailable("offline"), Outcome.Success(static)))
+        test("resolve even when the logger throws") {
+            val logger = FailingLogger()
+            val source = CountingProvider(listOf(unavailable(OFFLINE), Outcome.Success(static)))
             val cached = cachedCredentials(source, logger = logger)
 
-            cached.resolve() shouldBe unavailable("offline")
+            cached.resolve() shouldBe unavailable(OFFLINE)
+            cached.resolve() shouldBe Outcome.Success(static)
+            logger.calls shouldBe 2
+        }
+
+        test("report when nothing resolves and do not keep the failure") {
+            val logger = RecordingLogger()
+            val source = CountingProvider(listOf(unavailable(OFFLINE), Outcome.Success(static)))
+            val cached = cachedCredentials(source, logger = logger)
+
+            cached.resolve() shouldBe unavailable(OFFLINE)
             cached.resolve() shouldBe Outcome.Success(static)
             logger.messages shouldBe listOf("no S3 credentials could be resolved", FRESH)
             cachedCredentials(CredentialsProvider { unavailable("quiet") }).resolve() shouldBe unavailable("quiet")

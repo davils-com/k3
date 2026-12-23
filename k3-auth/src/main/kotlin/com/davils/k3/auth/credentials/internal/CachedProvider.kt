@@ -23,6 +23,7 @@ import com.davils.k3.auth.credentials.CredentialsProvider
 import com.davils.k3.core.failure.Failure
 import com.davils.kore.core.annotation.DavilsExperimental
 import com.davils.kore.core.concurrency.SingleFlight
+import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.outcome.Outcome
 import com.davils.kore.core.outcome.onFailure
 import com.davils.kore.core.outcome.onSuccess
@@ -54,17 +55,21 @@ internal class CachedProvider(
     private suspend fun refreshed(): Outcome<Credentials, Failure.Credentials> {
         val resolved = provider.resolve()
         resolved.onFailure { failure ->
-            logger.debug {
-                field(name = REASON, value = failure.reason)
-                "no S3 credentials could be resolved"
+            isolated {
+                logger.debug {
+                    field(name = REASON, value = failure.reason)
+                    "no S3 credentials could be resolved"
+                }
             }
         }
         return resolved.onSuccess { credentials ->
             cached.set(credentials)
-            logger.debug {
-                field(name = ACCESS_KEY, value = credentials.accessKeyId)
-                field(name = EXPIRATION, value = credentials.expiration?.toString())
-                "resolved fresh S3 credentials"
+            isolated {
+                logger.debug {
+                    field(name = ACCESS_KEY, value = credentials.accessKeyId)
+                    field(name = EXPIRATION, value = credentials.expiration?.toString())
+                    "resolved fresh S3 credentials"
+                }
             }
         }
     }
