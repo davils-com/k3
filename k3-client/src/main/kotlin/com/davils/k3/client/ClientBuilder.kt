@@ -106,6 +106,10 @@ public class ClientBuilder internal constructor() : ValidatingBuilder<ClientConf
      * The TLS context of every connection to an `https` endpoint; required for one. It must be a client context that
      * verifies the name of the server, pins no server name and does not trust the trust store of the JDK.
      *
+     * Every connection offers exactly the groups and signature schemes of the context. By default krypt names only
+     * hybrid post-quantum groups, so a server that supports none of them is refused with a failure of TLS; only the
+     * application can name classical groups, through `namedGroups` of its context.
+     *
      * @since 1.0.0
      */
     public var tls: TlsContext? = null

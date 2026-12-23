@@ -17,6 +17,7 @@
 package com.davils.k3.client.internal.execution
 
 import com.davils.k3.client.client
+import com.davils.k3.client.fixture.FailingLogger
 import com.davils.k3.client.fixture.RecordingLogger
 import com.davils.k3.client.fixture.Reply
 import com.davils.k3.client.fixture.S3Mock
@@ -37,6 +38,7 @@ import com.davils.k3.core.model.Region
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldHaveSize
+import io.kotest.matchers.ints.shouldBeGreaterThanOrEqual
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldNotContain
 import kotlinx.coroutines.flow.flowOf
@@ -50,6 +52,8 @@ private const val CRC32C: String = "x-amz-checksum-crc32c"
 private const val WEST: String = "eu-west-1"
 
 private const val REDIRECTS: Int = 4
+private const val LOGGED_CALLS: Int = 3
+private const val RESET: String = "reset"
 
 private val key = ObjectKey.parse("k")
 
@@ -61,7 +65,7 @@ class ExecutionEdgesTest : FunSpec({
         test("retries a read after the connection broke and logs every failed attempt without secrets") {
             val mock = S3Mock()
             val logger = RecordingLogger()
-            mock.replyWith { throw IOException("reset") }
+            mock.replyWith { throw IOException(RESET) }
             mock.reply()
             mockClient(mock) { this.logger = logger }.use { client ->
                 val buckets = client.buckets
@@ -74,7 +78,7 @@ class ExecutionEdgesTest : FunSpec({
 
         test("ends a streamed read whose connection broke before the answer") {
             val mock = S3Mock()
-            mock.fallback = { throw IOException("reset") }
+            mock.fallback = { throw IOException(RESET) }
             mockClient(mock, attempts = 1).use { client ->
                 val objects = client.bucket(bucketName).objects
                 val outcome = objects.read(key) { _, chunks -> chunks.toList() }
@@ -104,7 +108,8 @@ class ExecutionEdgesTest : FunSpec({
             withoutTls.build().followRedirects() shouldBe JdkHttpClient.Redirect.NEVER
             val withTls = JdkHttpClient.newBuilder()
             Transports.secured(withTls, secure.configuration)
-            withTls.build().sslContext() shouldBe context.sslContext
+            val connected = withTls.build().sslContext()
+            connected.clientSessionContext shouldBe context.sslContext.clientSessionContext
             plain.close()
             secure.close()
         }
@@ -189,6 +194,20 @@ class ExecutionEdgesTest : FunSpec({
             client.drain(1.seconds) shouldBe true
             logger.messages shouldContain "drained the S3 client"
             logger.messages shouldContain "closed the S3 client"
+        }
+
+        test("never fails a call, the drain or the close when the logger throws") {
+            val mock = S3Mock()
+            val logger = FailingLogger()
+            mock.replyWith { throw IOException(RESET) }
+            mock.reply()
+            val client = mockClient(mock) { this.logger = logger }
+
+            client.buckets.exists(bucketName).success() shouldBe true
+            client.drain(1.seconds) shouldBe true
+            client.close()
+
+            logger.calls shouldBeGreaterThanOrEqual LOGGED_CALLS
         }
     }
 })

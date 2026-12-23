@@ -34,6 +34,7 @@ import com.davils.kollect.core.health.HealthIndicator
 import com.davils.kollect.core.health.ReasonCode
 import com.davils.kontinuity.core.Environment
 import com.davils.kontinuity.core.environment
+import com.davils.kore.core.failure.isolated
 import com.davils.kore.kheck.info
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
@@ -126,10 +127,12 @@ public class Client internal constructor(
      */
     public suspend fun drain(timeout: Duration): Boolean {
         val isDrained = lifecycle.drain(timeout)
-        configuration.logger.info {
-            field(name = "client", value = configuration.name)
-            field(name = "drained", value = isDrained.toString())
-            "drained the S3 client"
+        isolated {
+            configuration.logger.info {
+                field(name = "client", value = configuration.name)
+                field(name = "drained", value = isDrained.toString())
+                "drained the S3 client"
+            }
         }
         return isDrained
     }
@@ -157,9 +160,11 @@ public class Client internal constructor(
     override fun close() {
         if (!lifecycle.close()) return
         http.close()
-        configuration.logger.info {
-            field(name = "client", value = configuration.name)
-            "closed the S3 client"
+        isolated {
+            configuration.logger.info {
+                field(name = "client", value = configuration.name)
+                "closed the S3 client"
+            }
         }
     }
 

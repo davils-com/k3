@@ -37,6 +37,7 @@ import com.davils.kapi.runtime.core.conditional.HttpDate
 import com.davils.kapi.runtime.core.header.RetryAfter
 import com.davils.kapi.runtime.core.negotiation.MediaType
 import com.davils.kore.core.failure.attempted
+import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.outcome.Outcome
 import com.davils.kore.kheck.Logger
 import com.davils.kore.kheck.debug
@@ -126,12 +127,14 @@ internal class Executor(
 
     private fun failed(request: Request, failure: Failure, retried: Retries): Attempt.Failed {
         val isRetryable = retried.isRetryable(failure)
-        logger.debug {
-            field(name = "client", value = configuration.name)
-            field(name = "operation", value = request.operation)
-            field(name = "failure", value = failure::class.simpleName.orEmpty())
-            field(name = "retryable", value = isRetryable.toString())
-            "an S3 call failed"
+        isolated {
+            logger.debug {
+                field(name = "client", value = configuration.name)
+                field(name = "operation", value = request.operation)
+                field(name = "failure", value = failure::class.simpleName.orEmpty())
+                field(name = "retryable", value = isRetryable.toString())
+                "an S3 call failed"
+            }
         }
         return Attempt.Failed(failure, isRetryable)
     }
@@ -202,14 +205,21 @@ internal class Executor(
             unsigned.forEach { (name, value) -> if (chunked == null || name != CONTENT_ENCODING) header(name, value) }
             if (request.safety != Safety.Unsafe) idempotent()
             when (val content = request.content) {
-                Content.Empty -> if (request.method in bodied) body(MediaType.OctetStream, ByteString())
+                Content.Empty -> {
+                    if (request.method in bodied) body(MediaType.OctetStream, ByteString())
+                }
 
-                is Content.Bytes -> body(mediaTypeOf(content.mediaType), content.bytes)
+                is Content.Bytes -> {
+                    body(mediaTypeOf(content.mediaType), content.bytes)
+                }
 
-                is Content.Stream -> chunked?.let { body ->
-                    val encodings = listOfNotNull(ChunkedBody.ENCODING, unsigned[CONTENT_ENCODING])
-                    header(name = CONTENT_ENCODING, value = encodings.joinToString(","))
-                    upload(contentType = mediaTypeOf(content.mediaType), chunks = body.encoded(), length = body.length)
+                is Content.Stream -> {
+                    chunked?.let { body ->
+                        val encodings = listOfNotNull(ChunkedBody.ENCODING, unsigned[CONTENT_ENCODING])
+                        header(name = CONTENT_ENCODING, value = encodings.joinToString(","))
+                        val mediaType = mediaTypeOf(content.mediaType)
+                        upload(contentType = mediaType, chunks = body.encoded(), length = body.length)
+                    }
                 }
             }
         }

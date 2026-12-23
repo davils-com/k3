@@ -17,6 +17,7 @@
 package com.davils.k3.client.internal.credentials
 
 import com.davils.k3.client.internal.execution.Answer
+import com.davils.k3.client.internal.transport.EngineContext
 import com.davils.k3.core.failure.Failure
 import com.davils.kapi.runtime.client.ApiClient
 import com.davils.kapi.runtime.client.apiClient
@@ -76,7 +77,7 @@ internal class CredentialsTransport(
                     config {
                         followRedirects(JdkHttpClient.Redirect.NEVER)
                         tls?.let { context ->
-                            sslContext(context.sslContext)
+                            sslContext(EngineContext(context))
                             sslParameters(context.parameters())
                         }
                     }

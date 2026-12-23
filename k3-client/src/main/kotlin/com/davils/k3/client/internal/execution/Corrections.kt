@@ -22,6 +22,7 @@ import com.davils.k3.core.failure.ErrorCode
 import com.davils.k3.core.failure.Failure
 import com.davils.k3.core.model.BucketName
 import com.davils.k3.core.model.Region
+import com.davils.kore.core.failure.isolated
 import com.davils.kore.kheck.Logger
 import com.davils.kore.kheck.warn
 import java.util.concurrent.ConcurrentHashMap
@@ -66,10 +67,12 @@ internal class Corrections(private val configuration: ClientConfiguration, priva
         val server = serverTime ?: return false
         val corrected = (server - configuration.clock.now()).inWholeMilliseconds
         val previous = offset.getAndSet(corrected)
-        logger.warn {
-            field(name = "client", value = configuration.name)
-            field(name = "offsetMillis", value = corrected)
-            "corrected the clock by the offset S3 reported"
+        isolated {
+            logger.warn {
+                field(name = "client", value = configuration.name)
+                field(name = "offsetMillis", value = corrected)
+                "corrected the clock by the offset S3 reported"
+            }
         }
         return previous != corrected
     }
@@ -78,10 +81,12 @@ internal class Corrections(private val configuration: ClientConfiguration, priva
         val region = service.region?.takeIf { found -> bucket != null && isNew(bucket, service.code, found) }
         if (bucket == null || region == null) return false
         regions[bucket] = region
-        logger.warn {
-            field(name = "client", value = configuration.name)
-            field(name = "region", value = region.value)
-            "S3 answered that a bucket lives in another region"
+        isolated {
+            logger.warn {
+                field(name = "client", value = configuration.name)
+                field(name = "region", value = region.value)
+                "S3 answered that a bucket lives in another region"
+            }
         }
         return true
     }

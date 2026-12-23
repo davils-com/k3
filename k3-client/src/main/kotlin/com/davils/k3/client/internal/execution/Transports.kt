@@ -17,6 +17,7 @@
 package com.davils.k3.client.internal.execution
 
 import com.davils.k3.client.ClientConfiguration
+import com.davils.k3.client.internal.transport.EngineContext
 import io.ktor.client.HttpClient
 import io.ktor.client.HttpClientConfig
 import io.ktor.client.engine.HttpClientEngine
@@ -36,7 +37,7 @@ internal object Transports {
     fun secured(builder: JdkHttpClient.Builder, configuration: ClientConfiguration) {
         builder.followRedirects(JdkHttpClient.Redirect.NEVER)
         val context = configuration.tls ?: return
-        builder.sslContext(context.sslContext)
+        builder.sslContext(EngineContext(context))
         builder.sslParameters(context.parameters())
     }
 
