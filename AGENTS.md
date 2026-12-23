@@ -24,8 +24,8 @@ critical infrastructure, with security and correctness first.
 `k3-core` builds on `kore-core`, `kore-kheck`, `krypt-core`, `kxml-serialization`, `kapi-runtime-core`,
 `konnect-core` and `konnect-internet-protocol`. `k3-auth` adds `krypt-primitive` and `knot-environment`. `k3-client`
 adds `kapi-runtime-client` with the Java engine of Ktor, `krypt-tls`, `kontinuity`, `knot-shutdown`, `kollect-core`
-and `konfetti-core`. `k3-transfer` adds `katalog-core`. The functional reference is the S3 client of an internal Davils
-project; it is ported onto the Davils libraries and hardened on the way.
+and `konfetti-core`. `k3-transfer` adds `katalog-core` and `knot-failure`. The functional reference is the S3 client of
+an internal Davils project; it is ported onto the Davils libraries and hardened on the way.
 
 **Logging through kore-kheck, resilience through kontinuity and the lifecycle and environment through Knot are part of
 the core modules and never optional modules.** Every module that does work takes a `Logger` of `kore-kheck`, which is
@@ -61,8 +61,8 @@ the main and the test sources, both test suites, Kover verification at 97 % of l
 API and semver check, the license header check, the changelog check, every Trivy scan, the standards audit and the
 Kreate assurance gate, which blocks on every finding. The gate reads OSV.dev and deps.dev and Trivy downloads its
 database, so `check` needs the network. The integration tests start RustFS through Testcontainers and need a Docker
-daemon; the pipeline always has one. The build runs on JDK 25; `gradle/gradle-daemon-jvm.properties` pins the daemon
-to it and toolchains are never downloaded.
+daemon; the Linux runner of the pipeline has one. The build runs on JDK 25;
+`gradle/gradle-daemon-jvm.properties` pins the daemon to it and toolchains are never downloaded.
 
 ## Code rules
 
@@ -115,7 +115,12 @@ not analyse them.
 - **Logging through kore-kheck.** Every module logs through the `Logger` of `kore-kheck` it was handed, with
   structured fields and a stable message per kind of record. Calls that succeed are never logged above `Debug`; a
   record that can repeat on every call is bounded. Events through konfetti, meters and spans through kollect and the
-  health of kollect report the same facts to machines.
+  health of kollect report the same facts to machines. Every call into the logger runs inside `isolated`: a logger
+  that throws never fails a call.
+- **No failure of a background transfer is swallowed.** `k3-transfer` logs an unexpected failure and hands it to the
+  `FailureHandler` of Knot in its configuration, which the application owns and closes; expected failures stay the
+  `Outcome` of the job. `k3-client` has no such option, because each of its failures reaches the caller. A multipart
+  upload that could not be aborted is logged as a warning.
 
 ## Security rules
 
@@ -130,6 +135,12 @@ and event streams. K3 is built so that a mistake of a caller fails closed.
 - **TLS is on and verified.** Every connection to an `https` endpoint speaks TLS through a krypt `TlsContext` and
   checks the name of the server. A plain `http` endpoint needs an explicit opt-in, and is refused for every endpoint
   that is not a loopback address unless the application opts in to that as well.
+- **The key exchange is never weakened.** The defaults of krypt offer only hybrid post-quantum groups, and K3 never
+  adds a classical one. The HTTP client of the JDK drops the groups and signature schemes of its parameters, so it is
+  given an `EngineContext`, whose engines keep those of the `TlsContext`, and never the `sslContext` of a
+  `TlsContext` itself.
+- **Algorithms are named.** Every digest and MAC names its algorithm, such as `DigestAlgorithm.Sha256`; the defaults of
+  krypt are not those S3 and Signature Version 4 define.
 - **Requests are never put together from text.** Every bucket name, object key, query parameter and header value is
   a typed value, validated on construction and percent-encoded by the rules of S3 and Signature Version 4. Every
   encoder has a property test that it round-trips and that no input escapes its component.
@@ -162,7 +173,7 @@ and event streams. K3 is built so that a mistake of a caller fails closed.
 - `src/unitTest/kotlin` is fast and isolated: no I/O, no network, no server. The client is tested through the mock
   engine of Ktor.
 - `src/integrationTest/kotlin` runs against RustFS through `k3-fixture`, pinned by digest. A spec that needs Docker
-  is guarded by it; the pipeline always provides it.
+  is guarded by it; the pipeline provides it on Linux and runs only `unitTest` on Windows and macOS.
 - Signature Version 4 and 4a are tested against the published test vectors of AWS.
 - A test lives in the package of the code it tests. A fixture lives in the `fixture` folder of the only subpackage
   that uses it, or in the shared `fixture` folder of the area; a `fixture` folder holds at least two files.
@@ -208,7 +219,7 @@ and event streams. K3 is built so that a mistake of a caller fails closed.
 - Only `repo.davils.com` serves `com.davils` and its subgroups, through `exclusiveContent`. Everything else comes from
   Maven Central, except the Gradle plugins only the Gradle Plugin Portal has. Nothing is ever resolved from
   `mavenLocal()`; a build of a Davils library installed with `kreateLocalPublish` is picked up through the settings
-  plugin of Kreate on a developer machine only.
+  plugin of Kreate, in the root build and in `build-logic`, on a developer machine only.
 - After a dependency changes, refresh the locks and the verification metadata and review what changed:
 
   ```bash
@@ -219,8 +230,10 @@ and event streams. K3 is built so that a mistake of a caller fails closed.
   ./gradlew --write-verification-metadata pgp,sha256 --export-keys --no-configuration-cache check
   ```
 
-- K3 builds only with released versions of Kreate and the Davils libraries. `gradle/verification-metadata.xml` trusts
-  `com.davils` artifacts only by the signature of the Davils release key `36F578E8AD2D4391E0FA6C18154C625FAD370063`.
+- K3 is released only with released versions of Kreate and the Davils libraries. `gradle/verification-metadata.xml`
+  trusts `com.davils` artifacts only by the signature of the Davils release key
+  `36F578E8AD2D4391E0FA6C18154C625FAD370063` and by the one trust rule of Kreate local development for
+  `-local-SNAPSHOT` builds, which `kreateLocalPublish` installs on a developer machine.
 - A finding of the assurance gate that is a known, harmless property of a dependency gets an `ignore` rule in
   `build-logic/src/main/kotlin/k3.assurance.gradle.kts`, with a reason, the exact module and an expiry date no more
   than six months ahead. CRITICAL findings can never be ignored; a HIGH finding is ignored only with the approval of

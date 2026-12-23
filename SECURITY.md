@@ -37,6 +37,10 @@ K3 guarantees:
 - **No plain HTTP by accident.** An `http` endpoint needs an explicit opt-in, and one that is not a loopback address
   needs a second one. TLS comes from the krypt `TlsContext` the application hands in and verifies the name of the
   server.
+- **No weaker key exchange than the application chose.** The defaults of krypt offer only hybrid post-quantum groups.
+  The HTTP client of the JDK drops the groups and signature schemes it is given and would offer its own, classical
+  ones among them; K3 sets those of the `TlsContext` on every TLS engine, so a server that supports none of them is
+  refused. Only the application can name classical groups, through `namedGroups` of its context.
 - **No request from text.** Every bucket name, object key, query parameter and header value is a typed value,
   validated on construction and percent-encoded into its place, so no input can change the target of a request or
   the request that is signed.
@@ -47,6 +51,10 @@ K3 guarantees:
 - **No secret in telemetry.** Secret access keys, session tokens, customer keys and web identity tokens are secrets
   of krypt; log records, events, spans, meters, failures and `toString` carry neither them nor signatures, presigned
   URLs, metadata or bodies, and untrusted text only through `SafeText`.
+- **No server text in the records of a transfer.** The log records of `k3-transfer` name the operation, the kind of a
+  failure and its status, never a bucket, a key or a text of S3. The record of an unexpected failure and its report to
+  the `FailureHandler` carry the exception itself, whose message comes from the code that threw it, such as a sink of
+  the application; the logger and the handler decide what they show of it.
 - **No repetition of work that left the process.** An unsafe call whose result is unknown is never retried, and a
   streamed body is never sent twice.
 - **Credentials only from where they belong.** The instance and container credentials and STS are asked only at the
@@ -59,6 +67,7 @@ K3 guarantees:
 The following are **in scope**:
 
 - a way to make K3 send a request in plain text, trust a server it should not trust or follow a redirect,
+- a TLS connection with a group or a signature scheme the `TlsContext` does not name,
 - request smuggling or a change of the target of a request through any value K3 accepts,
 - a secret, a signature, a presigned URL, metadata or a body in a log record, event, span, meter, failure or
   `toString`,

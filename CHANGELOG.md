@@ -86,8 +86,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   sends or fetches a part again, up to `partAttempts` times, when it arrives corrupted: a checksum that does not match,
   `BadDigest` or a short range.
 - **`UploadOptions.mediaType` in `k3-client`**, the `Content-Type` of an object written in parts.
+- **`failures` in `k3-transfer`.** An unexpected failure of a background transfer, such as an exception of a sink, is
+  logged as an error and handed to the `FailureHandler` of `knot-failure` set in `transfer { }`, with the kind of the
+  transfer, such as `s3-upload`, as its origin. Expected failures stay the `Outcome` of the job. A cancellation that
+  code of the application throws while the transfer was not cancelled, such as that of an expired `withTimeout`, is
+  such a failure too, and `await` rethrows it as the cause of an `IllegalStateException`.
+- **A warning for a multipart upload that was not aborted in `k3-transfer`.** Its parts stay in S3 and cost storage; the
+  record names the operation, the failure and its status, never the key or a text of S3.
+
+### Changed
+
+- **Built on kreate 5.12.0, kapi and katalog 2.0.1, kollect and kontinuity 3.0.0, konnect 2.1.0, knot 4.0.0,
+  krypt 2.0.0 and kxml 1.1.0**, with Ktor 3.6.3, kotlinx-datetime 0.9.1 and Gradle 9.9.4.
+- **TLS offers only hybrid post-quantum groups by default**, as krypt 2.0 does. A server or proxy that supports none of
+  them is refused with `Failure.Tls`. Migration: enable a hybrid group such as `X25519MLKEM768` on the server, or name
+  the classical groups in `namedGroups` of the `TlsContext`, after the hybrid one.
 
 ### Fixed
 
 - **The JVM module of `k3-client` exports all its packages**, among them the bucket settings, credentials, presigning
   and multipart uploads, which applications on the module path could not reach before.
+- **The groups and signature schemes of the `TlsContext` are enforced.** The HTTP client of the JDK drops both, so a
+  connection could use a classical key exchange although the context named only hybrid ones. Every connection of the
+  client, and of a credentials provider given a `TlsContext`, now takes its TLS engine from the context.
+- **A logger that throws no longer fails a call, a refresh of credentials or a transfer.**
+- **Signatures and checkpoints name SHA-256 explicitly**, because the default digest and MAC of krypt 2.0 belong to
+  SHA-384, which S3 does not accept in Signature Version 4.

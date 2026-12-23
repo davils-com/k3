@@ -69,6 +69,26 @@ val client = client {
 instance from `instanceCredentials { }` through IMDSv2, and of ECS and EKS Pod Identity from `containerCredentials { }`.
 Secrets stay krypt `SecretText` and appear in no log, event, span or `toString`.
 
+### Key exchange
+
+krypt offers only hybrid post-quantum groups by default, such as `X25519MLKEM768`, and K3 never adds a classical one:
+a server that supports none of them is refused, and the call ends as `Failure.Tls`. The HTTP client of the JDK drops
+the groups and signature schemes it is given, so K3 enforces those of the `TlsContext` on every connection itself.
+
+Enable a hybrid group on the server or on the proxy in front of it. Where that is not possible, the application names
+the classical groups in the context of that endpoint, after the hybrid one:
+
+```kotlin
+val clientContext = TlsContext(
+    tls(TlsRole.Client, crypto) {
+        trust { anchors = listOf(root) }
+        namedGroups = listOf(NamedGroup.X25519MlKem768, NamedGroup.X25519, NamedGroup.Secp256r1)
+    },
+)
+```
+
+A connection with a classical group can be recorded today and decrypted once a quantum computer breaks its exchange.
+
 ## Objects
 
 Every operation returns an `Outcome` instead of throwing; a failure is a `Failure`, classified as transient,
@@ -106,6 +126,8 @@ val transfers = transfer(client, scope) {
     concurrency = 8
     maxConcurrentParts = 32
     checkpoints = fileCheckpoints(fileSystem, Path.parse("file:///var/lib/app/checkpoints"))
+    logger = kheckLogger
+    failures = failureHandler
 }
 
 val job = transfers.upload(bucket, key, TransferSource.File(fileSystem, Path.parse("file:///data/backup.tar")))
@@ -120,6 +142,13 @@ every transfer, and with it the memory, and a retry of kontinuity repeats a part
 pinned to the version and entity tag of its first answer and verified part by part and as a whole; a file is written
 atomically through katalog. With checkpoints, a failed upload resumes and reuses only parts whose size and checksum
 still match. Keys that would write outside a target directory are refused. K3 reaches files only through katalog.
+
+Every expected failure is the `Outcome` of `job.await()`. A transfer runs in the background, so an exception of a sink,
+a source or a checkpoint store could go unnoticed when nobody awaits the job. It is logged as an error and handed to
+`failures`, a `FailureHandler` of knot, with the kind of the transfer, such as `s3-upload`, as its origin. The
+application owns the handler and closes it. A multipart upload that failed and could not be aborted is logged as a
+warning, because its parts stay in S3 and cost storage until it is; a lifecycle rule with
+`AbortIncompleteMultipartUpload` removes them too.
 
 ## Shutdown and telemetry
 
