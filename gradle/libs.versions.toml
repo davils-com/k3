@@ -1,50 +1,68 @@
 [versions]
+# kotlin and build
 kotlin = "2.5.0"
-kreate = "5.10.0"
+kreate = "5.12.0"
+
+# davils
+kore = "3.4.1"
+konfetti = "2.1.1"
+kollect = "3.0.0"
+kontinuity = "3.0.0"
+konnect = "2.1.0"
+knot = "4.0.0"
+krypt = "2.0.0"
+kxml = "1.1.0"
+kapi = "2.0.1"
+katalog = "2.0.1"
+
+# kotlinx
 coroutines = "1.11.0"
 serialization = "1.13.0"
 kotlinx-io = "0.9.3"
-datetime = "0.8.0"
-ktor = "3.6.2"
-kore = "3.4.1"
-konfetti = "2.1.1"
-kollect = "2.0.0"
-kontinuity = "2.0.0"
-konnect = "1.2.1"
-knot = "3.0.0"
-krypt = "1.2.1"
-kxml = "1.0.3"
-kapi = "1.5.0"
-katalog = "1.1.0"
+datetime = "0.9.1"
+
+# the HTTP engine behind the transport of kapi, on the HTTP client of the JDK
+ktor = "3.6.3"
+
+# a real S3 server for the integration tests, never on a published class path
 testcontainers = "2.0.5"
-# The benchmark runtime is released together with the kotlinx-benchmark plugin that Kreate brings along.
+
+# benchmark runtime, read by k3.benchmark through findVersion; released together with the
+# kotlinx-benchmark plugin that Kreate brings along, so it moves only with Kreate
+#noinspection UnusedVersionCatalogEntry
 kotlinx-benchmark = "0.5.0"
+#noinspection UnusedVersionCatalogEntry
 jmh = "1.37"
-# Floors for the classpaths of build tools, raised past known vulnerabilities.
-tooling-jackson = "2.23.0"
+
+# classpath patches to fix vulnerabilities, read by k3.tool-classpaths through findVersion
+#noinspection UnusedVersionCatalogEntry
+tooling-jackson = "2.23.1"
+#noinspection UnusedVersionCatalogEntry
 tooling-bouncycastle = "1.87"
-tooling-opentelemetry = "1.67.0"
+#noinspection UnusedVersionCatalogEntry
+tooling-opentelemetry = "1.69.1"
+#noinspection UnusedVersionCatalogEntry
+tooling-guava = "33.8.0-jre"
+#noinspection UnusedVersionCatalogEntry
+tooling-lz4 = "1.16.0"
 
 [libraries]
-kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
-kotlin-serialization-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
-kreate-gradle-plugin = { module = "com.davils.kreate:com.davils.kreate.gradle.plugin", version.ref = "kreate" }
-kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
-kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
-kotlinx-io-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinx-io" }
-kotlinx-io-bytestring = { module = "org.jetbrains.kotlinx:kotlinx-io-bytestring", version.ref = "kotlinx-io" }
-kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "serialization" }
-kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
-kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime" }
-ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
-ktor-client-java = { module = "io.ktor:ktor-client-java", version.ref = "ktor" }
-ktor-client-mock = { module = "io.ktor:ktor-client-mock", version.ref = "ktor" }
+# kore
 kore-core = { module = "com.davils:kore-core", version.ref = "kore" }
+# the logging API every module of K3 writes its records to
 kore-kheck = { module = "com.davils:kore-kheck", version.ref = "kore" }
+# the test support of Kore, read by k3.testing through findLibrary for every unit test suite
+#noinspection UnusedVersionCatalogEntry
 kore-testing = { module = "com.davils:kore-testing", version.ref = "kore" }
+
+# konfetti
 konfetti-core = { module = "com.davils:konfetti-core", version.ref = "konfetti" }
 konfetti-testing = { module = "com.davils:konfetti-testing", version.ref = "konfetti" }
+
+# kollect
 kollect-core = { module = "com.davils:kollect-core", version.ref = "kollect" }
+
+# kontinuity: the policy brings the circuit breaker, the rate limiter and the time limiter along
 kontinuity-core = { module = "com.davils:kontinuity-core", version.ref = "kontinuity" }
 kontinuity-retry = { module = "com.davils:kontinuity-retry", version.ref = "kontinuity" }
 kontinuity-circuit-breaker = { module = "com.davils:kontinuity-circuit-breaker", version.ref = "kontinuity" }
@@ -53,11 +71,19 @@ kontinuity-rate-limiter = { module = "com.davils:kontinuity-rate-limiter", versi
 kontinuity-time-limiter = { module = "com.davils:kontinuity-time-limiter", version.ref = "kontinuity" }
 kontinuity-policy = { module = "com.davils:kontinuity-policy", version.ref = "kontinuity" }
 kontinuity-testing = { module = "com.davils:kontinuity-testing", version.ref = "kontinuity" }
+
+# konnect
 konnect-core = { module = "com.davils:konnect-core", version.ref = "konnect" }
 konnect-internet-protocol = { module = "com.davils:konnect-internet-protocol", version.ref = "konnect" }
+
+# knot
 knot-shutdown = { module = "com.davils:knot-shutdown", version.ref = "knot" }
+# where transfers report what fails unexpectedly in the background
+knot-failure = { module = "com.davils:knot-failure", version.ref = "knot" }
 knot-environment = { module = "com.davils:knot-environment", version.ref = "knot" }
 knot-testing = { module = "com.davils:knot-testing", version.ref = "knot" }
+
+# krypt
 krypt-core = { module = "com.davils:krypt-core", version.ref = "krypt" }
 krypt-primitive = { module = "com.davils:krypt-primitive", version.ref = "krypt" }
 krypt-tls = { module = "com.davils:krypt-tls", version.ref = "krypt" }
@@ -65,14 +91,51 @@ krypt-x509 = { module = "com.davils:krypt-x509", version.ref = "krypt" }
 krypt-authority = { module = "com.davils:krypt-authority", version.ref = "krypt" }
 krypt-keystore = { module = "com.davils:krypt-keystore", version.ref = "krypt" }
 krypt-testing = { module = "com.davils:krypt-testing", version.ref = "krypt" }
+
+# kxml
 kxml-core = { module = "com.davils:kxml-core", version.ref = "kxml" }
 kxml-serialization = { module = "com.davils:kxml-serialization", version.ref = "kxml" }
+
+# kapi
 kapi-runtime-core = { module = "com.davils:kapi-runtime-core", version.ref = "kapi" }
 kapi-runtime-client = { module = "com.davils:kapi-runtime-client", version.ref = "kapi" }
+
+# katalog: the only way K3 reaches a file system
 katalog-core = { module = "com.davils:katalog-core", version.ref = "katalog" }
+# Only a constraint of k3-client, which reaches katalog-files through kompress and would otherwise run with an older one
+# than k3-transfer.
+katalog-files = { module = "com.davils:katalog-files", version.ref = "katalog" }
 katalog-local = { module = "com.davils:katalog-local", version.ref = "katalog" }
 katalog-testing = { module = "com.davils:katalog-testing", version.ref = "katalog" }
+
+# coroutines
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+
+# serialization
+kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "serialization" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+
+# io
+kotlinx-io-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinx-io" }
+kotlinx-io-bytestring = { module = "org.jetbrains.kotlinx:kotlinx-io-bytestring", version.ref = "kotlinx-io" }
+
+# datetime
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime" }
+
+# ktor
+ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-client-java = { module = "io.ktor:ktor-client-java", version.ref = "ktor" }
+# the transport of the unit tests of k3-client, which never open a connection
+ktor-client-mock = { module = "io.ktor:ktor-client-mock", version.ref = "ktor" }
+
+# testcontainers
 testcontainers = { module = "org.testcontainers:testcontainers", version.ref = "testcontainers" }
+
+# actual plugins, but needed as dependencies in build-logic
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-serialization-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
+kreate-gradle-plugin = { module = "com.davils.kreate:com.davils.kreate.gradle.plugin", version.ref = "kreate" }
 
 [bundles]
 build-logic = [

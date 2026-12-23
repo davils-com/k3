@@ -3,12 +3,12 @@
     "standards": [
         {
             "id": "github:aws/aws-sdk-java-v2",
-            "reviewedOn": "2026-12-11",
-            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "reviewedOn": "2026-12-23",
+            "note": "Compared the changelog of aws-sdk-java-v2 from 2.60.4 to 2.61.6: signing got faster and cached credentials outlive failed refreshes; no change to the S3 protocol or its checksums is listed.",
             "snapshot": {
                 "title": "aws/aws-sdk-java-v2",
-                "revision": "2.60.4",
-                "published": "2026-12-10",
+                "revision": "2.61.6",
+                "published": "2026-12-22",
                 "withdrawn": false,
                 "replacedBy": [],
                 "updatedBy": [],
@@ -17,12 +17,12 @@
         },
         {
             "id": "github:awslabs/aws-c-auth",
-            "reviewedOn": "2026-12-11",
-            "note": "Reviewed by a maintainer on 2026-12-11 for the first release of K3.",
+            "reviewedOn": "2026-12-23",
+            "note": "Compared aws-c-auth v1.2.0 to v1.2.1 by its commits: only the retry of credentials requests changed, not the signing.",
             "snapshot": {
                 "title": "awslabs/aws-c-auth",
-                "revision": "v1.2.0",
-                "published": "2026-12-10",
+                "revision": "v1.2.1",
+                "published": "2026-12-16",
                 "withdrawn": false,
                 "replacedBy": [],
                 "updatedBy": [],

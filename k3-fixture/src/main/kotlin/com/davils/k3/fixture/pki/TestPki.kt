@@ -58,6 +58,9 @@ public class TestPki private constructor(private val authority: CertificateAutho
         )
     }
 
+    public suspend fun serverIdentity(name: String = HOST): Identity =
+        issued(profile = CertificateProfile.TlsServer, name = name, names = listOf(GeneralName.Dns(name)))
+
     public suspend fun client(user: String): Identity =
         issued(profile = CertificateProfile.TlsClient, name = user, names = emptyList())
 

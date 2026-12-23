@@ -45,6 +45,10 @@ dependencies {
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.java)
     implementation(libs.kotlinx.serialization.json)
+
+    constraints {
+        implementation(libs.katalog.files)
+    }
 }
 
 val testConfigurations: Set<String> = setOf("unitTestImplementation", "integrationTestImplementation")

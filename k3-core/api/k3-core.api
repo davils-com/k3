@@ -474,7 +474,7 @@ public final class com/davils/k3/core/contract/common/Grant$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public abstract interface com/davils/k3/core/contract/common/Grantee {
+public abstract interface class com/davils/k3/core/contract/common/Grantee {
 	public static final field Companion Lcom/davils/k3/core/contract/common/Grantee$Companion;
 }
 
@@ -1778,7 +1778,7 @@ public final class com/davils/k3/core/contract/policy/PolicyJson {
 	public final fun encode (Lcom/davils/k3/core/contract/policy/BucketPolicy;)Ljava/lang/String;
 }
 
-public abstract interface com/davils/k3/core/contract/policy/PolicyPrincipal {
+public abstract interface class com/davils/k3/core/contract/policy/PolicyPrincipal {
 	public static final field Companion Lcom/davils/k3/core/contract/policy/PolicyPrincipal$Companion;
 }
 
@@ -2422,7 +2422,7 @@ public final class com/davils/k3/core/encoding/UriEncoding {
 	public final fun path (Ljava/lang/String;)Ljava/lang/String;
 }
 
-public abstract interface com/davils/k3/core/encryption/Encryption {
+public abstract interface class com/davils/k3/core/encryption/Encryption {
 	public static final synthetic field Companion Lcom/davils/k3/core/encryption/Encryption$Companion;
 }
 
@@ -2611,7 +2611,7 @@ public final class com/davils/k3/core/failure/ErrorCode$Companion {
 	public final fun parseOrNull-6LscCsE (Ljava/lang/String;)Ljava/lang/String;
 }
 
-public abstract interface com/davils/k3/core/failure/Failure {
+public abstract interface class com/davils/k3/core/failure/Failure {
 	public abstract fun getClassification ()Lcom/davils/k3/core/failure/FailureClass;
 	public abstract fun getMessage ()Ljava/lang/String;
 }

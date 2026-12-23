@@ -17,7 +17,7 @@
 package com.davils.k3.client.objects
 
 import com.davils.k3.client.bucket.BucketCreation
-import com.davils.k3.client.fixture.failure
+import com.davils.k3.client.fixture.granteeOf
 import com.davils.k3.client.fixture.isNotFound
 import com.davils.k3.client.fixture.isUnsupported
 import com.davils.k3.client.fixture.service
@@ -34,7 +34,6 @@ import com.davils.k3.core.contract.select.OutputSerialization
 import com.davils.k3.core.contract.select.SelectRequest
 import com.davils.k3.core.contract.select.SelectStats
 import com.davils.k3.core.failure.ErrorCode
-import com.davils.k3.core.failure.Failure
 import com.davils.k3.core.model.LegalHoldStatus
 import com.davils.k3.core.model.ObjectKey
 import com.davils.k3.core.model.RetentionMode
@@ -43,7 +42,6 @@ import com.davils.k3.fixture.server.Docker
 import com.davils.krypt.core.SecretText
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
-import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlinx.coroutines.flow.toList
 import kotlinx.io.bytestring.ByteString
 import kotlinx.io.bytestring.encodeToByteString
@@ -113,13 +111,13 @@ class ObjectFacetsIntegrationTest : FunSpec({
                 }
             }
 
-            test("report the policy as malformed while RustFS names a grantee without its id") {
+            test("read the policy with its owner and the grant of the owner") {
                 withBucket { _, bucket ->
                     bucket.objects.put(KEY, Body.Bytes(CONTENT)).value()
 
-                    val policy = bucket.access.policy(KEY)
+                    val policy = bucket.access.policy(KEY).value()
 
-                    policy.failure().shouldBeInstanceOf<Failure.Malformed>()
+                    policy.grants.map { grant -> grant.grantee } shouldBe listOf(granteeOf(policy))
                 }
             }
         }

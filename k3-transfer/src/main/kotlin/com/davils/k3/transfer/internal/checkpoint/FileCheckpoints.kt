@@ -23,6 +23,7 @@ import com.davils.k3.transfer.checkpoint.CheckpointStore
 import com.davils.katalog.core.FileSystem
 import com.davils.katalog.core.file.FileResult
 import com.davils.katalog.core.path.Path
+import com.davils.krypt.core.algorithm.DigestAlgorithm
 import com.davils.krypt.core.encoding.Hex
 import com.davils.krypt.primitive.Crypto
 import kotlinx.coroutines.flow.flowOf
@@ -70,7 +71,8 @@ internal class FileCheckpoints(private val fileSystem: FileSystem, private val d
     }
 
     private suspend fun pathOf(bucket: BucketName, key: ObjectKey): Path {
-        val digest = crypto.digests.digest("${bucket.value}/${key.value}".encodeToByteString())
+        val name = "${bucket.value}/${key.value}".encodeToByteString()
+        val digest = crypto.digests.digest(name, DigestAlgorithm.Sha256)
         return directory.child(Hex.encode(digest) + EXTENSION)
     }
 }

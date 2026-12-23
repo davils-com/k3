@@ -339,7 +339,7 @@ public final class com/davils/k3/client/credentials/RoleConfiguration : com/davi
 	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
 }
 
-public abstract interface com/davils/k3/client/credentials/RoleIdentity {
+public abstract interface class com/davils/k3/client/credentials/RoleIdentity {
 }
 
 public final class com/davils/k3/client/credentials/RoleIdentity$Credentials : com/davils/k3/client/credentials/RoleIdentity {
@@ -354,7 +354,7 @@ public final class com/davils/k3/client/credentials/RoleIdentity$WebIdentity : c
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface com/davils/k3/client/credentials/TokenSource {
+public abstract interface class com/davils/k3/client/credentials/TokenSource {
 	public abstract fun token (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
@@ -381,7 +381,7 @@ public final class com/davils/k3/client/lambda/ObjectLambda {
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface com/davils/k3/client/objects/Access {
+public abstract interface class com/davils/k3/client/objects/Access {
 }
 
 public final class com/davils/k3/client/objects/Access$Canned : com/davils/k3/client/objects/Access {
@@ -413,7 +413,7 @@ public final class com/davils/k3/client/objects/AttributeOptions {
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface com/davils/k3/client/objects/Body {
+public abstract interface class com/davils/k3/client/objects/Body {
 	public abstract fun getLength ()J
 	public abstract fun getMediaType ()Lcom/davils/kapi/runtime/core/negotiation/MediaType;
 }
@@ -547,7 +547,7 @@ public final class com/davils/k3/client/objects/GetOptions {
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface com/davils/k3/client/objects/ListEntry {
+public abstract interface class com/davils/k3/client/objects/ListEntry {
 }
 
 public final class com/davils/k3/client/objects/ListEntry$Object : com/davils/k3/client/objects/ListEntry {
@@ -731,7 +731,7 @@ public final class com/davils/k3/client/objects/Restoration : java/lang/Enum {
 	public static fun values ()[Lcom/davils/k3/client/objects/Restoration;
 }
 
-public abstract interface com/davils/k3/client/objects/SelectEvent {
+public abstract interface class com/davils/k3/client/objects/SelectEvent {
 }
 
 public final class com/davils/k3/client/objects/SelectEvent$Continuation : com/davils/k3/client/objects/SelectEvent {
@@ -777,7 +777,7 @@ public final class com/davils/k3/client/objects/StoredObject {
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface com/davils/k3/client/objects/VersionEntry {
+public abstract interface class com/davils/k3/client/objects/VersionEntry {
 }
 
 public final class com/davils/k3/client/objects/VersionEntry$DeleteMarker : com/davils/k3/client/objects/VersionEntry {
@@ -853,7 +853,7 @@ public final class com/davils/k3/client/settings/InsightSettings {
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface com/davils/k3/client/settings/MetadataTableSetting : com/davils/k3/client/settings/ReadableSetting {
+public abstract interface class com/davils/k3/client/settings/MetadataTableSetting : com/davils/k3/client/settings/ReadableSetting {
 	public abstract fun create (Lcom/davils/k3/core/contract/metadata/MetadataTableConfiguration;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun delete (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
@@ -865,19 +865,19 @@ public final class com/davils/k3/client/settings/Mfa {
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface com/davils/k3/client/settings/ReadableSetting {
+public abstract interface class com/davils/k3/client/settings/ReadableSetting {
 	public abstract fun get (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
-public abstract interface com/davils/k3/client/settings/RemovableSetting : com/davils/k3/client/settings/Setting {
+public abstract interface class com/davils/k3/client/settings/RemovableSetting : com/davils/k3/client/settings/Setting {
 	public abstract fun delete (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
-public abstract interface com/davils/k3/client/settings/Setting : com/davils/k3/client/settings/ReadableSetting {
+public abstract interface class com/davils/k3/client/settings/Setting : com/davils/k3/client/settings/ReadableSetting {
 	public abstract fun put (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
-public abstract interface com/davils/k3/client/settings/SettingCatalog {
+public abstract interface class com/davils/k3/client/settings/SettingCatalog {
 	public abstract fun delete (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun get (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun list ()Lkotlinx/coroutines/flow/Flow;
@@ -894,7 +894,7 @@ public final class com/davils/k3/client/settings/StorageSettings {
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface com/davils/k3/client/settings/VersioningSetting : com/davils/k3/client/settings/Setting {
+public abstract interface class com/davils/k3/client/settings/VersioningSetting : com/davils/k3/client/settings/Setting {
 	public abstract fun put (Lcom/davils/k3/core/contract/versioning/VersioningConfiguration;Lcom/davils/k3/client/settings/Mfa;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 

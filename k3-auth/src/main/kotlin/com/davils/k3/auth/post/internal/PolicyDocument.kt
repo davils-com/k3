@@ -41,14 +41,17 @@ internal object PolicyDocument {
     }
 
     private fun elementOf(condition: PostCondition): JsonElement = when (condition) {
-        is PostCondition.Exactly -> JsonObject(mapOf(condition.field to JsonPrimitive(condition.value)))
+        is PostCondition.Exactly -> {
+            JsonObject(mapOf(condition.field to JsonPrimitive(condition.value)))
+        }
 
-        is PostCondition.StartsWith -> JsonArray(
-            listOf(STARTS_WITH, FIELD_PREFIX + condition.field, condition.prefix).map(::JsonPrimitive),
-        )
+        is PostCondition.StartsWith -> {
+            JsonArray(listOf(STARTS_WITH, FIELD_PREFIX + condition.field, condition.prefix).map(::JsonPrimitive))
+        }
 
-        is PostCondition.ContentLength -> JsonArray(
-            listOf(JsonPrimitive(CONTENT_LENGTH), JsonPrimitive(condition.minimum), JsonPrimitive(condition.maximum)),
-        )
+        is PostCondition.ContentLength -> {
+            val bounds = listOf(condition.minimum, condition.maximum).map(::JsonPrimitive)
+            JsonArray(listOf(JsonPrimitive(CONTENT_LENGTH)) + bounds)
+        }
     }
 }

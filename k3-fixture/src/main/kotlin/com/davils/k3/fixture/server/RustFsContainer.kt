@@ -46,7 +46,7 @@ public class RustFsContainer(material: ServerMaterial? = null) :
 
     public companion object {
         public const val IMAGE: String =
-            "rustfs/rustfs:1.0.4@sha256:ed9210d6411d77ffceb70d94b964a3cb7d225983368bc25bebe01e995293dcc2"
+            "rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c"
         public const val PORT: Int = 9000
         public const val ACCESS_KEY: String = "k3-access"
         public const val SECRET_KEY: String = "k3-integration-secret"

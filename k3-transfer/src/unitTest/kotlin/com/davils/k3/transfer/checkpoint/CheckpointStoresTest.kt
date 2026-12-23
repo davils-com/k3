@@ -39,6 +39,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.io.bytestring.encodeToByteString
 
 private const val STATE: String = "state"
+private const val SHA256_OF_NAME: String = "ebb05127b3aedbda7b61ce821058bc2d4bfbe53799d8fba358e13754464de187"
 
 private val checkpoint: Checkpoint =
     Checkpoint(bucket = bucket, key = key, uploadId = UploadId.parse("u-1"), size = 10, partSize = 5)
@@ -68,7 +69,9 @@ class CheckpointStoresTest : FunSpec({
 
                 store.save(checkpoint) shouldBe true
                 store.load(bucket, key) shouldBe checkpoint
-                files.single(memory(STATE)).name.orEmpty() shouldNotContain key.value
+                val name = files.single(memory(STATE)).name.orEmpty()
+                name shouldNotContain key.value
+                name shouldBe SHA256_OF_NAME + ".json"
                 store.load(BucketName.parse("other"), key).shouldBeNull()
                 store.remove(bucket, key) shouldBe true
                 store.remove(bucket, key) shouldBe true

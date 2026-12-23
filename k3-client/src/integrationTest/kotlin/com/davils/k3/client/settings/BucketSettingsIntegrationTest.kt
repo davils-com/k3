@@ -17,7 +17,7 @@
 package com.davils.k3.client.settings
 
 import com.davils.k3.client.bucket.BucketCreation
-import com.davils.k3.client.fixture.failure
+import com.davils.k3.client.fixture.granteeOf
 import com.davils.k3.client.fixture.isNotFound
 import com.davils.k3.client.fixture.isUnsupported
 import com.davils.k3.client.fixture.service
@@ -60,7 +60,6 @@ import com.davils.k3.core.contract.tagging.Tagging
 import com.davils.k3.core.contract.versioning.VersioningConfiguration
 import com.davils.k3.core.contract.website.IndexDocument
 import com.davils.k3.core.contract.website.WebsiteConfiguration
-import com.davils.k3.core.failure.Failure
 import com.davils.k3.core.model.EncryptionAlgorithm
 import com.davils.k3.core.model.NotificationEvent
 import com.davils.k3.core.model.ObjectOwnership
@@ -73,7 +72,6 @@ import com.davils.kore.core.outcome.Outcome
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
-import io.kotest.matchers.types.shouldBeInstanceOf
 
 private const val ID: String = "everything"
 private const val QUEUE: String = "arn:aws:sqs:us-east-1:1:queue"
@@ -239,14 +237,14 @@ class BucketSettingsIntegrationTest : FunSpec({
                 }
             }
 
-            test("report grants written as an access control document as not implemented") {
+            test("report grants written as a document as not implemented and read the grant of the owner") {
                 withBucket { _, bucket ->
                     val acl = bucket.settings.access.acl
 
                     acl.put(AccessControlPolicy()).isUnsupported() shouldBe true
 
-                    val read = acl.get()
-                    read.failure().shouldBeInstanceOf<Failure.Malformed>()
+                    val read = acl.get().value()
+                    read.grants.map { grant -> grant.grantee } shouldBe listOf(granteeOf(read))
                 }
             }
 

@@ -55,24 +55,26 @@ internal object Headers {
     private val context = MapSerializer(String.serializer(), String.serializer())
 
     fun encryption(encryption: Encryption?): Map<String, String> = when (encryption) {
-        null -> emptyMap()
+        null -> {
+            emptyMap()
+        }
 
-        Encryption.S3Managed -> mapOf(SSE to AES)
+        Encryption.S3Managed -> {
+            mapOf(SSE to AES)
+        }
 
-        is Encryption.Kms -> managed(
-            algorithm = "aws:kms",
-            keyId = encryption.keyId,
-            values = encryption.context,
-        ) +
-            bucketKeyOf(encryption)
+        is Encryption.Kms -> {
+            val managed = managed(algorithm = "aws:kms", keyId = encryption.keyId, values = encryption.context)
+            managed + bucketKeyOf(encryption)
+        }
 
-        is Encryption.DualLayerKms -> managed(
-            algorithm = "aws:kms:dsse",
-            keyId = encryption.keyId,
-            values = encryption.context,
-        )
+        is Encryption.DualLayerKms -> {
+            managed(algorithm = "aws:kms:dsse", keyId = encryption.keyId, values = encryption.context)
+        }
 
-        is Encryption.CustomerKey -> customer(encryption, isCopySource = false)
+        is Encryption.CustomerKey -> {
+            customer(encryption, isCopySource = false)
+        }
     }
 
     fun customer(key: Encryption.CustomerKey?, isCopySource: Boolean): Map<String, String> {

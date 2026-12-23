@@ -15,7 +15,7 @@ public final class com/davils/k3/auth/credentials/Credentials$Companion {
 	public static synthetic fun ofOrNull$default (Lcom/davils/k3/auth/credentials/Credentials$Companion;Ljava/lang/String;Lcom/davils/krypt/core/SecretText;Lcom/davils/krypt/core/SecretText;Lkotlin/time/Instant;ILjava/lang/Object;)Lcom/davils/k3/auth/credentials/Credentials;
 }
 
-public abstract interface com/davils/k3/auth/credentials/CredentialsProvider {
+public abstract interface class com/davils/k3/auth/credentials/CredentialsProvider {
 	public abstract fun resolve (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
@@ -28,7 +28,7 @@ public final class com/davils/k3/auth/credentials/CredentialsProvidersKt {
 	public static final fun staticCredentials (Lcom/davils/k3/auth/credentials/Credentials;)Lcom/davils/k3/auth/credentials/CredentialsProvider;
 }
 
-public abstract interface com/davils/k3/auth/post/PostCondition {
+public abstract interface class com/davils/k3/auth/post/PostCondition {
 }
 
 public final class com/davils/k3/auth/post/PostCondition$ContentLength : com/davils/k3/auth/post/PostCondition {
@@ -136,7 +136,7 @@ public final class com/davils/k3/auth/signing/ChunkedLength {
 	public static synthetic fun unsigned$default (Lcom/davils/k3/auth/signing/ChunkedLength;JILcom/davils/k3/core/checksum/ChecksumAlgorithm;ILjava/lang/Object;)J
 }
 
-public abstract interface com/davils/k3/auth/signing/Payload {
+public abstract interface class com/davils/k3/auth/signing/Payload {
 	public abstract fun getHash ()Ljava/lang/String;
 }
 

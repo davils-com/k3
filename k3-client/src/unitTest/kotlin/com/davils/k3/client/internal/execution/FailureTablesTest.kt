@@ -126,6 +126,13 @@ class FailureTablesTest : FunSpec({
             Faults.of(CallFailure.TimedOut).shouldBeInstanceOf<Failure.Transport>().isTimeout shouldBe true
         }
 
+        test("map an answer in a content coding that cannot be decoded to a malformed answer") {
+            val failure = Faults.of(CallFailure.Encoding(coding = "gzip", reason = "Corrupt"))
+
+            failure.shouldBeInstanceOf<Failure.Malformed>()
+            RetryPolicy.isRetryable(failure, FailureClass.entries.toSet()) shouldBe false
+        }
+
         test("map limits, refusals and rejections") {
             Faults.of(CallFailure.TooLarge(LIMIT)) shouldBe Failure.TooLarge(LIMIT)
             Faults.of(CallFailure.Rejected(SATURATED)) shouldBe Failure.Rejected(SATURATED)

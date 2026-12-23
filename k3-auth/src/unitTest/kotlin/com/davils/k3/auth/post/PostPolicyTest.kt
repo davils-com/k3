@@ -77,8 +77,8 @@ class PostPolicyTest : FunSpec({
 
             document shouldBe
                 """{"expiration":"2013-05-24T01:00:00Z","conditions":[{"bucket":"sigv4examplebucket"},""" +
-                """["starts-with","${'$'}key","user/user1/"],{"acl":"public-read"},""" +
-                """["starts-with","${'$'}Content-Type","image/"],["content-length-range",0,$LIMIT],""" +
+                $$"""["starts-with","$key","user/user1/"],{"acl":"public-read"},""" +
+                $$"""["starts-with","$Content-Type","image/"],["content-length-range",0,$$LIMIT],""" +
                 """{"x-amz-algorithm":"AWS4-HMAC-SHA256"},""" +
                 """{"x-amz-credential":"AKIAIOSFODNN7EXAMPLE/20130524/us-east-1/s3/aws4_request"},""" +
                 """{"x-amz-date":"20130524T000000Z"},{"x-amz-security-token":"token"}]}"""

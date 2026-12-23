@@ -59,7 +59,7 @@ public class Target internal constructor(
     override fun equals(other: Any?): Boolean =
         other is Target && other.scheme == scheme && other.authority == authority && other.path == path
 
-    override fun hashCode(): Int = url().hashCode()
+    override fun hashCode(): Int = listOf(scheme, authority, path).hashCode()
 
     override fun toString(): String = url()
 }

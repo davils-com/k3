@@ -30,14 +30,18 @@ internal object Bodies {
     fun contentOf(body: Body, algorithm: ChecksumAlgorithm): Content {
         val mediaType = body.mediaType?.toString()
         return when (body) {
-            is Body.Bytes -> Content.Bytes(body.bytes, mediaType)
+            is Body.Bytes -> {
+                Content.Bytes(body.bytes, mediaType)
+            }
 
-            is Body.Stream -> Content.Stream(
-                length = body.length,
-                mediaType = mediaType,
-                checksum = algorithm,
-                chunks = body.chunks,
-            )
+            is Body.Stream -> {
+                Content.Stream(
+                    length = body.length,
+                    mediaType = mediaType,
+                    checksum = algorithm,
+                    chunks = body.chunks,
+                )
+            }
         }
     }
 }

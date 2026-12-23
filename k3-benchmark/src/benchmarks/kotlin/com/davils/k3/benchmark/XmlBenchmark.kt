@@ -65,9 +65,9 @@ class XmlBenchmark {
     fun decode(): ObjectListing {
         val parsed = S3Xml.format.configuration.xml
             .parse(document)
-        val document = checkNotNull((parsed as? XmlParseResult.Parsed)?.document) { "The listing parses" }
-        val root = document.root
-        val decoded = S3Xml.format.decodeOrFailure(ObjectListing.serializer(), root)
-        return checkNotNull((decoded as? XmlDecoding.Decoded)?.value) { "The listing decodes" }
+        check(parsed is XmlParseResult.Parsed) { "The listing does not parse" }
+        val decoded = S3Xml.format.decodeOrFailure(ObjectListing.serializer(), parsed.document.root)
+        check(decoded is XmlDecoding.Decoded) { "The listing does not decode" }
+        return decoded.value
     }
 }

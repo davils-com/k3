@@ -25,6 +25,7 @@ import com.davils.kapi.runtime.client.call.CallFailure
 private const val REQUEST_ID: String = "x-amz-request-id"
 private const val EXTENDED_REQUEST_ID: String = "x-amz-id-2"
 private const val BUCKET_REGION: String = "x-amz-bucket-region"
+private const val UNDECODABLE: String = "the content coding of the answer could not be decoded"
 private const val DESTINATION: String = "the destination was refused"
 
 internal object Faults {
@@ -55,6 +56,7 @@ internal object Faults {
     private val tlsCauses: Set<String> = setOf(
         "SSLHandshakeException",
         "SSLPeerUnverifiedException",
+        "SSLProtocolException",
         "SSLException",
         "CertificateException",
     )
@@ -78,6 +80,8 @@ internal object Faults {
         CallFailure.TimedOut -> Failure.Transport(reason = "the call timed out", isSent = true, isTimeout = true)
 
         is CallFailure.TooLarge -> Failure.TooLarge(failure.limit)
+
+        is CallFailure.Encoding -> Failure.Malformed(UNDECODABLE)
 
         is CallFailure.DestinationRefused -> Failure.Refused(DESTINATION)
 
