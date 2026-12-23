@@ -19,7 +19,8 @@ package com.davils.k3.transfer.internal.engine
 import com.davils.k3.core.failure.Failure
 import com.davils.kore.core.outcome.Outcome
 
-internal class Fault(val failure: Failure, val isCorrupted: Boolean = false) : RuntimeException(failure.toString())
+internal class Fault(val failure: Failure, val isCorrupted: Boolean = false) :
+    RuntimeException(failure.javaClass.simpleName)
 
 internal fun <T> Outcome<T, Failure>.orFault(): T = when (this) {
     is Outcome.Success -> value

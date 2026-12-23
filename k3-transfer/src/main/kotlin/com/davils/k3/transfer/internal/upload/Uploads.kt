@@ -30,6 +30,7 @@ import com.davils.k3.transfer.internal.engine.PartGuard
 import com.davils.k3.transfer.internal.engine.PartPlan
 import com.davils.k3.transfer.internal.engine.ProgressTracker
 import com.davils.k3.transfer.internal.engine.TransferLog
+import com.davils.k3.transfer.internal.engine.aborted
 import com.davils.k3.transfer.internal.engine.orFault
 import com.davils.k3.transfer.internal.store.ChecksumFields
 import com.davils.k3.transfer.internal.store.TransferStore
@@ -49,13 +50,14 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.withContext
 import kotlinx.io.bytestring.ByteString
 
+private const val UPLOAD: String = "upload"
 private const val TOO_LARGE: String = "the object needs parts larger than a transfer holds in memory"
 private const val TOO_MANY_PARTS: String = "the stream needs more than 10000 parts"
 
 internal class Uploads(
     private val store: TransferStore,
     private val configuration: TransferConfiguration,
-    log: TransferLog,
+    private val log: TransferLog,
     private val guard: PartGuard,
 ) {
     private val multipart = Multipart(store, configuration, log)
@@ -175,7 +177,7 @@ internal class Uploads(
 
     private suspend fun released(run: MultipartRun, isFinished: Boolean) {
         if (isFinished || run.checkpoints != null) return
-        run.session.abort()
+        run.session.aborted(UPLOAD, log)
     }
 
     private suspend fun ReceiveChannel<ByteString>.nextOrNull(): ByteString? {

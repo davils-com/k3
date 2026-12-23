@@ -29,9 +29,12 @@ internal class RecordingLogger : Logger {
 
     val messages: List<String> get() = events.map(LogEvent::message)
 
+    val levels: MutableList<LogLevel> = CopyOnWriteArrayList()
+
     override fun isEnabled(level: LogLevel): Boolean = true
 
     override fun emit(level: LogLevel, event: LogEvent) {
+        levels += level
         events += event
     }
 

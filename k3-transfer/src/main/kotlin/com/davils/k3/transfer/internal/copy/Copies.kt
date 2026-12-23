@@ -29,6 +29,8 @@ import com.davils.k3.transfer.internal.engine.Parallel
 import com.davils.k3.transfer.internal.engine.PartGuard
 import com.davils.k3.transfer.internal.engine.PartPlan
 import com.davils.k3.transfer.internal.engine.ProgressTracker
+import com.davils.k3.transfer.internal.engine.TransferLog
+import com.davils.k3.transfer.internal.engine.aborted
 import com.davils.k3.transfer.internal.engine.length
 import com.davils.k3.transfer.internal.engine.orFault
 import com.davils.k3.transfer.internal.store.TransferStore
@@ -37,9 +39,12 @@ import com.davils.k3.transfer.internal.store.UploadTarget
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 
+private const val COPY: String = "copy"
+
 internal class Copies(
     private val store: TransferStore,
     private val configuration: TransferConfiguration,
+    private val log: TransferLog,
     private val guard: PartGuard,
 ) {
     suspend fun copy(source: CopySource, target: UploadTarget, tracker: ProgressTracker): PutResult {
@@ -110,7 +115,7 @@ internal class Copies(
             isFinished = true
             return result
         } finally {
-            withContext(NonCancellable) { if (!isFinished) session.abort() }
+            withContext(NonCancellable) { if (!isFinished) session.aborted(COPY, log) }
         }
     }
 

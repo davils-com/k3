@@ -20,6 +20,7 @@ module com.davils.k3.transfer {
     requires transitive com.davils.k3.client;
     requires transitive com.davils.katalog.core;
     requires transitive com.davils.kore.kheck;
+    requires transitive com.davils.knot.failure;
     requires transitive com.davils.knot.shutdown;
     requires transitive kotlinx.coroutines.core;
     requires kotlinx.io.core;

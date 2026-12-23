@@ -18,6 +18,7 @@ package com.davils.k3.transfer
 
 import com.davils.k3.client.ViolationCodes
 import com.davils.k3.transfer.checkpoint.CheckpointStore
+import com.davils.knot.failure.FailureHandler
 import com.davils.kore.core.validation.Validatable
 import com.davils.kore.core.validation.ValidationScope
 import com.davils.kore.kheck.Logger
@@ -78,11 +79,33 @@ public class TransferConfiguration internal constructor(builder: TransferBuilder
     public val checkpoints: CheckpointStore? = builder.checkpoints
 
     /**
-     * The logger of finished transfers.
+     * The logger of the transfers.
+     *
+     * At debug it writes every finished transfer with its operation, its outcome, its bytes and parts and how long it
+     * took. At warn it writes a checkpoint that was not saved and a multipart upload that was not aborted, whose parts
+     * stay in S3 and cost storage until it is. At error it writes a transfer that failed unexpectedly, with the
+     * exception as the cause of the record. A record never names a bucket or a key and never carries the content of an
+     * object or a text of S3; the message of an exception is that of the code that threw it. A logger that throws never
+     * fails a transfer.
      *
      * @since 1.0.0
      */
     public val logger: Logger = builder.logger
+
+    /**
+     * The failure handler of Knot that the unexpected failures of the transfers go to, or `null` to only log them.
+     *
+     * A transfer runs in the background, where nobody sees its failure unless somebody awaits its job. An exception
+     * that ends a transfer, such as one of a sink, a flow of chunks or a checkpoint store, is submitted to this handler
+     * with an origin of the kind `s3-` followed by the operation, such as `s3-upload` or `s3-download-directory`, and
+     * the name of the client followed by `.transfer` as its subject. It is still rethrown by [TransferJob.await]. A
+     * failure that a transfer returns as a value and the cancellation of a transfer never go to the handler.
+     *
+     * The transfer never closes the handler; its owner does, after the transfers ended.
+     *
+     * @since 1.0.0
+     */
+    public val failures: FailureHandler? = builder.failures
 
     override fun ValidationScope.validate() {
         if (partSize !in TransferBuilder.MINIMUM_PART_SIZE..TransferBuilder.MAXIMUM_PART_SIZE) {
@@ -106,5 +129,5 @@ public class TransferConfiguration internal constructor(builder: TransferBuilder
     override fun toString(): String =
         "TransferConfiguration(partSize=$partSize, multipartThreshold=$multipartThreshold, " +
             "concurrency=$concurrency, maxDirectoryFiles=$maxDirectoryFiles, maxConcurrentParts=$maxConcurrentParts, " +
-            "partAttempts=$partAttempts, checkpoints=${checkpoints != null})"
+            "partAttempts=$partAttempts, checkpoints=${checkpoints != null}, failures=${failures != null})"
 }

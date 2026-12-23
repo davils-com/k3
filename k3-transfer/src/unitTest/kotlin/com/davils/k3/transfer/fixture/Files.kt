@@ -64,6 +64,7 @@ internal fun transferOf(store: FakeStore, scope: CoroutineScope, configure: Tran
         scope = scope,
         configuration = configuration,
         guard = PartGuard(name = "test", configuration = configuration, environment = Environment.Default),
+        name = "test.transfer",
     )
 }
 

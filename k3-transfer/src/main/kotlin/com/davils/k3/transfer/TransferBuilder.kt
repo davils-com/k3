@@ -17,6 +17,7 @@
 package com.davils.k3.transfer
 
 import com.davils.k3.transfer.checkpoint.CheckpointStore
+import com.davils.knot.failure.FailureHandler
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.dsl.ValidatingBuilder
 import com.davils.kore.kheck.Logger
@@ -120,11 +121,22 @@ public class TransferBuilder internal constructor() : ValidatingBuilder<Transfer
         }
 
     /**
-     * The logger of finished transfers; it never sees the content of an object.
+     * The logger of the transfers, see [TransferConfiguration.logger]; [Logger.None] unless it is set.
      *
      * @since 1.0.0
      */
     public var logger: Logger = Logger.None
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * Where the unexpected failures of the transfers go, see [TransferConfiguration.failures]; `null` unless it is set.
+     *
+     * @since 1.0.0
+     */
+    public var failures: FailureHandler? = null
         set(value) {
             checkOpen()
             field = value

@@ -94,6 +94,8 @@ internal class FakeSession(
 
     override suspend fun abort(): Outcome<Unit, Failure> {
         store.calls += "abort"
+        store.beforeAbort()
+        store.failures["abort"]?.let { found -> return Outcome.Failure(found) }
         return Outcome.Success(Unit)
     }
 

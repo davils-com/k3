@@ -76,7 +76,8 @@ class TransferTest : FunSpec({
             configuration.maxDirectoryFiles shouldBe TransferBuilder.DEFAULT_MAX_DIRECTORY_FILES
             configuration.checkpoints shouldBe null
             configuration.toString() shouldBe "TransferConfiguration(partSize=8388608, multipartThreshold=8388608, " +
-                "concurrency=4, maxDirectoryFiles=100000, maxConcurrentParts=16, partAttempts=3, checkpoints=false)"
+                "concurrency=4, maxDirectoryFiles=100000, maxConcurrentParts=16, partAttempts=3, checkpoints=false, " +
+                "failures=false)"
             configuration.maxConcurrentParts shouldBe TransferBuilder.DEFAULT_MAX_CONCURRENT_PARTS
             configuration.partAttempts shouldBe TransferBuilder.DEFAULT_PART_ATTEMPTS
         }

@@ -30,14 +30,15 @@ import com.davils.k3.transfer.internal.directory.DirectoryTransfers
 import com.davils.k3.transfer.internal.download.DownloadSource
 import com.davils.k3.transfer.internal.download.Downloads
 import com.davils.k3.transfer.internal.engine.Activity
-import com.davils.k3.transfer.internal.engine.Fault
 import com.davils.k3.transfer.internal.engine.Job
 import com.davils.k3.transfer.internal.engine.PartGuard
 import com.davils.k3.transfer.internal.engine.ProgressTracker
+import com.davils.k3.transfer.internal.engine.Reporter
 import com.davils.k3.transfer.internal.engine.TransferLog
 import com.davils.k3.transfer.internal.store.TransferStore
 import com.davils.k3.transfer.internal.store.UploadTarget
 import com.davils.k3.transfer.internal.upload.Uploads
+import com.davils.kore.core.failure.attempted
 import com.davils.kore.core.outcome.Outcome
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -66,11 +67,13 @@ public class Transfer internal constructor(
      */
     public val configuration: TransferConfiguration,
     guard: PartGuard,
+    name: String,
 ) {
     private val log = TransferLog(configuration.logger)
+    private val reporter = Reporter(name = name, log = log, failures = configuration.failures)
     private val uploads = Uploads(store = store, configuration = configuration, log = log, guard = guard)
     private val downloads = Downloads(store, configuration, guard)
-    private val copies = Copies(store, configuration, guard)
+    private val copies = Copies(store = store, configuration = configuration, log = log, guard = guard)
     private val directories = DirectoryTransfers(
         store = store,
         uploads = uploads,
@@ -226,9 +229,10 @@ public class Transfer internal constructor(
     ): Outcome<T, Failure> {
         val mark = TimeSource.Monotonic.markNow()
         val outcome = try {
-            Outcome.Success(work(tracker))
-        } catch (fault: Fault) {
-            Outcome.Failure(fault.failure)
+            attempted { work(tracker) }.fold(
+                onSuccess = { result -> Outcome.Success(result) },
+                onFailure = { thrown -> Outcome.Failure(reporter.failureOf(operation, thrown)) },
+            )
         } finally {
             tracker.done()
         }

@@ -37,6 +37,7 @@ public final class com/davils/k3/transfer/TransferBuilder : com/davils/kore/core
 	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
 	public final fun getCheckpoints ()Lcom/davils/k3/transfer/checkpoint/CheckpointStore;
 	public final fun getConcurrency ()I
+	public final fun getFailures ()Lcom/davils/knot/failure/FailureHandler;
 	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
 	public final fun getMaxConcurrentParts ()I
 	public final fun getMaxDirectoryFiles ()I
@@ -46,6 +47,7 @@ public final class com/davils/k3/transfer/TransferBuilder : com/davils/kore/core
 	protected fun getSubject ()Ljava/lang/String;
 	public final fun setCheckpoints (Lcom/davils/k3/transfer/checkpoint/CheckpointStore;)V
 	public final fun setConcurrency (I)V
+	public final fun setFailures (Lcom/davils/knot/failure/FailureHandler;)V
 	public final fun setLogger (Lcom/davils/kore/kheck/Logger;)V
 	public final fun setMaxConcurrentParts (I)V
 	public final fun setMaxDirectoryFiles (I)V
@@ -60,6 +62,7 @@ public final class com/davils/k3/transfer/TransferBuilder$Companion {
 public final class com/davils/k3/transfer/TransferConfiguration : com/davils/kore/core/validation/Validatable {
 	public final fun getCheckpoints ()Lcom/davils/k3/transfer/checkpoint/CheckpointStore;
 	public final fun getConcurrency ()I
+	public final fun getFailures ()Lcom/davils/knot/failure/FailureHandler;
 	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
 	public final fun getMaxConcurrentParts ()I
 	public final fun getMaxDirectoryFiles ()I
@@ -79,7 +82,7 @@ public final class com/davils/k3/transfer/TransferDirectory {
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface com/davils/k3/transfer/TransferJob {
+public abstract interface class com/davils/k3/transfer/TransferJob {
 	public abstract fun await (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun cancel ()V
 	public abstract fun getProgress ()Lkotlinx/coroutines/flow/StateFlow;
@@ -101,7 +104,7 @@ public final class com/davils/k3/transfer/TransferShutdownsKt {
 	public static synthetic fun transfers-exY8QGI$default (Lcom/davils/knot/shutdown/ShutdownPlanBuilder;Lcom/davils/k3/transfer/Transfer;JLjava/lang/String;ILjava/lang/Object;)V
 }
 
-public abstract interface com/davils/k3/transfer/TransferSource {
+public abstract interface class com/davils/k3/transfer/TransferSource {
 }
 
 public final class com/davils/k3/transfer/TransferSource$Bytes : com/davils/k3/transfer/TransferSource {
@@ -129,7 +132,7 @@ public final class com/davils/k3/transfer/TransferSource$File : com/davils/k3/tr
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface com/davils/k3/transfer/TransferTarget {
+public abstract interface class com/davils/k3/transfer/TransferTarget {
 }
 
 public final class com/davils/k3/transfer/TransferTarget$File : com/davils/k3/transfer/TransferTarget {
@@ -166,7 +169,7 @@ public final class com/davils/k3/transfer/checkpoint/Checkpoint {
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface com/davils/k3/transfer/checkpoint/CheckpointStore {
+public abstract interface class com/davils/k3/transfer/checkpoint/CheckpointStore {
 	public abstract fun load-4lY_CkY (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun remove-4lY_CkY (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun save (Lcom/davils/k3/transfer/checkpoint/Checkpoint;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

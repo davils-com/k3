@@ -59,6 +59,7 @@ internal class FakeStore : TransferStore {
     val extraEntries: MutableList<Outcome<ListEntry, Failure>> = CopyOnWriteArrayList()
     var listedParts: List<Outcome<PartSummary, Failure>> = emptyList()
     var beforeUpload: suspend (Int) -> Unit = {}
+    var beforeAbort: suspend () -> Unit = {}
     var heads: (ObjectHead) -> ObjectHead = { head -> head }
     var pieces: (PieceRequest, FetchedPiece) -> FetchedPiece = { _, piece -> piece }
 

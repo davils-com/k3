@@ -29,6 +29,7 @@ dependencies {
     api(project(":k3-client"))
     api(libs.katalog.core)
     api(libs.kore.kheck)
+    api(libs.knot.failure)
     api(libs.knot.shutdown)
     implementation(libs.kontinuity.bulkhead)
     implementation(libs.kontinuity.retry)

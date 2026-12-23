@@ -30,7 +30,8 @@ private const val SUFFIX: String = ".transfer"
  * Creates a [Transfer] that moves objects through [client] and runs every transfer as a coroutine of [scope].
  *
  * An exception of the code a caller hands in fails its transfer like any exception of a coroutine, so [scope] should
- * carry a `SupervisorJob` when one failing transfer must not cancel the others.
+ * carry a `SupervisorJob` when one failing transfer must not cancel the others. Such an exception is logged and goes to
+ * [TransferBuilder.failures], so it is not lost when nobody awaits the job.
  *
  * The bulkhead and the retry of its parts are kontinuity instances named after the client, such as
  * `billing.transfer.parts`; they report to the meters, the tracer and the events of the client and log to the logger
@@ -48,12 +49,19 @@ public fun transfer(client: Client, scope: CoroutineScope, configure: TransferBu
     val builder = TransferBuilder()
     builder.configure()
     val configuration = builder.build()
+    val name = client.configuration.name + SUFFIX
     val guard = PartGuard(
-        name = client.configuration.name + SUFFIX,
+        name = name,
         configuration = configuration,
         environment = resilienceOf(client.configuration, configuration),
     )
-    return Transfer(store = ClientStore(client), scope = scope, configuration = configuration, guard = guard)
+    return Transfer(
+        store = ClientStore(client),
+        scope = scope,
+        configuration = configuration,
+        guard = guard,
+        name = name,
+    )
 }
 
 private fun resilienceOf(client: ClientConfiguration, transfer: TransferConfiguration): Environment = environment {

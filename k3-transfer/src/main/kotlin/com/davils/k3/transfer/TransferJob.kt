@@ -38,7 +38,8 @@ public interface TransferJob<out T> {
      * Waits for the transfer to end.
      *
      * An exception of the code a caller handed in, such as a sink, a flow of chunks or a checkpoint store, ends the
-     * transfer and is rethrown here.
+     * transfer and is rethrown here. A cancellation that such code throws while the transfer itself was not cancelled,
+     * such as that of an expired `withTimeout`, is rethrown as the cause of an [IllegalStateException].
      *
      * @return the result, or the failure; a cancelled transfer fails with `Failure.Refused`.
      * @since 1.0.0
