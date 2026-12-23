@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 1.0.0 - 2026-12-24
+## 1.0.0 - 2026-12-23
 
 ### Added
 
@@ -97,7 +97,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Built on kreate 5.12.0, kapi and katalog 2.0.1, kollect and kontinuity 3.0.0, konnect 2.1.0, knot 4.0.0,
-  krypt 2.0.0 and kxml 1.1.0**, with Ktor 3.6.3, kotlinx-datetime 0.9.1 and Gradle 9.9.4.
+  krypt 2.0.0 and kxml 1.1.0**, with Ktor 3.6.3, kotlinx-datetime 0.9.0 and Gradle 9.9.4.
 - **TLS offers only hybrid post-quantum groups by default**, as krypt 2.0 does. A server or proxy that supports none of
   them is refused with `Failure.Tls`. Migration: enable a hybrid group such as `X25519MLKEM768` on the server, or name
   the classical groups in `namedGroups` of the `TlsContext`, after the hybrid one.
