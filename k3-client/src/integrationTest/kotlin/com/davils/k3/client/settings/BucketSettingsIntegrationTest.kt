@@ -148,19 +148,27 @@ class BucketSettingsIntegrationTest : FunSpec({
                 }
             }
 
-            test("write a policy as JSON, read it back and keep the bucket private while it is blocked") {
+            test("write a policy as JSON, read it back and tell whether it makes the bucket public") {
                 withBucket { _, bucket ->
                     val access = bucket.settings.access
+                    val policy = publicRead(bucket.name.value)
 
-                    access.policy.shouldRoundTripAndVanish(publicRead(bucket.name.value))
+                    access.policy.shouldRoundTrip(policy)
+                    access.policyStatus.get().value() shouldBe PolicyStatus(isPublic = true)
 
-                    access.policyStatus.get().value() shouldBe PolicyStatus(isPublic = false)
+                    access.policy.shouldRoundTripAndVanish(policy)
+                    access.policyStatus.get().isNotFound() shouldBe true
                 }
             }
 
             test("write, read and remove the public access block") {
                 withBucket { _, bucket ->
-                    val block = PublicAccessBlock(arePublicAclsBlocked = true)
+                    val block = PublicAccessBlock(
+                        arePublicAclsBlocked = true,
+                        arePublicAclsIgnored = false,
+                        isPublicPolicyBlocked = false,
+                        arePublicBucketsRestricted = false,
+                    )
 
                     bucket.settings.access.publicAccessBlock
                         .shouldRoundTripAndVanish(block)
