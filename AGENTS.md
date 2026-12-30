@@ -173,7 +173,7 @@ and event streams. K3 is built so that a mistake of a caller fails closed.
 - `src/unitTest/kotlin` is fast and isolated: no I/O, no network, no server. The client is tested through the mock
   engine of Ktor.
 - `src/integrationTest/kotlin` runs against RustFS through `k3-fixture`, pinned by digest. A spec that needs Docker
-  is guarded by it; the pipeline provides it on Linux and runs only `unitTest` on Windows and macOS.
+  is guarded by it; the pipeline provides it on Linux and runs only `unitTest` on Windows.
 - Signature Version 4 and 4a are tested against the published test vectors of AWS.
 - A test lives in the package of the code it tests. A fixture lives in the `fixture` folder of the only subpackage
   that uses it, or in the shared `fixture` folder of the area; a `fixture` folder holds at least two files.
