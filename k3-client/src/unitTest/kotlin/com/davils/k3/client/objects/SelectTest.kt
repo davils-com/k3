@@ -59,6 +59,7 @@ private const val HUGE: Byte = 0x7f
 private const val SMALLEST: Int = 16
 private const val MESSAGE_TYPE: String = ":message-type"
 private const val EVENT_TYPE: String = ":event-type"
+private const val RECORDS: String = "Records"
 
 private val key = ObjectKey.parse("data/rows.csv")
 private val request = SelectRequest(
@@ -82,7 +83,7 @@ class SelectTest : FunSpec({
     test("streams the events of a selection to the consumer") {
         val mock = S3Mock()
         val bucket = mockClient(mock).bucket(bucketName)
-        val stream = EventFrames.event("Records", "a,b\n".encodeToByteArray()) +
+        val stream = EventFrames.event(RECORDS, "a,b\n".encodeToByteArray()) +
             EventFrames.event("Progress", xmlOf(SelectProgress.serializer(), progress).encodeToByteArray()) +
             EventFrames.event("Stats", xmlOf(SelectStats.serializer(), stats).encodeToByteArray()) +
             EventFrames.event("Cont") +
@@ -111,7 +112,7 @@ class SelectTest : FunSpec({
     }
 
     test("joins messages split across chunks") {
-        val frame = EventFrames.event("Records", "row".encodeToByteArray())
+        val frame = EventFrames.event(RECORDS, "row".encodeToByteArray())
         val head = frame.copyOfRange(fromIndex = 0, toIndex = SPLIT)
         val tail = frame.copyOfRange(fromIndex = SPLIT, toIndex = frame.size)
         val messages = EventStream.messages(flowOf(ByteString(head), ByteString(tail))).toList()
@@ -121,6 +122,13 @@ class SelectTest : FunSpec({
     test("skips messages without or with an unknown event type") {
         val untyped = EventFrames.frame(mapOf(MESSAGE_TYPE to "event"))
         eventsOf(untyped, EventFrames.event("Unknown"), EventFrames.event("End")) shouldBe listOf(SelectEvent.End)
+    }
+
+    test("refuses a selection that ends between two events without its end event") {
+        val records = EventFrames.event(RECORDS, "row".encodeToByteArray())
+        failureOf(records).shouldBeInstanceOf<Failure.Malformed>()
+        failureOf().shouldBeInstanceOf<Failure.Malformed>()
+        eventsOf(records, EventFrames.event("End")).last() shouldBe SelectEvent.End
     }
 
     test("refuses damaged, truncated and implausible streams") {

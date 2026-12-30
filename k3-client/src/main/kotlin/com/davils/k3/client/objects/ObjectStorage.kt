@@ -109,8 +109,8 @@ public class ObjectStorage internal constructor(public val bucket: BucketName, p
     /**
      * Runs the SQL expression of [request] over the object [key] and hands the events of the result to [consume] as
      * they arrive. The events are checked against their checksums; an error S3 reports in the stream, a damaged event
-     * or a stream that ends inside an event ends the call with a failure. A selection is never retried once it
-     * reached S3.
+     * or a stream that ends before [SelectEvent.End] ends the call with a failure. A selection is never retried once
+     * it reached S3.
      *
      * @param T what [consume] returns.
      * @param key the key.

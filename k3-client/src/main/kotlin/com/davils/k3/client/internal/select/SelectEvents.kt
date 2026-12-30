@@ -25,12 +25,13 @@ import com.davils.k3.core.failure.Failure
 import com.davils.k3.core.failure.FailureException
 import com.davils.kore.core.outcome.Outcome
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.flow.flow
 import kotlinx.io.bytestring.ByteString
 import kotlinx.serialization.DeserializationStrategy
 
 private const val OK: Int = 200
 private const val ERROR: String = "error"
+private const val CUT: String = "the selection ended without its end event"
 
 internal object SelectEvents {
     private val events: Map<String, (ByteString) -> SelectEvent> = mapOf(
@@ -41,7 +42,15 @@ internal object SelectEvents {
         "End" to { _ -> SelectEvent.End },
     )
 
-    fun of(chunks: Flow<ByteString>): Flow<SelectEvent> = EventStream.messages(chunks).mapNotNull(::eventOf)
+    fun of(chunks: Flow<ByteString>): Flow<SelectEvent> = flow {
+        var isEnded = false
+        EventStream.messages(chunks).collect { message ->
+            val event = eventOf(message)
+            isEnded = isEnded || event == SelectEvent.End
+            event?.let { found -> emit(found) }
+        }
+        if (!isEnded) throw EventMessages.malformed(CUT)
+    }
 
     private fun eventOf(message: EventMessage): SelectEvent? {
         if (message.header(":message-type") == ERROR) throw failureOf(message)
