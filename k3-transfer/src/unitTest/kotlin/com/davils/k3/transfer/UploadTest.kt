@@ -46,9 +46,11 @@ import com.davils.k3.transfer.fixture.usingFiles
 import com.davils.kapi.runtime.core.negotiation.MediaType
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldNotContain
 import io.kotest.matchers.shouldBe
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
@@ -242,17 +244,32 @@ class UploadTest : FunSpec({
             store.bytesAt(key)?.size shouldBe CHUNKS_OF_LONG * MIB
         }
 
-        test("rethrow a failing stream and abort its upload") {
+        test("rethrow a stream that fails while its parts are uploaded and abort its upload") {
             val store = FakeStore()
+            val uploading = CompletableDeferred<Unit>()
+            store.beforeUpload = { uploading.complete(Unit) }
             val transfer = transferOf(store, supervised()) { parted() }
             val failing = flow {
                 repeat(CHUNKS_OF_LARGE) { emit(bytesOf(MIB)) }
+                uploading.await()
                 error("source broke")
             }
 
             shouldThrow<IllegalStateException> { transfer.upload(bucket, key, TransferSource.Chunks(failing)).await() }
             store.calls shouldContain ABORT
             store.calls shouldNotContain COMPLETE
+        }
+
+        test("rethrow a stream that fails before its first part and send nothing") {
+            val store = FakeStore()
+            val transfer = transferOf(store, supervised()) { parted() }
+            val failing = flow {
+                emit(bytesOf(MIB))
+                error("source broke")
+            }
+
+            shouldThrow<IllegalStateException> { transfer.upload(bucket, key, TransferSource.Chunks(failing)).await() }
+            store.calls.shouldBeEmpty()
         }
     }
 })
