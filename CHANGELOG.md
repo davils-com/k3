@@ -5,6 +5,33 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.0.1 - 2026-12-30
+
+### Security
+
+- **A download whose connection broke no longer counts as whole.** `Objects.get` and `Objects.read` could return the
+  first part of an object as a success when the connection ended inside the answer and S3 sent no full-object checksum,
+  as for ranges and many objects uploaded in parts. Such an answer now always ends with `Failure.Transport`; `get` is
+  retried, a streamed read is not. Downloads of `k3-transfer` compare the size of every range and were not affected.
+  An answer that declares neither a length nor chunks, which S3 does not send, still cannot be told from a broken one.
+
+### Changed
+
+- **K3 builds on Kore 3.5.0, kapi 2.2.0, konfetti 2.1.2, kollect 3.1.0, kontinuity 3.1.0, Konnect 2.3.0, knot 4.0.1,
+  krypt 2.1.1, kxml 1.1.1, katalog 2.0.2 and Kreate 5.12.2.**
+- **`socketTimeout` is enforced.** A server that stays silent for longer, one minute by default, ends the call with a
+  `Failure.Transport` that is a timeout. A request without a body waits for the head of its answer at most
+  `connectTimeout` and `socketTimeout` together; until now only `requestTimeout` ended such a call.
+- The integration tests run against RustFS 1.1.0, and the pipeline checks on Linux and Windows only.
+
+### Fixed
+
+- **An upload in parts is aborted when its transfer is cancelled while S3 starts it.** Its id was lost, and the upload
+  stayed in S3 until a lifecycle rule removed it. The same holds for a copy in parts, for a transfer that is cancelled
+  while its checkpoint is saved and for a `CheckpointStore` that throws.
+- **`ObjectStorage.select` fails when the stream ends without its end event.** A selection cut between two messages
+  passed for all of its records; it now ends with `Failure.Malformed`.
+
 ## 1.0.0 - 2026-12-23
 
 ### Added

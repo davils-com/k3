@@ -37,7 +37,7 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation(platform("com.davils:k3-bom:1.0.0"))
+    implementation(platform("com.davils:k3-bom:1.0.1"))
     implementation("com.davils:k3-client")
     implementation("com.davils:k3-transfer")
 }
