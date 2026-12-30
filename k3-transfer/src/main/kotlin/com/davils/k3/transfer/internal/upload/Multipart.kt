@@ -24,12 +24,18 @@ import com.davils.k3.transfer.checkpoint.CheckpointStore
 import com.davils.k3.transfer.internal.engine.Fault
 import com.davils.k3.transfer.internal.engine.PartPlan
 import com.davils.k3.transfer.internal.engine.TransferLog
-import com.davils.k3.transfer.internal.engine.orFault
+import com.davils.k3.transfer.internal.engine.aborted
+import com.davils.k3.transfer.internal.engine.started
 import com.davils.k3.transfer.internal.store.TransferStore
+import com.davils.k3.transfer.internal.store.UploadSession
 import com.davils.k3.transfer.internal.store.UploadTarget
 import com.davils.kore.core.outcome.Outcome
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.withContext
+
+private const val UPLOAD: String = "upload"
 
 internal class Multipart(
     private val store: TransferStore,
@@ -42,7 +48,7 @@ internal class Multipart(
     }
 
     private suspend fun started(target: UploadTarget, plan: PartPlan?): MultipartRun {
-        val session = store.start(target).orFault()
+        val session = store.started(target)
         val checkpoint = plan?.let { sized ->
             Checkpoint(
                 bucket = target.bucket,
@@ -52,15 +58,21 @@ internal class Multipart(
                 partSize = sized.partSize,
             )
         }
-        val saved = checkpoint?.let { found -> savedIn(found) }
+        val saved = checkpoint?.let { found -> savedIn(session, found) }
         return MultipartRun(session, done = emptyMap(), checkpoints = saved)
     }
 
-    private suspend fun savedIn(checkpoint: Checkpoint): CheckpointStore? {
+    private suspend fun savedIn(session: UploadSession, checkpoint: Checkpoint): CheckpointStore? {
         val checkpoints = configuration.checkpoints ?: return null
-        val isSaved = checkpoints.save(checkpoint)
-        if (!isSaved) log.unsaved()
-        return checkpoints.takeIf { isSaved }
+        var isAnswered = false
+        try {
+            val isSaved = checkpoints.save(checkpoint)
+            isAnswered = true
+            if (!isSaved) log.unsaved()
+            return checkpoints.takeIf { isSaved }
+        } finally {
+            withContext(NonCancellable) { if (!isAnswered) session.aborted(UPLOAD, log) }
+        }
     }
 
     private suspend fun resumedOrNull(target: UploadTarget, plan: PartPlan): MultipartRun? {

@@ -33,6 +33,7 @@ import com.davils.k3.transfer.internal.engine.TransferLog
 import com.davils.k3.transfer.internal.engine.aborted
 import com.davils.k3.transfer.internal.engine.length
 import com.davils.k3.transfer.internal.engine.orFault
+import com.davils.k3.transfer.internal.engine.started
 import com.davils.k3.transfer.internal.store.TransferStore
 import com.davils.k3.transfer.internal.store.UploadSession
 import com.davils.k3.transfer.internal.store.UploadTarget
@@ -60,7 +61,7 @@ internal class Copies(
         }
         val plan = PartPlan.of(size = head.size, preferred = configuration.partSize)
         tracker.planned(head.size, plan.count)
-        val session = store.start(carried(target, head)).orFault()
+        val session = store.started(carried(target, head))
         return finished(session) {
             parts(session = session, source = pinned(source, head), plan = plan, tracker = tracker)
         }

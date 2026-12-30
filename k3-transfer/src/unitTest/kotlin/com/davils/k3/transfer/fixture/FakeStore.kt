@@ -58,6 +58,7 @@ internal class FakeStore : TransferStore {
     val uploadedParts: MutableMap<UploadId, MutableMap<Int, ByteString>> = ConcurrentHashMap()
     val extraEntries: MutableList<Outcome<ListEntry, Failure>> = CopyOnWriteArrayList()
     var listedParts: List<Outcome<PartSummary, Failure>> = emptyList()
+    var afterStart: suspend () -> Unit = {}
     var beforeUpload: suspend (Int) -> Unit = {}
     var beforeAbort: suspend () -> Unit = {}
     var heads: (ObjectHead) -> ObjectHead = { head -> head }
@@ -146,6 +147,7 @@ internal class FakeStore : TransferStore {
         failures["start"]?.let { failure -> return Outcome.Failure(failure) }
         val session = FakeSession(this, target, UploadId.parse("u-${sessions.size + 1}"))
         sessions += session
+        afterStart()
         return Outcome.Success(session)
     }
 
