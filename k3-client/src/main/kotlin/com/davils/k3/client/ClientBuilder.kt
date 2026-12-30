@@ -154,7 +154,9 @@ public class ClientBuilder internal constructor() : ValidatingBuilder<ClientConf
         }
 
     /**
-     * How long a connection may stay silent while a request or an answer is under way.
+     * How long a connection may stay silent while a request or an answer is under way. A silent server ends the call
+     * with a `Failure.Transport` that is a timeout; a request without a body waits for the head of its answer at most
+     * this long and [connectTimeout] together.
      *
      * @since 1.0.0
      */

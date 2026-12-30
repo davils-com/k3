@@ -22,6 +22,7 @@ import com.davils.k3.client.ClientBuilder
 import com.davils.k3.client.client
 import com.davils.k3.core.model.BucketName
 import com.davils.k3.fixture.pki.TestPki
+import com.davils.k3.fixture.server.BrokenServer
 import com.davils.k3.fixture.server.RustFsContainer
 import com.davils.k3.fixture.server.RustFsServer
 import com.davils.krypt.core.SecretText
@@ -42,6 +43,13 @@ public object TestClients {
         ) { "The RustFS credentials are valid" }
 
     public fun plain(server: RustFsServer, configure: ClientBuilder.() -> Unit = {}): Client = client {
+        endpoint = server.endpoint
+        isPlainHttpAllowed = true
+        credentials = staticCredentials(this@TestClients.credentials)
+        configure()
+    }
+
+    public fun broken(server: BrokenServer, configure: ClientBuilder.() -> Unit = {}): Client = client {
         endpoint = server.endpoint
         isPlainHttpAllowed = true
         credentials = staticCredentials(this@TestClients.credentials)

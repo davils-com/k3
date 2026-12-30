@@ -83,8 +83,9 @@ public class Objects internal constructor(public val bucket: BucketName, executo
      * Reads the object [key] as a stream and hands its head and the flow of its content to [consume].
      *
      * The flow can be collected once, while [consume] runs. A full-object checksum is verified before the last chunk
-     * is emitted; a mismatch or a broken connection ends the flow, and the read returns the failure. An exception of
-     * [consume] is rethrown.
+     * is emitted; a mismatch or a broken connection ends the flow, and the read returns the failure. S3 declares the
+     * length of every object; only the end of an answer that declares neither a length nor chunks, as a proxy in
+     * between may send it, cannot be told from a broken connection. An exception of [consume] is rethrown.
      *
      * @param T the type of the result.
      * @param key the key.
