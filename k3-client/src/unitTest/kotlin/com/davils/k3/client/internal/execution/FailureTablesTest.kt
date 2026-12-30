@@ -151,6 +151,8 @@ class FailureTablesTest : FunSpec({
                 CallFailure.Framing(FramingFailure.entries.first()),
                 CallFailure.ChannelsNotInstalled,
                 CallFailure.ChannelFramesUnbounded(1),
+                CallFailure.ChannelQueuesUnbounded,
+                CallFailure.ChannelSettingRefused("extensions"),
                 CallFailure.HandshakeRefused(400),
             )
             refused.map { failure -> Faults.of(failure)::class }.toSet() shouldBe setOf(Failure.Refused::class)

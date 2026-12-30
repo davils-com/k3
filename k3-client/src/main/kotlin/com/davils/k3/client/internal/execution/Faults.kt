@@ -90,7 +90,8 @@ internal object Faults {
         is CallFailure.ParameterRefused, is CallFailure.PathRefused, is CallFailure.Unsent, is CallFailure.Aborted,
         CallFailure.CredentialMissing, is CallFailure.CredentialMalformed, CallFailure.BaseUrlMissing,
         is CallFailure.TooManyRedirects, CallFailure.CrossOrigin, is CallFailure.Framing,
-        CallFailure.ChannelsNotInstalled, is CallFailure.ChannelFramesUnbounded, is CallFailure.HandshakeRefused,
+        CallFailure.ChannelsNotInstalled, is CallFailure.ChannelFramesUnbounded, CallFailure.ChannelQueuesUnbounded,
+        is CallFailure.ChannelSettingRefused, is CallFailure.HandshakeRefused,
         -> Failure.Refused("the transport refused the call")
     }
 
