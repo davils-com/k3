@@ -73,9 +73,11 @@ kreate {
             github("awslabs/aws-checksums") {
                 note = "CRC32, CRC32C and CRC64NVME: the checksum algorithms of the x-amz-checksum headers."
             }
-            github("aws/aws-sdk-java-v2") {
+            document("aws-sdk-java-v2") {
                 note = "The reference behaviour of the S3 operations, the error codes, retries and the event " +
-                    "stream format of SelectObjectContent."
+                    "stream format of SelectObjectContent. AWS releases it almost every working day, so it is " +
+                    "reviewed at a fixed interval instead of at every release."
+                reviewEvery = Duration.ofDays(90)
             }
             unicode {
                 note = "Untrusted object keys, metadata, error messages and texts are shown through SafeText of Kore."
